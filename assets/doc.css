@@ -284,3 +284,6 @@
   .doc-plan,.doc-som,.doc-voile,.doc-plan summary::before,
   .doc-jauge .piste i{transition:none}
 }
+
+/* Les sections de « rubriques: » (29 novembre 2026) : un intertitre dans le plan. */
+.doc-plan .doc-section{margin:18px 0 4px;padding:0 6px;font-weight:700;font-size:14px}

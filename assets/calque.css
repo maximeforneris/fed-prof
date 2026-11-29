@@ -1,5 +1,7 @@
 /* ═══════════════════════════════════════════════════════════════════════
-   LE CALQUE — charte v3 du site du professeur.
+   LE CALQUE — charte du site du professeur. Depuis le 29 novembre 2026 au soir, CLAIR d'origine
+   et habillé en atelier (acier, bande de danger, Barlow) : voir « L'ATELIER », à la fin. Ce qui suit
+   raconte la v3, dont il reste le nom et les correspondances de polices.
    Le plan de référence, lu la nuit sur la table lumineuse : trait blanc
    sur graphite (le bleu de Prusse du premier essai était « trop bleu »), cadre de feuille à double trait, cartouche en cellules réglées,
    nomenclature en lignes numérotées. La nuit n'est pas un réglage, c'est
@@ -20,37 +22,62 @@
 @font-face{font-family:'Titillium Web';font-style:normal;font-weight:700;font-display:swap;src:url(polices/titillium-web-700-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Titillium Web';font-style:normal;font-weight:700;font-display:swap;src:url(polices/titillium-web-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
-/* « :root[data-theme=dark] » aussi : sans lui, le sombre force par le bouton prendrait la palette
-   sombre du kit, plus precise que « :root » seul, au lieu du graphite du calque. */
-:root,:root[data-theme="dark"]{
-  --fond:#15181c;            /* le calque, la nuit : graphite, une pointe de bleu */
-  --carte:#1c2025;
-  --carte2:#23282e;
-  --encre:#eceef1;           /* le trait blanc */
-  --encre2:#a3abb5;
-  --trait:rgba(236,238,241,.42);
-  --trait2:rgba(236,238,241,.18);
-  --crayon:#ff6a5b;          /* le crayon rouge de contrôle */
-  --froid:#8fc1ff;--tiede:#ffd27a;--chaud:#ff6a5b;--vert:#8fe0b0;--violet:#c9b3ff;
+/* LES PALETTES, depuis le 29 novembre 2026 au soir (« en clair d'origine », un look « plus accès
+   industries, froid et manutention », puis « c » parmi trois propositions) : LA SUPERVISION, la salle
+   des machines vue depuis la GTB. Le CLAIR d'origine ; le sombre au choix, par le bouton de la barre.
+   « :root:not([data-theme]) » contre le sombre du kit, qui suit l'appareil et serait plus précis que
+   « :root » seul. Trois couleurs de métier : le VERT D'EAU de l'installation (liens, survol, conduites),
+   le VERT DU VOYANT (ce qui est en marche, la page lue), et le LCD des afficheurs. */
+:root,:root:not([data-theme]),:root[data-theme="light"]{
+  --fond:#e3e8ec;            /* le fond du synoptique */
+  --carte:#f8fafb;
+  --carte2:#e8edf1;
+  --encre:#16202a;
+  --encre2:#52606d;
+  --trait:rgba(22,32,42,.38);
+  --trait2:rgba(22,32,42,.12);
+  --crayon:#0f8a76;          /* le vert d'eau : liens, survol, focus, conduites */
+  --signal:#2fd27d;          /* le voyant : en marche, page lue */
+  --voyant:#2fd27d;
+  --acier:#1c242b;           /* les plaques sombres : barre, afficheurs, sections du plan */
+  --grille:rgba(22,32,42,.055);
+  --platine-h:#f9fbfc;--platine-b:#dde3e8;--module-h:#fdfefe;--module-b:#f1f4f7;
+  --bord-metal:#a7b2bc;--rivet:#7d8893;--rivet-bord:#c9d1d8;--reflet:#fff;
+  --ecran-h:#141b21;--ecran-b:#0c1115;
+  --lcd:#c7d4b4;--lcd-encre:#1c2815;--lcd-bord:#8f9c80;
+  --froid:#2c6da6;--tiede:#a36a00;--chaud:#c2402b;--vert:#2f7a55;--violet:#6b4a9c;
   --ombre:none;
-  --r:0px;
+  --r:4px;
+  scrollbar-color:#aab5bf var(--fond);
 }
-/* La variante claire, le même calque tiré de jour sur papier : demandée le 29 novembre 2026
-   (« site prof : mets une option style clair ou sombre »). Elle ne s'applique que si le lecteur la
-   choisit, par le bouton de la barre (option « apparence: choix » de SITE.md) : sans choix, le
-   calque reste sombre, comme il a été retenu. */
-:root[data-theme="light"]{
-  --fond:#eceef0;
-  --carte:#f8f9fa;
-  --carte2:#e6e9ec;
-  --encre:#1b1f24;
-  --encre2:#4f5862;
-  --trait:rgba(27,31,36,.42);
-  --trait2:rgba(27,31,36,.16);
-  --crayon:#c23a2b;
-  --froid:#2c6da6;--tiede:#a3701a;--chaud:#c23a2b;--vert:#2f7a55;--violet:#6b4a9c;
-  scrollbar-color:#b6bcc3 var(--fond);
+/* le sombre : la salle de supervision de nuit, écrans allumés */
+:root[data-theme="dark"]{
+  --fond:#0e1419;
+  --carte:#151d24;
+  --carte2:#1c262f;
+  --encre:#e4ebf0;
+  --encre2:#98a6b3;
+  --trait:rgba(228,235,240,.36);
+  --trait2:rgba(228,235,240,.12);
+  --crayon:#3cc9ad;
+  --signal:#37e08a;
+  --voyant:#37e08a;
+  --acier:#0a0f13;
+  --grille:rgba(228,235,240,.04);
+  --platine-h:#1f2830;--platine-b:#151c23;--module-h:#19222a;--module-b:#141b21;
+  --bord-metal:#3b4752;--rivet:#8a96a1;--rivet-bord:#2a333b;--reflet:rgba(255,255,255,.06);
+  --ecran-h:#070b0e;--ecran-b:#04070a;
+  --lcd:#22301c;--lcd-encre:#b6e892;--lcd-bord:#3d5232;
+  --froid:#6db4f5;--tiede:#ffd27a;--chaud:#ff7a63;--vert:#8fe0b0;--violet:#c9b3ff;
+  --ombre:none;
+  --r:4px;
+  scrollbar-color:#36414b var(--fond);
 }
+
+@font-face{font-family:'Barlow Semi Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(polices/barlow-semi-condensed-600-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Barlow Semi Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(polices/barlow-semi-condensed-600-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Barlow Semi Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(polices/barlow-semi-condensed-700-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Barlow Semi Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(polices/barlow-semi-condensed-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 body{font-family:"Titillium Web",sans-serif}
 h1,h2,h3,h4,.gro{font-family:"Titillium Web","Helvetica Neue",Arial,sans-serif}
@@ -247,13 +274,13 @@ nav.portes .porte .ico{stroke:var(--encre2)}
 }
 @media (max-width:760px){.rubriques{grid-template-columns:1fr;gap:30px}}
 .rubrique{border-top:1px solid var(--trait);padding-top:16px;min-width:0}
-.rubrique h2{
+.rubrique :is(h2,h3){
   display:flex;align-items:baseline;gap:12px;margin:0 0 6px;padding:0;border:0;
   font-family:"Titillium Web",sans-serif;font-weight:700;font-size:22px;line-height:1.2;letter-spacing:-.005em;
 }
-.rubrique h2 a{color:var(--encre);text-decoration:none}
-.rubrique h2 a:hover{color:var(--crayon)}
-.rubrique h2 .n,.rubrique li .n{
+.rubrique :is(h2,h3) a{color:var(--encre);text-decoration:none}
+.rubrique :is(h2,h3) a:hover{color:var(--crayon)}
+.rubrique :is(h2,h3) .n,.rubrique li .n{
   margin-left:auto;font-weight:400;font-size:13.5px;color:var(--encre2);white-space:nowrap;
   font-variant-numeric:tabular-nums;
 }
@@ -265,6 +292,24 @@ nav.portes .porte .ico{stroke:var(--encre2)}
   flex:1;min-width:0;display:block;padding:9px 0;color:var(--encre);text-decoration:none;font-size:16.5px;
 }
 .rubrique li a:hover{color:var(--crayon)}
+/* les sections (« § » de rubriques:, 29 novembre 2026) : une par formation, nettement séparées */
+.section-rubriques{margin:56px 0 0}
+.section-rubriques:first-child{margin-top:36px}
+.section-rubriques>header{border-top:3px solid var(--encre);padding-top:12px;margin:0 0 4px}
+.section-rubriques>header h2{
+  margin:0;padding:0;border:0;font-family:"Titillium Web",sans-serif;font-weight:700;
+  font-size:clamp(24px,2.6vw,30px);line-height:1.15;letter-spacing:-.01em;color:var(--encre);
+}
+.section-rubriques>header h2::before{display:none}
+.section-rubriques>header p{margin:4px 0 0;font-size:15.5px;color:var(--encre2)}
+.section-rubriques .rubriques{margin-top:22px}
+.section-rubriques .rubrique h3{font-size:20px}
+.rubrique h3::before{display:none}
+:root .doc-plan .doc-section{
+  margin:22px 0 4px;padding:8px 6px 0;border-top:2px solid var(--encre);
+  font-family:"Titillium Web",sans-serif;font-weight:700;font-size:15.5px;color:var(--encre);
+}
+:root .doc-plan .doc-section:first-of-type{margin-top:10px}
 .portes-courtes{display:flex;flex-wrap:wrap;gap:8px 28px;margin:44px 0 0;padding-top:16px;border-top:1px solid var(--trait2)}
 .portes-courtes a{display:inline-flex;align-items:baseline;gap:8px;color:var(--encre);text-decoration:none;font-size:15.5px}
 .portes-courtes a:hover{color:var(--crayon)}
@@ -356,6 +401,228 @@ td{border-bottom:1px solid var(--trait2)}
 input,textarea{caret-color:var(--crayon)}
 :where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--crayon);outline-offset:2px}
 a{color:var(--encre);text-underline-offset:3px;text-decoration-thickness:1px}
-html{scrollbar-color:#3a424b var(--fond);scrollbar-width:thin}
-html[data-theme="light"]{scrollbar-color:#b6bcc3 var(--fond)}
+html{scrollbar-width:thin}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important}}
+
+/* ═══ L'ATELIER — 29 novembre 2026 au soir ═══════════════════════════════
+   « Un look affirmé, plus accès industries, froid et manutention. » Ce qui le fait, sans charger :
+   la barre en plaque d'acier soulignée d'une bande de danger jaune et noire, les titres en Barlow
+   Semi Condensed (le dessin des panneaux et des marquages), les sections numérotées comme des
+   allées d'entrepôt, les rubriques en étiquettes de rayonnage, la page lue marquée au jaune. Le
+   texte courant reste au Titillium, qui a son italique.
+   ═══════════════════════════════════════════════════════════════════════ */
+:root{--titres:"Barlow Semi Condensed","Titillium Web","Arial Narrow",sans-serif;
+  --bande:repeating-linear-gradient(-45deg,var(--signal) 0 9px,#111820 9px 18px)}
+
+/* ─── la barre : une plaque d'acier, et la bande de danger dessous ─── */
+:root .doc-barre{background:var(--acier);color:#eef2f5;border-bottom:0}
+:root .doc-barre::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:var(--bande);pointer-events:none}
+:root .doc-barre .titre{color:#eef2f5;font-family:var(--titres);font-weight:700;font-size:17px;letter-spacing:.01em}
+:root .doc-barre button,:root .doc-barre .bouton{
+  background:transparent;color:#eef2f5;border:1px solid rgba(238,242,245,.32);border-radius:2px;
+  font-family:var(--titres);font-weight:600;font-size:14px;letter-spacing:.02em;
+}
+:root .doc-barre button:hover,:root .doc-barre .bouton:hover{border-color:var(--signal);color:var(--signal)}
+:root .doc-plan{padding-top:26px}
+
+/* ─── les titres ─── */
+header.tete h1,.page[data-page] h2,.page[data-page] h3,.rubrique-groupe h2,.espace>h2,
+.rubrique :is(h2,h3),.section-rubriques>header h2{font-family:var(--titres);letter-spacing:0}
+header.tete h1{font-weight:700;font-size:clamp(30px,3.8vw,44px);line-height:1.06}
+/* l'accueil seul porte son titre en capitales, comme un panneau ; un long titre de cours se lit mieux en casse normale */
+.page:has(.rubriques) header.tete h1{font-size:clamp(34px,4.4vw,52px);line-height:1.02;text-transform:uppercase;letter-spacing:.005em}
+header.tete h1 span{text-transform:none;font-weight:600;color:var(--encre2);margin-top:6px;font-size:.6em;letter-spacing:0}
+header.tete .accroche{font-size:18px}
+.page[data-page] h2{font-weight:700;font-size:1.55em;border-bottom:2px solid var(--encre);padding-bottom:4px}
+.page[data-page] h3{font-weight:700}
+
+/* ─── la recherche : un champ net, bordé d'acier ─── */
+.chercher input{background:var(--carte);border:2px solid var(--encre);border-radius:2px}
+.chercher input:focus{border-color:var(--crayon)}
+
+/* ─── les sections : des allées numérotées ─── */
+.page:has(.rubriques){counter-reset:allee}
+.section-rubriques{counter-increment:allee;margin-top:64px}
+.section-rubriques:first-child{margin-top:40px}
+.section-rubriques>header{
+  display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:20px;
+  background:var(--acier);color:#eef2f5;border:0;padding:14px 22px 14px 0;margin:0;position:relative;
+}
+.section-rubriques>header::before{
+  content:counter(allee,decimal-leading-zero);grid-row:1 / span 2;align-self:stretch;
+  display:flex;align-items:center;justify-content:center;min-width:76px;margin:-14px 0;
+  background:var(--signal);color:#111820;font-family:var(--titres);font-weight:700;font-size:34px;line-height:1;
+}
+.section-rubriques>header::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:var(--bande)}
+.section-rubriques>header h2{color:#fff;font-weight:700;font-size:clamp(25px,3vw,34px);line-height:1.05;text-transform:uppercase;letter-spacing:.01em}
+.section-rubriques>header p{color:#b9c4ce;margin:4px 0 0;font-size:15.5px;grid-column:2}
+.section-rubriques .rubriques{margin-top:30px;gap:24px}
+@media (max-width:760px){
+  .section-rubriques>header{column-gap:14px;padding-right:14px}
+  .section-rubriques>header::before{min-width:54px;font-size:26px}
+}
+
+/* ─── les rubriques : des étiquettes de rayonnage ─── */
+.rubrique{background:var(--carte);border:1px solid var(--trait2);border-top:5px solid var(--encre);padding:16px 20px 8px}
+.rubrique :is(h2,h3),.section-rubriques .rubrique h3{font-weight:700;font-size:23px;line-height:1.1}
+.rubrique :is(h2,h3) .n,.rubrique li .n{font-family:"Share Tech Mono",ui-monospace,monospace;font-size:13px;color:var(--encre2)}
+.rubrique :is(h2,h3) .n{background:var(--carte2);padding:2px 7px;border-radius:2px}
+.rubrique:hover{border-top-color:var(--signal)}
+.rubrique li a:hover,.rubrique :is(h2,h3) a:hover{color:var(--crayon)}
+
+/* ─── la page d'une rubrique ─── */
+.rubrique-groupe h2{font-weight:700;font-size:25px;padding-left:12px;border-left:6px solid var(--signal)}
+.liste-pages{border-top:2px solid var(--encre)}
+.liste-pages a.lien,.liste-pages .lien{padding-left:14px;border-left:3px solid transparent}
+.liste-pages a.lien:hover{border-left-color:var(--crayon)}
+.liste-pages .t{font-family:var(--titres);font-weight:600;font-size:19px;letter-spacing:.005em}
+
+/* ─── le plan : les sections en plaques, la page lue au jaune ─── */
+:root .doc-plan .doc-section{
+  background:var(--acier);color:#fff;border:0;border-left:6px solid var(--signal);
+  margin:20px 0 6px;padding:7px 10px;font-family:var(--titres);font-weight:700;font-size:15px;
+  text-transform:uppercase;letter-spacing:.03em;
+}
+:root .doc-plan .doc-section:first-of-type{margin-top:12px}
+:root .doc-plan summary{font-family:var(--titres);font-weight:600;font-size:16px}
+:root .doc-plan a[aria-current="page"]{border-left:4px solid var(--signal);background:var(--carte2);font-weight:700}
+:root .doc-plan a:hover{color:var(--crayon)}
+
+/* ─── les surfaces ─── */
+::selection{background:var(--signal);color:#111820}
+.portes-courtes{border-top:2px solid var(--encre)}
+.portes-courtes a{font-family:var(--titres);font-weight:600;font-size:16.5px}
+th{background:var(--carte2)}
+
+/* ═══ LA SUPERVISION — 29 novembre 2026 au soir (« c ») ════════════════
+   Retenue parmi trois propositions (la chambre froide, l'entrepôt, la supervision). Elle reprend la
+   charpente de « L'ATELIER », juste au-dessus (Barlow Semi Condensed pour les titres, sections
+   numérotées, plan en plaques), et l'habille en salle des machines : une trame de synoptique, une
+   barre en métal brossé et sa ligne d'état, des platines rivetées à afficheur, des modules
+   d'automate à voyant vert et compteur LCD, une conduite où l'eau circule sous chaque section.
+   ═══════════════════════════════════════════════════════════════════════ */
+:root body{
+  background-color:var(--fond);
+  background-image:linear-gradient(var(--grille) 1px,transparent 1px),linear-gradient(90deg,var(--grille) 1px,transparent 1px);
+  background-size:24px 24px;
+}
+
+/* ─── la barre : métal brossé, et la ligne d'état dessous ─── */
+:root .doc-barre{
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px),linear-gradient(180deg,#3a4651,#232b33);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
+}
+:root[data-theme="dark"] .doc-barre{background:repeating-linear-gradient(90deg,rgba(255,255,255,.02) 0 1px,transparent 1px 3px),linear-gradient(180deg,#232c35,#141a20)}
+:root .doc-barre::after{bottom:-3px;height:3px;background:linear-gradient(90deg,var(--crayon),var(--voyant))}
+:root .doc-barre button:hover,:root .doc-barre .bouton:hover{border-color:var(--voyant);color:var(--voyant)}
+
+/* ─── la recherche ─── */
+.chercher input{background:var(--carte);border:1px solid var(--bord-metal);border-radius:6px;box-shadow:inset 0 2px 4px rgba(0,0,0,.08)}
+.chercher input:focus{border-color:var(--crayon);box-shadow:inset 0 2px 4px rgba(0,0,0,.08),0 0 0 3px color-mix(in srgb,var(--crayon) 22%,transparent)}
+
+/* ─── les sections : une platine rivetée, son afficheur, la conduite ─── */
+:root .section-rubriques{position:relative}
+:root .section-rubriques>header{
+  color:var(--encre);border:1px solid var(--bord-metal);border-radius:8px;padding:14px 26px 14px 0;overflow:hidden;
+  background:
+    radial-gradient(circle at calc(100% - 9px) 9px,var(--rivet) 0 2.5px,var(--rivet-bord) 3px,transparent 4px),
+    radial-gradient(circle at calc(100% - 9px) calc(100% - 9px),var(--rivet) 0 2.5px,var(--rivet-bord) 3px,transparent 4px),
+    linear-gradient(180deg,var(--platine-h),var(--platine-b));
+  box-shadow:inset 0 1px 0 var(--reflet),0 2px 0 rgba(0,0,0,.1),0 14px 26px -20px rgba(0,0,0,.5);
+}
+:root .section-rubriques>header::before{
+  content:counter(allee,decimal-leading-zero);margin:-14px 0;min-width:84px;
+  background:linear-gradient(180deg,var(--ecran-h),var(--ecran-b));color:var(--voyant);border-right:1px solid var(--bord-metal);
+  font-family:"Share Tech Mono",ui-monospace,monospace;font-weight:400;font-size:36px;letter-spacing:.04em;
+  text-shadow:0 0 12px color-mix(in srgb,var(--voyant) 70%,transparent);
+}
+:root .section-rubriques>header::after{
+  left:84px;right:0;bottom:0;height:4px;
+  background:repeating-linear-gradient(90deg,var(--crayon) 0 14px,color-mix(in srgb,var(--crayon) 25%,transparent) 14px 24px);
+  background-size:24px 4px;animation:supervision-flux 1.2s linear infinite;
+}
+@keyframes supervision-flux{to{background-position:24px 0}}
+:root .section-rubriques>header h2{color:var(--encre);text-transform:none;letter-spacing:-.005em}
+:root .section-rubriques>header p{color:var(--encre2)}
+@media (max-width:760px){:root .section-rubriques>header::before{min-width:60px;font-size:28px}:root .section-rubriques>header::after{left:60px}}
+
+/* ─── les rubriques : des modules d'automate ─── */
+:root .rubrique{
+  background:linear-gradient(180deg,var(--module-h),var(--module-b));border:1px solid var(--bord-metal);
+  border-radius:8px;padding:16px 20px 10px;
+  box-shadow:inset 0 1px 0 var(--reflet),inset 0 4px 0 var(--crayon),0 2px 0 rgba(0,0,0,.08);
+}
+:root .rubrique:hover{border-top-color:var(--bord-metal);box-shadow:inset 0 1px 0 var(--reflet),inset 0 4px 0 var(--voyant),0 10px 22px -16px rgba(0,0,0,.45)}
+:root .rubrique :is(h2,h3) a::before{
+  content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 10px 2px 0;vertical-align:middle;
+  background:radial-gradient(circle at 35% 35%,#c8ffe0,var(--voyant) 45%,#14894c);
+  box-shadow:0 0 8px color-mix(in srgb,var(--voyant) 80%,transparent);
+}
+:root .rubrique :is(h2,h3) .n{
+  background:var(--lcd);color:var(--lcd-encre);border:1px solid var(--lcd-bord);border-radius:3px;padding:2px 8px;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.18);
+}
+:root .rubrique li .n{color:var(--crayon)}
+
+/* ─── la page d'une rubrique ─── */
+:root .rubrique-groupe h2{border-left:6px solid var(--crayon)}
+:root .liste-pages{border-top:1px solid var(--bord-metal)}
+:root .liste-pages a.lien:hover{background:var(--carte);border-left-color:var(--voyant)}
+
+/* ─── le plan : les sections en plaques sombres, un voyant chacune ─── */
+:root .doc-plan .doc-section{
+  background:linear-gradient(180deg,#2c3640,#1c242b);color:#fff;border-left:0;border-radius:4px;padding-left:28px;position:relative;
+}
+:root .doc-plan .doc-section::before{
+  content:"";position:absolute;left:10px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;
+  background:var(--voyant);box-shadow:0 0 6px var(--voyant);
+}
+:root .doc-plan a[aria-current="page"]{border-left-color:var(--voyant)}
+:root .portes-courtes{border-top:1px solid var(--bord-metal)}
+::selection{background:var(--voyant);color:#06140c}
+@media (prefers-reduced-motion:reduce){:root .section-rubriques>header::after{animation:none}}
+
+/* ─── les pages de contenu, à la supervision (29 novembre 2026, « applique aussi aux différentes pages ») ───
+   Cours, manuel, régulation, domotique, exercices : les encadrés deviennent des modules, les outils
+   de calcul des platines à afficheur, les tableaux des tableaux de points. */
+:root .page[data-page] h2{border-bottom:1px solid var(--bord-metal);padding:0 0 6px 14px;position:relative}
+:root .page[data-page] h2::after{
+  content:"";position:absolute;left:0;top:.18em;bottom:.55em;width:5px;border-radius:2px;background:var(--crayon);
+}
+:root .cle,:root .formule,:root .piege,:root .mission,:root .encadre,:root .exo{
+  background:linear-gradient(180deg,var(--module-h),var(--module-b));border:1px solid var(--bord-metal);
+  border-left:1px solid var(--bord-metal);border-radius:6px;box-shadow:inset 0 1px 0 var(--reflet),inset 4px 0 0 var(--accent-bloc,var(--crayon));
+}
+:root .cle{--accent-bloc:var(--voyant)}
+:root .piege{--accent-bloc:var(--chaud)}
+:root .exo{--accent-bloc:var(--vert)}
+:root .formule>p:first-child{
+  background:linear-gradient(180deg,var(--ecran-h),var(--ecran-b));color:var(--voyant);
+  border-radius:4px;padding:8px 12px;margin:0 0 10px;text-shadow:0 0 8px color-mix(in srgb,var(--voyant) 45%,transparent);
+  overflow-x:auto;
+}
+/* les outils de calcul : une platine, sa tête sombre, ses afficheurs LCD */
+:root .outil{border:1px solid var(--bord-metal);border-radius:8px;background:linear-gradient(180deg,var(--platine-h),var(--platine-b));
+  box-shadow:inset 0 1px 0 var(--reflet),0 2px 0 rgba(0,0,0,.08)}
+:root .tete-outil{background:linear-gradient(180deg,#2c3640,#1c242b);color:#eef2f5;border-bottom:3px solid var(--crayon)}
+:root .tete-outil *{color:inherit}
+:root .champ .v,:root .res .gros{
+  background:var(--lcd);color:var(--lcd-encre);border:1px solid var(--lcd-bord);border-radius:3px;
+  padding:2px 8px;box-shadow:inset 0 1px 3px rgba(0,0,0,.18);font-family:"Share Tech Mono",ui-monospace,monospace;
+}
+:root .res{background:transparent;padding:10px 0 0}
+:root .res .gros{padding:8px 12px}
+/* les tableaux : la tête en bandeau sombre, comme un tableau de points */
+:root .page table{border-collapse:separate;border-spacing:0;border:1px solid var(--bord-metal);border-radius:6px;overflow:hidden}
+:root .page th{background:linear-gradient(180deg,#2c3640,#1c242b);color:#eef2f5;border-bottom:2px solid var(--crayon)}
+:root .page tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--carte2) 55%,transparent)}
+/* les figures et les schémas : sous un cadre de platine */
+:root .page figure img,:root .schema{border:1px solid var(--bord-metal);border-radius:6px}
+:root figcaption{font-size:14px;color:var(--encre2)}
+/* les replis : un bord vert d'eau, le titre au Barlow */
+:root .appro{border-left:3px solid var(--bord-metal);border-radius:0 6px 6px 0}
+:root .appro[open]{border-left-color:var(--crayon)}
+:root .titre-appro{font-family:var(--titres);font-weight:600;font-size:18px;letter-spacing:0}
+:root .replis>.chapeau{font-family:var(--titres);font-size:14px;letter-spacing:.02em;text-transform:none;color:var(--crayon)}
+:root .tete-outil :is(p,.k,.sous,small){color:#b9c4ce;opacity:1}
+:root .tete-outil .k{color:var(--voyant);letter-spacing:.06em}

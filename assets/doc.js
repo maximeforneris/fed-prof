@@ -180,7 +180,17 @@
     return false;
   });
 
+  /* Les sections de « rubriques: » (29 novembre 2026, « dissocie bien tous les BTS ») : un
+     intertitre avant la premiere rubrique de chacune. */
+  var sectionCour = null;
   espaces.forEach(function (esp) {
+    if (window.PLAN.rubriques && esp.section && esp.section !== sectionCour) {
+      var st = document.createElement("p");
+      st.className = "doc-section";
+      st.textContent = esp.section;
+      plan.appendChild(st);
+    }
+    if (window.PLAN.rubriques) sectionCour = esp.section || null;
     var pages = [];
     (esp.groupes || []).forEach(function (g) { pages = pages.concat(g.pages || []); });
     /* Une page « annexe » (un plan d'installation range dans une sequence par « dans-sequences: »,

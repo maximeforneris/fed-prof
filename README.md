@@ -1,4 +1,4 @@
-# Ressources enseignement fluides énergétiques
+# Ressources d'enseignement
 
 Site **produit automatiquement**. Ne rien modifier ici :
 toute modification est effacee a la prochaine publication.

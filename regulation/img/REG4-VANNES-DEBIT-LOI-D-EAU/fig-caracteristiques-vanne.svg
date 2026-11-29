@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 596" width="760" height="596" font-family="Arial, Helvetica, sans-serif"><rect x="0" y="0" width="760" height="596" fill="#fff"/><text x="14" y="24" font-size="14.5" text-anchor="start" fill="#111" font-weight="bold">La caractéristique d'une vanne, et pourquoi on choisit l'égal pourcentage sur une batterie</text>
+<text x="14" y="44" font-size="11" text-anchor="start" fill="#444" font-style="italic">courbes types ; la batterie est un modèle à une constante (a = 0,25), à relire sur un catalogue</text>
+<text x="14" y="68" font-size="12.5" text-anchor="start" fill="#111" font-weight="bold">A · débit selon l'ouverture, vanne seule</text>
+<line x1="70" y1="106" x2="70" y2="306" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="70" y="321" font-size="10" text-anchor="middle" fill="#444">0</text>
+<line x1="135" y1="106" x2="135" y2="306" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="135" y="321" font-size="10" text-anchor="middle" fill="#444">25</text>
+<line x1="200" y1="106" x2="200" y2="306" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="200" y="321" font-size="10" text-anchor="middle" fill="#444">50</text>
+<line x1="265" y1="106" x2="265" y2="306" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="265" y="321" font-size="10" text-anchor="middle" fill="#444">75</text>
+<line x1="330" y1="106" x2="330" y2="306" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="330" y="321" font-size="10" text-anchor="middle" fill="#444">100</text>
+<line x1="70" y1="306" x2="330" y2="306" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="64" y="310" font-size="10" text-anchor="end" fill="#444">0</text>
+<line x1="70" y1="256" x2="330" y2="256" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="64" y="260" font-size="10" text-anchor="end" fill="#444">25</text>
+<line x1="70" y1="206" x2="330" y2="206" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="64" y="210" font-size="10" text-anchor="end" fill="#444">50</text>
+<line x1="70" y1="156" x2="330" y2="156" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="64" y="160" font-size="10" text-anchor="end" fill="#444">75</text>
+<line x1="70" y1="106" x2="330" y2="106" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="64" y="110" font-size="10" text-anchor="end" fill="#444">100</text>
+<line x1="70" y1="306" x2="338" y2="306" stroke="#111" stroke-width="1.3"/>
+<line x1="70" y1="306" x2="70" y2="98" stroke="#111" stroke-width="1.3"/>
+<text x="338" y="336" font-size="11" text-anchor="end" fill="#111" font-weight="bold">ouverture (%)</text>
+<text x="66" y="92" font-size="11" text-anchor="start" fill="#111" font-weight="bold">débit (%)</text>
+<polyline points="70,306 83,296 96,286 109,276 122,266 135,256 148,246 161,236 174,226 187,216 200,206 213,196 226,186 239,176 252,166 265,156 278,146 291,136 304,126 317,116 330,106" fill="none" stroke="#8a8a8a" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="70,299.333 75.2,298.864 80.4,298.362 85.6,297.824 90.8,297.249 96,296.633 101.2,295.973 106.4,295.267 111.6,294.512 116.8,293.703 122,292.838 127.2,291.911 132.4,290.919 137.6,289.858 142.8,288.722 148,287.505 153.2,286.204 158.4,284.81 163.6,283.318 168.8,281.722 174,280.013 179.2,278.184 184.4,276.226 189.6,274.13 194.8,271.886 200,269.485 205.2,266.915 210.4,264.164 215.6,261.219 220.8,258.067 226,254.692 231.2,251.081 236.4,247.215 241.6,243.077 246.8,238.648 252,233.907 257.2,228.832 262.4,223.4 267.6,217.586 272.8,211.362 278,204.701 283.2,197.57 288.4,189.938 293.6,181.768 298.8,173.023 304,163.663 309.2,153.644 314.4,142.919 319.6,131.44 324.8,119.152 330,106" fill="none" stroke="#1f5f99" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="70,306 75.2,277.716 80.4,266 85.6,257.01 90.8,249.431 96,242.754 101.2,236.718 106.4,231.167 111.6,226 116.8,221.147 122,216.557 127.2,212.192 132.4,208.02 137.6,204.02 142.8,200.17 148,196.455 153.2,192.863 158.4,189.381 163.6,186 168.8,182.712 174,179.509 179.2,176.385 184.4,173.335 189.6,170.353 194.8,167.436 200,164.579 205.2,161.778 210.4,159.031 215.6,156.334 220.8,153.685 226,151.081 231.2,148.52 236.4,146 241.6,143.519 246.8,141.076 252,138.668 257.2,136.294 262.4,133.953 267.6,131.644 272.8,129.365 278,127.115 283.2,124.892 288.4,122.697 293.6,120.528 298.8,118.383 304,116.263 309.2,114.167 314.4,112.093 319.6,110.041 324.8,108.01 330,106" fill="none" stroke="#c2611a" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="205.2" y="186" font-size="11" text-anchor="start" fill="#8a8a8a" font-weight="bold">linéaire</text>
+<text x="226" y="266" font-size="11" text-anchor="start" fill="#1f5f99" font-weight="bold">égal %</text>
+<text x="106.4" y="174" font-size="11" text-anchor="start" fill="#c2611a" font-weight="bold">ouverture rapide</text>
+<text x="410" y="68" font-size="12.5" text-anchor="start" fill="#111" font-weight="bold">B · puissance de la batterie selon l'ouverture</text>
+<line x1="470" y1="106" x2="470" y2="306" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="470" y="321" font-size="10" text-anchor="middle" fill="#444">0</text>
+<line x1="535" y1="106" x2="535" y2="306" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="535" y="321" font-size="10" text-anchor="middle" fill="#444">25</text>
+<line x1="600" y1="106" x2="600" y2="306" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="600" y="321" font-size="10" text-anchor="middle" fill="#444">50</text>
+<line x1="665" y1="106" x2="665" y2="306" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="665" y="321" font-size="10" text-anchor="middle" fill="#444">75</text>
+<line x1="730" y1="106" x2="730" y2="306" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="730" y="321" font-size="10" text-anchor="middle" fill="#444">100</text>
+<line x1="470" y1="306" x2="730" y2="306" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="464" y="310" font-size="10" text-anchor="end" fill="#444">0</text>
+<line x1="470" y1="256" x2="730" y2="256" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="464" y="260" font-size="10" text-anchor="end" fill="#444">25</text>
+<line x1="470" y1="206" x2="730" y2="206" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="464" y="210" font-size="10" text-anchor="end" fill="#444">50</text>
+<line x1="470" y1="156" x2="730" y2="156" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="464" y="160" font-size="10" text-anchor="end" fill="#444">75</text>
+<line x1="470" y1="106" x2="730" y2="106" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="464" y="110" font-size="10" text-anchor="end" fill="#444">100</text>
+<line x1="470" y1="306" x2="738" y2="306" stroke="#111" stroke-width="1.3"/>
+<line x1="470" y1="306" x2="470" y2="98" stroke="#111" stroke-width="1.3"/>
+<text x="738" y="336" font-size="11" text-anchor="end" fill="#111" font-weight="bold">ouverture (%)</text>
+<text x="466" y="92" font-size="11" text-anchor="start" fill="#111" font-weight="bold">puissance (%)</text>
+<polyline points="470,306 475.2,287.481 480.4,271.517 485.6,257.613 490.8,245.394 496,234.571 501.2,224.919 506.4,216.256 511.6,208.439 516.8,201.349 522,194.889 527.2,188.979 532.4,183.551 537.6,178.549 542.8,173.925 548,169.636 553.2,165.649 558.4,161.932 563.6,158.459 568.8,155.206 574,152.154 579.2,149.284 584.4,146.58 589.6,144.028 594.8,141.616 600,139.333 605.2,137.169 610.4,135.114 615.6,133.16 620.8,131.301 626,129.529 631.2,127.839 636.4,126.225 641.6,124.681 646.8,123.204 652,121.789 657.2,120.433 662.4,119.131 667.6,117.881 672.8,116.68 678,115.524 683.2,114.411 688.4,113.339 693.6,112.306 698.8,111.31 704,110.348 709.2,109.419 714.4,108.521 719.6,107.653 724.8,106.813 730,106" fill="none" stroke="#8a8a8a" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="470,276.588 475.2,274.776 480.4,272.87 485.6,270.866 490.8,268.761 496,266.553 501.2,264.24 506.4,261.82 511.6,259.291 516.8,256.653 522,253.903 527.2,251.042 532.4,248.07 537.6,244.987 542.8,241.795 548,238.496 553.2,235.092 558.4,231.587 563.6,227.983 568.8,224.286 574,220.502 579.2,216.635 584.4,212.692 589.6,208.681 594.8,204.609 600,200.484 605.2,196.315 610.4,192.112 615.6,187.883 620.8,183.638 626,179.387 631.2,175.139 636.4,170.906 641.6,166.695 646.8,162.517 652,158.381 657.2,154.295 662.4,150.269 667.6,146.309 672.8,142.423 678,138.618 683.2,134.899 688.4,131.273 693.6,127.743 698.8,124.315 704,120.99 709.2,117.772 714.4,114.663 719.6,111.664 724.8,108.777 730,106" fill="none" stroke="#1f5f99" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="516.8" y="150" font-size="11" text-anchor="start" fill="#8a8a8a" font-weight="bold">vanne linéaire</text>
+<text x="605.2" y="226" font-size="11" text-anchor="start" fill="#1f5f99" font-weight="bold">vanne égal %</text>
+<text x="14" y="364" font-size="11.5" text-anchor="start" fill="#111">Une batterie donne déjà 83 % de sa puissance à 50 % de débit : l'eau qui passe lentement a le temps de céder sa</text>
+<text x="14" y="382" font-size="11.5" text-anchor="start" fill="#111">chaleur. Avec une vanne linéaire, toute la régulation se joue dans le premier tiers de la course, et la boucle</text>
+<text x="14" y="400" font-size="11.5" text-anchor="start" fill="#111">devient nerveuse. L'égal pourcentage, qui donne peu de débit sur la première moitié de course, compense :</text>
+<text x="14" y="418" font-size="11.5" text-anchor="start" fill="#111">la puissance suit à peu près l'ouverture (B, en bleu). C'est ce que veut la bande proportionnelle.</text>
+<rect x="14" y="446" width="732" height="136" rx="0" fill="#f4f4f1" stroke="#8a8a8a" stroke-width="0.8"/>
+<text x="26" y="468" font-size="12" text-anchor="start" fill="#111" font-weight="bold">L'autorité : la part de la vanne dans la perte de charge du circuit qu'elle règle</text>
+<text x="26" y="492" font-size="11.5" text-anchor="start" fill="#111">a = Δp vanne ouverte ÷ (Δp vanne ouverte + Δp du circuit à débit variable)</text>
+<text x="26" y="511" font-size="11.5" text-anchor="start" fill="#111">Une vanne de faible perte de charge (a petit) ne commence à réduire le débit qu'en fin de course : sa</text>
+<text x="26" y="530" font-size="11.5" text-anchor="start" fill="#111">caractéristique réelle tire vers l'ouverture rapide, quelle que soit sa caractéristique sur catalogue.</text>
+<text x="26" y="549" font-size="11.5" text-anchor="start" fill="#111">Ordre de grandeur courant : a de 0,3 à 0,5 au moins. Aucun des neuf sujets ne la fait calculer (relevé,</text>
+<text x="26" y="568" font-size="11.5" text-anchor="start" fill="#111">page 0) : on la garde pour expliquer pourquoi une vanne surdimensionnée « ne règle qu'à la fin ».</text></svg>

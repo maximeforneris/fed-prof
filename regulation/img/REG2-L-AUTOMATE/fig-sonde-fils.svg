@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" width="760" height="380" font-family="Arial, Helvetica, sans-serif"><rect x="0" y="0" width="760" height="380" fill="#fff"/><text x="14" y="24" font-size="15" text-anchor="start" fill="#111" font-weight="bold">Une sonde à résistance en 2, 3 ou 4 fils : ce que l'automate mesure</text>
+<text x="14" y="44" font-size="11" text-anchor="start" fill="#444" font-style="italic">R : la sonde ; r : chaque conducteur du câble ; I : le courant de mesure injecté par l'automate</text>
+<text x="130" y="76" font-size="13" text-anchor="middle" fill="#111" font-weight="bold">2 fils</text>
+<rect x="30" y="86" width="200" height="40" rx="3" fill="#111" stroke="#111" stroke-width="1.2"/>
+<text x="130" y="111" font-size="11" text-anchor="middle" fill="#fff" font-weight="bold">entrée de l'automate</text>
+<line x1="70" y1="126" x2="70" y2="250" stroke="#1f5f99" stroke-width="1.8"/>
+<rect x="63" y="170" width="14" height="26" rx="0" fill="#fff" stroke="#8a8a8a" stroke-width="1"/>
+<text x="80" y="188" font-size="11" text-anchor="start" fill="#555" font-style="italic">r</text>
+<line x1="190" y1="126" x2="190" y2="250" stroke="#1f5f99" stroke-width="1.8"/>
+<rect x="183" y="170" width="14" height="26" rx="0" fill="#fff" stroke="#8a8a8a" stroke-width="1"/>
+<text x="200" y="188" font-size="11" text-anchor="start" fill="#555" font-style="italic">r</text>
+<line x1="70" y1="250" x2="100" y2="250" stroke="#111" stroke-width="1.6"/>
+<line x1="160" y1="250" x2="190" y2="250" stroke="#111" stroke-width="1.6"/>
+<circle cx="70" cy="250" r="2.6" fill="#111" stroke="#111" stroke-width="1.2"/>
+<circle cx="190" cy="250" r="2.6" fill="#111" stroke="#111" stroke-width="1.2"/>
+<rect x="100" y="239" width="60" height="22" rx="0" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="130" y="255" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">R</text>
+<text x="130" y="292" font-size="12" text-anchor="middle" fill="#1f5f99" font-weight="bold">lu : R + 2r</text>
+<text x="130" y="314" font-size="11" text-anchor="middle" fill="#111">le câble s'ajoute</text>
+<text x="130" y="328.85" font-size="11" text-anchor="middle" fill="#111">à la sonde</text>
+<text x="380" y="76" font-size="13" text-anchor="middle" fill="#111" font-weight="bold">3 fils</text>
+<rect x="280" y="86" width="200" height="40" rx="3" fill="#111" stroke="#111" stroke-width="1.2"/>
+<text x="380" y="111" font-size="11" text-anchor="middle" fill="#fff" font-weight="bold">entrée de l'automate</text>
+<line x1="306" y1="126" x2="306" y2="250" stroke="#1f5f99" stroke-width="1.8"/>
+<rect x="299" y="170" width="14" height="26" rx="0" fill="#fff" stroke="#8a8a8a" stroke-width="1"/>
+<text x="316" y="188" font-size="11" text-anchor="start" fill="#555" font-style="italic">r</text>
+<line x1="336" y1="126" x2="336" y2="250" stroke="#c2611a" stroke-width="1.8"/>
+<rect x="329" y="170" width="14" height="26" rx="0" fill="#fff" stroke="#8a8a8a" stroke-width="1"/>
+<text x="346" y="188" font-size="11" text-anchor="start" fill="#555" font-style="italic">r</text>
+<line x1="454" y1="126" x2="454" y2="250" stroke="#1f5f99" stroke-width="1.8"/>
+<rect x="447" y="170" width="14" height="26" rx="0" fill="#fff" stroke="#8a8a8a" stroke-width="1"/>
+<text x="464" y="188" font-size="11" text-anchor="start" fill="#555" font-style="italic">r</text>
+<line x1="306" y1="250" x2="350" y2="250" stroke="#111" stroke-width="1.6"/>
+<line x1="410" y1="250" x2="454" y2="250" stroke="#111" stroke-width="1.6"/>
+<circle cx="306" cy="250" r="2.6" fill="#111" stroke="#111" stroke-width="1.2"/>
+<circle cx="336" cy="250" r="2.6" fill="#111" stroke="#111" stroke-width="1.2"/>
+<circle cx="454" cy="250" r="2.6" fill="#111" stroke="#111" stroke-width="1.2"/>
+<rect x="350" y="239" width="60" height="22" rx="0" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="380" y="255" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">R</text>
+<text x="380" y="292" font-size="12" text-anchor="middle" fill="#1f5f99" font-weight="bold">lu : (R + 2r) − 2r = R</text>
+<text x="380" y="314" font-size="11" text-anchor="middle" fill="#111">le 2e fil du même côté</text>
+<text x="380" y="328.85" font-size="11" text-anchor="middle" fill="#111">mesure le câble</text>
+<text x="630" y="76" font-size="13" text-anchor="middle" fill="#111" font-weight="bold">4 fils</text>
+<rect x="530" y="86" width="200" height="40" rx="3" fill="#111" stroke="#111" stroke-width="1.2"/>
+<text x="630" y="111" font-size="11" text-anchor="middle" fill="#fff" font-weight="bold">entrée de l'automate</text>
+<line x1="550" y1="126" x2="550" y2="250" stroke="#1f5f99" stroke-width="1.8"/>
+<rect x="543" y="170" width="14" height="26" rx="0" fill="#fff" stroke="#8a8a8a" stroke-width="1"/>
+<text x="560" y="188" font-size="11" text-anchor="start" fill="#555" font-style="italic">r</text>
+<line x1="580" y1="126" x2="580" y2="250" stroke="#c2611a" stroke-width="1.8"/>
+<rect x="573" y="170" width="14" height="26" rx="0" fill="#fff" stroke="#8a8a8a" stroke-width="1"/>
+<text x="590" y="188" font-size="11" text-anchor="start" fill="#555" font-style="italic">r</text>
+<line x1="680" y1="126" x2="680" y2="250" stroke="#c2611a" stroke-width="1.8"/>
+<rect x="673" y="170" width="14" height="26" rx="0" fill="#fff" stroke="#8a8a8a" stroke-width="1"/>
+<text x="690" y="188" font-size="11" text-anchor="start" fill="#555" font-style="italic">r</text>
+<line x1="710" y1="126" x2="710" y2="250" stroke="#1f5f99" stroke-width="1.8"/>
+<rect x="703" y="170" width="14" height="26" rx="0" fill="#fff" stroke="#8a8a8a" stroke-width="1"/>
+<text x="720" y="188" font-size="11" text-anchor="start" fill="#555" font-style="italic">r</text>
+<line x1="550" y1="250" x2="600" y2="250" stroke="#111" stroke-width="1.6"/>
+<line x1="660" y1="250" x2="710" y2="250" stroke="#111" stroke-width="1.6"/>
+<circle cx="550" cy="250" r="2.6" fill="#111" stroke="#111" stroke-width="1.2"/>
+<circle cx="580" cy="250" r="2.6" fill="#111" stroke="#111" stroke-width="1.2"/>
+<circle cx="680" cy="250" r="2.6" fill="#111" stroke="#111" stroke-width="1.2"/>
+<circle cx="710" cy="250" r="2.6" fill="#111" stroke="#111" stroke-width="1.2"/>
+<rect x="600" y="239" width="60" height="22" rx="0" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="630" y="255" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">R</text>
+<text x="630" y="292" font-size="12" text-anchor="middle" fill="#1f5f99" font-weight="bold">lu : R</text>
+<text x="630" y="314" font-size="11" text-anchor="middle" fill="#111">deux fils portent I, deux</text>
+<text x="630" y="328.85" font-size="11" text-anchor="middle" fill="#111">lisent U sans courant</text>
+<text x="14" y="368" font-size="11.5" text-anchor="start" fill="#111" font-weight="bold">Pt1000 : 3,85 Ω/K, 10 Ω de câble font 2,6 K en 2 fils ; Pt100 : 0,385 Ω/K, la même boucle fait 26 K.</text></svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" width="1000" height="360" font-family="Arial, Helvetica, sans-serif"><rect x="0" y="0" width="1000" height="360" fill="#fff"/><text x="20" y="26" font-size="18.2" text-anchor="start" fill="#111" font-weight="bold">Le programme de la question C.6 de 2023, dessiné en blocs</text>
+<text x="20" y="44" font-size="14.3" text-anchor="start" fill="#444" font-style="italic">une entrée, un PID, puis deux chemins qui partagent sa sortie entre V1 et V2</text>
+<rect x="20" y="150" width="120" height="56" rx="3" fill="#fff" stroke="#1f5f99" stroke-width="1.6"/>
+<text x="80" y="175" font-size="14.95" text-anchor="middle" fill="#1f5f99" font-weight="bold">AI1</text>
+<text x="80" y="191" font-size="12.35" text-anchor="middle" fill="#444">T soufflage</text>
+<rect x="190" y="140" width="150" height="76" rx="3" fill="#f4f4f1" stroke="#111" stroke-width="1.6"/>
+<text x="265" y="175" font-size="14.95" text-anchor="middle" fill="#111" font-weight="bold">PID</text>
+<text x="265" y="191" font-size="12.35" text-anchor="middle" fill="#444">consigne 36 · bande 8 K</text>
+<text x="265" y="232" font-size="12.35" text-anchor="middle" fill="#444" font-style="italic">sens inverse : chauffe</text>
+<line x1="140" y1="178" x2="183" y2="178" stroke="#1f5f99" stroke-width="2"/>
+<path d="M190,178 L183.697,181.045 L183.697,174.955 z" fill="#1f5f99"/>
+<line x1="340" y1="178" x2="380" y2="178" stroke="#111" stroke-width="2"/>
+<line x1="380" y1="110" x2="380" y2="250" stroke="#111" stroke-width="2"/>
+<text x="346" y="200" font-size="12.35" text-anchor="start" fill="#111" font-weight="bold">0-100 %</text>
+<line x1="380" y1="110" x2="423" y2="110" stroke="#111" stroke-width="2"/>
+<path d="M430,110 L423.697,113.045 L423.697,106.955 z" fill="#111"/>
+<line x1="380" y1="250" x2="423" y2="250" stroke="#111" stroke-width="2"/>
+<path d="M430,250 L423.697,253.045 L423.697,246.955 z" fill="#111"/>
+<rect x="430" y="82" width="140" height="56" rx="3" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="500" y="107" font-size="14.95" text-anchor="middle" fill="#111" font-weight="bold">Fx</text>
+<text x="500" y="123" font-size="12.35" text-anchor="middle" fill="#444">y = 2 × x</text>
+<rect x="430" y="222" width="140" height="56" rx="3" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="500" y="247" font-size="14.95" text-anchor="middle" fill="#111" font-weight="bold">Fx</text>
+<text x="500" y="263" font-size="12.35" text-anchor="middle" fill="#444">y = 2 × x − 100</text>
+<line x1="570" y1="110" x2="613" y2="110" stroke="#111" stroke-width="2"/>
+<path d="M620,110 L613.697,113.045 L613.697,106.955 z" fill="#111"/>
+<line x1="570" y1="250" x2="613" y2="250" stroke="#111" stroke-width="2"/>
+<path d="M620,250 L613.697,253.045 L613.697,246.955 z" fill="#111"/>
+<rect x="620" y="82" width="140" height="56" rx="3" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="690" y="107" font-size="14.95" text-anchor="middle" fill="#111" font-weight="bold">Limiteur</text>
+<text x="690" y="123" font-size="12.35" text-anchor="middle" fill="#444">entre 0 et 100</text>
+<rect x="620" y="222" width="140" height="56" rx="3" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="690" y="247" font-size="14.95" text-anchor="middle" fill="#111" font-weight="bold">Limiteur</text>
+<text x="690" y="263" font-size="12.35" text-anchor="middle" fill="#444">entre 0 et 100</text>
+<line x1="760" y1="110" x2="803" y2="110" stroke="#c2611a" stroke-width="2"/>
+<path d="M810,110 L803.697,113.045 L803.697,106.955 z" fill="#c2611a"/>
+<line x1="760" y1="250" x2="803" y2="250" stroke="#c2611a" stroke-width="2"/>
+<path d="M810,250 L803.697,253.045 L803.697,246.955 z" fill="#c2611a"/>
+<rect x="810" y="82" width="160" height="56" rx="3" fill="#fff" stroke="#c2611a" stroke-width="1.6"/>
+<text x="890" y="107" font-size="14.95" text-anchor="middle" fill="#c2611a" font-weight="bold">AO1 → V1</text>
+<text x="890" y="123" font-size="12.35" text-anchor="middle" fill="#444">batterie de récupération</text>
+<rect x="810" y="222" width="160" height="56" rx="3" fill="#fff" stroke="#c2611a" stroke-width="1.6"/>
+<text x="890" y="247" font-size="14.95" text-anchor="middle" fill="#c2611a" font-weight="bold">AO2 → V2</text>
+<text x="890" y="263" font-size="12.35" text-anchor="middle" fill="#444">batterie chaudière</text>
+<text x="500" y="160" font-size="13" text-anchor="middle" fill="#444">PID 25 % → 50 → 50</text>
+<text x="500" y="300" font-size="13" text-anchor="middle" fill="#444">PID 25 % → −50 → 0</text>
+<text x="500" y="314" font-size="13" text-anchor="middle" fill="#444">PID 75 % → 50 → 50</text>
+<text x="500" y="174" font-size="13" text-anchor="middle" fill="#444">PID 75 % → 150 → 100</text>
+<text x="20" y="345" font-size="13.65" text-anchor="start" fill="#444">Les deux chemins se lisent en ordre : le Fx étire la demi-plage sur 0-100, le limiteur rabote ce qui sort de la plage. Valeurs du DR4 corrigé.</text></svg>

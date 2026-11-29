@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" width="760" height="500" font-family="Arial, Helvetica, sans-serif"><rect x="0" y="0" width="760" height="500" fill="#fff"/><text x="14" y="24" font-size="15" text-anchor="start" fill="#111" font-weight="bold">La séquence d'une CTA : du plus grand besoin de froid au plus grand besoin de chaud</text>
+<text x="14" y="44" font-size="11" text-anchor="start" fill="#444" font-style="italic">une sortie de régulateur pilote tout ; séquence type, valeurs de découpage inventées</text>
+<line x1="80" y1="80" x2="80" y2="320" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="80" y="335" font-size="10" text-anchor="middle" fill="#444">-100</text>
+<line x1="160" y1="80" x2="160" y2="320" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="160" y="335" font-size="10" text-anchor="middle" fill="#444">-75</text>
+<line x1="240" y1="80" x2="240" y2="320" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="240" y="335" font-size="10" text-anchor="middle" fill="#444">-50</text>
+<line x1="320" y1="80" x2="320" y2="320" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="320" y="335" font-size="10" text-anchor="middle" fill="#444">-25</text>
+<line x1="400" y1="80" x2="400" y2="320" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="400" y="335" font-size="10" text-anchor="middle" fill="#444">0</text>
+<line x1="480" y1="80" x2="480" y2="320" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="480" y="335" font-size="10" text-anchor="middle" fill="#444">+25</text>
+<line x1="560" y1="80" x2="560" y2="320" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="560" y="335" font-size="10" text-anchor="middle" fill="#444">+50</text>
+<line x1="640" y1="80" x2="640" y2="320" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="640" y="335" font-size="10" text-anchor="middle" fill="#444">+75</text>
+<line x1="720" y1="80" x2="720" y2="320" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="720" y="335" font-size="10" text-anchor="middle" fill="#444">+100</text>
+<line x1="80" y1="320" x2="720" y2="320" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="74" y="324" font-size="10" text-anchor="end" fill="#444">0</text>
+<line x1="80" y1="260" x2="720" y2="260" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="74" y="264" font-size="10" text-anchor="end" fill="#444">25</text>
+<line x1="80" y1="200" x2="720" y2="200" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="74" y="204" font-size="10" text-anchor="end" fill="#444">50</text>
+<line x1="80" y1="140" x2="720" y2="140" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="74" y="144" font-size="10" text-anchor="end" fill="#444">75</text>
+<line x1="80" y1="80" x2="720" y2="80" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="74" y="84" font-size="10" text-anchor="end" fill="#444">100</text>
+<line x1="80" y1="320" x2="728" y2="320" stroke="#111" stroke-width="1.3"/>
+<line x1="80" y1="320" x2="80" y2="72" stroke="#111" stroke-width="1.3"/>
+<text x="728" y="350" font-size="11" text-anchor="end" fill="#111" font-weight="bold">besoin (−100 % froid, +100 % chaud)</text>
+<text x="76" y="66" font-size="11" text-anchor="start" fill="#111" font-weight="bold">ouverture (%)</text>
+<polyline points="80,80 240,320 720,320" fill="none" stroke="#2c6da6" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="80,80 240,80 384,272 720,272" fill="none" stroke="#2f7d4a" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="80,320 416,320 528,80 720,80" fill="none" stroke="#6a4c93" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="80,320 528,320 720,80" fill="none" stroke="#b3261e" stroke-width="2.6" stroke-linejoin="round"/>
+<rect x="384" y="74" width="32" height="246" rx="0" fill="#8a8a8a" fill-opacity="0.15" stroke="none" stroke-width="0"/>
+<text x="400" y="70" font-size="10.5" text-anchor="middle" fill="#111" font-weight="bold">zone neutre</text>
+<line x1="24" y1="374" x2="54" y2="374" stroke="#2c6da6" stroke-width="2.8"/>
+<text x="62" y="378" font-size="11.5" text-anchor="start" fill="#111">batterie froide : de 100 % à 0 entre −100 et −50 %</text>
+<line x1="24" y1="396" x2="54" y2="396" stroke="#2f7d4a" stroke-width="2.8"/>
+<text x="62" y="400" font-size="11.5" text-anchor="start" fill="#111">registre d'air neuf : free-cooling, puis minimum hygiénique (20 %)</text>
+<line x1="24" y1="418" x2="54" y2="418" stroke="#6a4c93" stroke-width="2.8"/>
+<text x="62" y="422" font-size="11.5" text-anchor="start" fill="#111">récupérateur : by-pass fermé progressivement, de +5 à +40 %</text>
+<line x1="24" y1="440" x2="54" y2="440" stroke="#b3261e" stroke-width="2.8"/>
+<text x="62" y="444" font-size="11.5" text-anchor="start" fill="#111">batterie chaude : de 0 à 100 % entre +40 et +100 %</text>
+<text x="14" y="474" font-size="11.5" text-anchor="start" fill="#111">L'ordre est celui du coût : air extérieur gratuit, puis chaleur récupérée, puis chaleur payée (2023, C.1 ; 2022, Q21).</text></svg>

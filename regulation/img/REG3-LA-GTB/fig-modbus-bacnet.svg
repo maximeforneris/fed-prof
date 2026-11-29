@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 640" width="760" height="640" font-family="Arial, Helvetica, sans-serif"><rect x="0" y="0" width="760" height="640" fill="#fff"/><text x="14" y="24" font-size="15" text-anchor="start" fill="#111" font-weight="bold">Ce qui passe sur le bus : une trame Modbus, un objet BACnet</text>
+<text x="14" y="50" font-size="12.5" text-anchor="start" fill="#111" font-weight="bold">A · Modbus RTU : le maître lit deux registres de l'esclave 5 (exemple inventé)</text>
+<text x="14" y="88" font-size="11.5" text-anchor="start" fill="#6a4c93" font-weight="bold">question</text>
+<rect x="130" y="66" width="66" height="34" rx="0" fill="#fff" stroke="#6a4c93" stroke-width="1.4"/>
+<text x="163" y="81" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">05</text>
+<text x="163" y="95" font-size="9" text-anchor="middle" fill="#555">esclave</text>
+<rect x="200" y="66" width="66" height="34" rx="0" fill="#fff" stroke="#6a4c93" stroke-width="1.4"/>
+<text x="233" y="81" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">03</text>
+<text x="233" y="95" font-size="9" text-anchor="middle" fill="#555">fonction</text>
+<rect x="270" y="66" width="66" height="34" rx="0" fill="#fff" stroke="#6a4c93" stroke-width="1.4"/>
+<text x="303" y="81" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">00 64</text>
+<text x="303" y="95" font-size="9" text-anchor="middle" fill="#555">1er registre</text>
+<rect x="340" y="66" width="66" height="34" rx="0" fill="#fff" stroke="#6a4c93" stroke-width="1.4"/>
+<text x="373" y="81" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">00 02</text>
+<text x="373" y="95" font-size="9" text-anchor="middle" fill="#555">nombre</text>
+<rect x="410" y="66" width="66" height="34" rx="0" fill="#fff" stroke="#6a4c93" stroke-width="1.4"/>
+<text x="443" y="81" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">CRC</text>
+<text x="443" y="95" font-size="9" text-anchor="middle" fill="#555">contrôle</text>
+<text x="14" y="134" font-size="11.5" text-anchor="start" fill="#2f7d4a" font-weight="bold">réponse</text>
+<rect x="130" y="112" width="66" height="34" rx="0" fill="#fff" stroke="#2f7d4a" stroke-width="1.4"/>
+<text x="163" y="127" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">05</text>
+<text x="163" y="141" font-size="9" text-anchor="middle" fill="#555">esclave</text>
+<rect x="200" y="112" width="66" height="34" rx="0" fill="#fff" stroke="#2f7d4a" stroke-width="1.4"/>
+<text x="233" y="127" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">03</text>
+<text x="233" y="141" font-size="9" text-anchor="middle" fill="#555">fonction</text>
+<rect x="270" y="112" width="66" height="34" rx="0" fill="#fff" stroke="#2f7d4a" stroke-width="1.4"/>
+<text x="303" y="127" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">04</text>
+<text x="303" y="141" font-size="9" text-anchor="middle" fill="#555">octets</text>
+<rect x="340" y="112" width="66" height="34" rx="0" fill="#fff" stroke="#2f7d4a" stroke-width="1.4"/>
+<text x="373" y="127" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">00 E7</text>
+<text x="373" y="141" font-size="9" text-anchor="middle" fill="#555">registre 100</text>
+<rect x="410" y="112" width="66" height="34" rx="0" fill="#fff" stroke="#2f7d4a" stroke-width="1.4"/>
+<text x="443" y="127" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">01 2C</text>
+<text x="443" y="141" font-size="9" text-anchor="middle" fill="#555">registre 101</text>
+<rect x="480" y="112" width="66" height="34" rx="0" fill="#fff" stroke="#2f7d4a" stroke-width="1.4"/>
+<text x="513" y="127" font-size="12" text-anchor="middle" fill="#111" font-weight="bold">CRC</text>
+<text x="513" y="141" font-size="9" text-anchor="middle" fill="#555">contrôle</text>
+<text x="14" y="172" font-size="11.5" text-anchor="start" fill="#111">00 E7 = 231, à diviser par 10 : 23,1 °C. 01 2C = 300 : 30,0 % d'ouverture. Le registre ne porte ni unité</text>
+<text x="14" y="189" font-size="11.5" text-anchor="start" fill="#111">ni échelle : la table d'échange du fabricant les donne, et c'est elle qu'il faut lire.</text>
+<rect x="14" y="214" width="732" height="74" rx="0" fill="#f4f4f1" stroke="#8a8a8a" stroke-width="0.8"/>
+<text x="26" y="234" font-size="11" text-anchor="start" fill="#111">Fonctions courantes : 01 lire des bobines (sorties tout ou rien) · 02 lire des entrées tout ou rien ·</text>
+<text x="26" y="251" font-size="11" text-anchor="start" fill="#111">03 lire des registres de maintien · 04 lire des registres d'entrée · 05 et 06 écrire une valeur ·</text>
+<text x="26" y="268" font-size="11" text-anchor="start" fill="#111">15 et 16 écrire plusieurs valeurs. Un esclave ne parle que si le maître l'interroge.</text>
+<text x="14" y="318" font-size="12.5" text-anchor="start" fill="#111" font-weight="bold">B · BACnet : un objet a un nom, une valeur, une unité, des drapeaux, et une table de priorités</text>
+<rect x="14" y="330" width="330" height="168" rx="3" fill="#fff" stroke="#1f5f99" stroke-width="1.4"/>
+<rect x="14" y="330" width="330" height="24" rx="0" fill="#1f5f99" stroke="#1f5f99" stroke-width="0"/>
+<text x="179" y="347" font-size="12" text-anchor="middle" fill="#fff" font-weight="bold">Analog Input 3</text>
+<text x="26" y="374" font-size="11" text-anchor="start" fill="#111">Object_Name : T soufflage CTA1</text>
+<text x="26" y="393" font-size="11" text-anchor="start" fill="#111">Present_Value : 23,1</text>
+<text x="26" y="412" font-size="11" text-anchor="start" fill="#111">Units : degrés Celsius</text>
+<text x="26" y="431" font-size="11" text-anchor="start" fill="#111">Status_Flags : en alarme non, en défaut non</text>
+<text x="26" y="450" font-size="11" text-anchor="start" fill="#111">High_Limit : 30,0 → alarme au-delà</text>
+<text x="26" y="469" font-size="11" text-anchor="start" fill="#111">Low_Limit : 12,0 → alarme en deçà</text>
+<rect x="370" y="330" width="376" height="168" rx="3" fill="#fff" stroke="#c2611a" stroke-width="1.4"/>
+<rect x="370" y="330" width="376" height="24" rx="0" fill="#c2611a" stroke="#c2611a" stroke-width="0"/>
+<text x="558" y="347" font-size="12" text-anchor="middle" fill="#fff" font-weight="bold">Analog Output 2 · V3V batterie chaude</text>
+<text x="386" y="376" font-size="11" text-anchor="start" fill="#111" font-weight="bold">1</text>
+<text x="416" y="376" font-size="11" text-anchor="start" fill="#111">sécurité des personnes, manuelle</text>
+<text x="736" y="376" font-size="11" text-anchor="end" fill="#111" font-weight="bold">vide</text>
+<text x="386" y="398" font-size="11" text-anchor="start" fill="#111" font-weight="bold">2</text>
+<text x="416" y="398" font-size="11" text-anchor="start" fill="#111">sécurité des personnes, automatique</text>
+<text x="736" y="398" font-size="11" text-anchor="end" fill="#111" font-weight="bold">vide</text>
+<text x="386" y="420" font-size="11" text-anchor="start" fill="#111" font-weight="bold">8</text>
+<text x="416" y="420" font-size="11" text-anchor="start" fill="#111">opérateur (forçage depuis le poste)</text>
+<text x="736" y="420" font-size="11" text-anchor="end" fill="#b3261e" font-weight="bold">0 %</text>
+<text x="386" y="442" font-size="11" text-anchor="start" fill="#111" font-weight="bold">16</text>
+<text x="416" y="442" font-size="11" text-anchor="start" fill="#111">programme de régulation</text>
+<text x="736" y="442" font-size="11" text-anchor="end" fill="#111" font-weight="bold">45 %</text>
+<text x="386" y="470" font-size="11.5" text-anchor="start" fill="#b3261e" font-weight="bold">Present_Value = la priorité la plus forte non vide : 0 %</text>
+<text x="386" y="488" font-size="10.5" text-anchor="start" fill="#111" font-style="italic">la vanne reste fermée tant que le forçage n'est pas levé</text>
+<text x="14" y="530" font-size="11.5" text-anchor="start" fill="#111">La table compte 16 niveaux ; le plus petit numéro l'emporte. Un forçage oublié au niveau 8 tient la vanne fermée</text>
+<text x="14" y="548" font-size="11.5" text-anchor="start" fill="#111">pendant que le programme demande 45 % : la supervision affiche 45 % de demande et 0 % de commande.</text>
+<text x="14" y="566" font-size="11.5" text-anchor="start" fill="#111">Modbus n'a rien de tel : la dernière écriture gagne, quelle qu'en soit l'origine.</text></svg>

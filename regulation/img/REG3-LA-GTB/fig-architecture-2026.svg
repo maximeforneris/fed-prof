@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" width="1000" height="470" font-family="Arial, Helvetica, sans-serif"><rect x="0" y="0" width="1000" height="470" fill="#fff"/><text x="20" y="26" font-size="18.2" text-anchor="start" fill="#111" font-weight="bold">La ventilation nocturne des zones 3 et 4, U41 2026, partie 5 : deux modules, deux liaisons</text>
+<text x="20" y="44" font-size="14.3" text-anchor="start" fill="#444" font-style="italic">sujet sans corrigé publié au 29 novembre 2026 : ce schéma lit le sujet, il ne cite pas une correction</text>
+<rect x="420" y="66" width="160" height="46" rx="4" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="500" y="94" font-size="16.9" text-anchor="middle" fill="#111" font-weight="bold">GTB</text>
+<line x1="500" y1="112" x2="500" y2="160" stroke="#2f7d4a" stroke-width="3"/>
+<text x="508" y="140" font-size="14.3" text-anchor="start" fill="#2f7d4a" font-weight="bold">Ethernet</text>
+<rect x="330" y="160" width="340" height="96" rx="4" fill="#111" stroke="#111" stroke-width="1.2"/>
+<text x="500" y="186" font-size="16.25" text-anchor="middle" fill="#fff" font-weight="bold">Module E/S 4U4O-H-IP</text>
+<text x="500" y="206" font-size="13.65" text-anchor="middle" fill="#ddd">4 entrées universelles (U) · 4 sorties (O)</text>
+<text x="500" y="224" font-size="13" text-anchor="middle" fill="#bbb">porte la liaison IP vers la GTB</text>
+<text x="500" y="240" font-size="13" text-anchor="middle" fill="#bbb">et la liaison RS485 vers l'extension</text>
+<line x1="670" y1="208" x2="760" y2="208" stroke="#6a4c93" stroke-width="3"/>
+<text x="715" y="200" font-size="13.65" text-anchor="middle" fill="#6a4c93" font-weight="bold">Modbus</text>
+<text x="715" y="226" font-size="13.65" text-anchor="middle" fill="#6a4c93" font-weight="bold">RS485</text>
+<rect x="760" y="160" width="210" height="96" rx="4" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<text x="865" y="186" font-size="14.95" text-anchor="middle" fill="#111" font-weight="bold">Module d'extension 120-H</text>
+<text x="865" y="206" font-size="13" text-anchor="middle" fill="#111">gamme MAX-RS</text>
+<text x="865" y="228" font-size="13" text-anchor="middle" fill="#111">entrées d'air commandées,</text>
+<text x="865" y="242" font-size="13" text-anchor="middle" fill="#111">ouvrants restants</text>
+<rect x="30" y="320" width="195" height="50" rx="3" fill="#fff" stroke="#1f5f99" stroke-width="1.6"/>
+<text x="127" y="342" font-size="13.65" text-anchor="middle" fill="#1f5f99" font-weight="bold">Sonde T + HR zone 3</text>
+<text x="127" y="358" font-size="12.35" text-anchor="middle" fill="#111">2 signaux 0-10 V, 2 entrées</text>
+<polyline points="127,320 127,290 400,290 400,256" fill="none" stroke="#1f5f99" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="235" y="320" width="195" height="50" rx="3" fill="#fff" stroke="#1f5f99" stroke-width="1.6"/>
+<text x="332" y="342" font-size="13.65" text-anchor="middle" fill="#1f5f99" font-weight="bold">Sonde T + HR zone 4</text>
+<text x="332" y="358" font-size="12.35" text-anchor="middle" fill="#111">2 signaux 0-10 V, 2 entrées</text>
+<polyline points="332,320 332,290 430,290 430,256" fill="none" stroke="#1f5f99" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="470" y="320" width="126" height="50" rx="3" fill="#fff" stroke="#c2611a" stroke-width="1.6"/>
+<text x="533" y="342" font-size="13.65" text-anchor="middle" fill="#c2611a" font-weight="bold">Ouvrant BSO n° 1</text>
+<text x="533" y="358" font-size="12.35" text-anchor="middle" fill="#111">ouvrir · fermer</text>
+<polyline points="533,320 533,300 560,300 560,256" fill="none" stroke="#c2611a" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="610" y="320" width="126" height="50" rx="3" fill="#fff" stroke="#c2611a" stroke-width="1.6"/>
+<text x="673" y="342" font-size="13.65" text-anchor="middle" fill="#c2611a" font-weight="bold">Ouvrant BSO n° 2</text>
+<text x="673" y="358" font-size="12.35" text-anchor="middle" fill="#111">ouvrir · fermer</text>
+<polyline points="673,320 673,300 600,300 600,256" fill="none" stroke="#c2611a" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="20" y="400" font-size="13.65" text-anchor="start" fill="#111">Ce que le sujet fait compter : 4 entrées U pour deux sondes doubles (5.2) ; deux sorties par ouvrant motorisé, un sens chacune (5.3, à lire sur DT 8) ;</text>
+<text x="20" y="423.4" font-size="13.65" text-anchor="start" fill="#111">puis le total des sorties des ouvrants et des entrées d'air (DR 9) contre la capacité du module 120-H (5.4 c).</text>
+<text x="20" y="446.8" font-size="13.65" text-anchor="start" fill="#111">Les quatre sorties du 4U4O sont prises par les deux premiers ouvrants : tout le reste passe par l'extension.</text></svg>

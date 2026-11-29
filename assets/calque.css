@@ -6,7 +6,8 @@
    le papier. La seule autre couleur est le crayon rouge de vérification —
    celui qu'on passe sur un plan quand une cote a été contrôlée.
    Écrit le 9 septembre 2026. Retenu le 9 septembre 2026 (« celui-là me va »), après le carnet de
-   chaufferie et le tirage bleu de Prusse.
+   chaufferie et le tirage bleu de Prusse. Épuré le 29 novembre 2026 : plus de cadre ni de
+   cartouche, une seule police de lecture (voir « L'ÉPURE », plus bas).
    ═══════════════════════════════════════════════════════════════════════ */
 
 @font-face{font-family:'Share Tech Mono';font-style:normal;font-weight:400;font-display:swap;src:url(polices/share-tech-mono-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -19,7 +20,9 @@
 @font-face{font-family:'Titillium Web';font-style:normal;font-weight:700;font-display:swap;src:url(polices/titillium-web-700-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Titillium Web';font-style:normal;font-weight:700;font-display:swap;src:url(polices/titillium-web-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
-:root{
+/* « :root[data-theme=dark] » aussi : sans lui, le sombre force par le bouton prendrait la palette
+   sombre du kit, plus precise que « :root » seul, au lieu du graphite du calque. */
+:root,:root[data-theme="dark"]{
   --fond:#15181c;            /* le calque, la nuit : graphite, une pointe de bleu */
   --carte:#1c2025;
   --carte2:#23282e;
@@ -32,38 +35,53 @@
   --ombre:none;
   --r:0px;
 }
-/* Pas de variante claire : le calque se lit la nuit, sous la lampe. */
+/* La variante claire, le même calque tiré de jour sur papier : demandée le 29 novembre 2026
+   (« site prof : mets une option style clair ou sombre »). Elle ne s'applique que si le lecteur la
+   choisit, par le bouton de la barre (option « apparence: choix » de SITE.md) : sans choix, le
+   calque reste sombre, comme il a été retenu. */
+:root[data-theme="light"]{
+  --fond:#eceef0;
+  --carte:#f8f9fa;
+  --carte2:#e6e9ec;
+  --encre:#1b1f24;
+  --encre2:#4f5862;
+  --trait:rgba(27,31,36,.42);
+  --trait2:rgba(27,31,36,.16);
+  --crayon:#c23a2b;
+  --froid:#2c6da6;--tiede:#a3701a;--chaud:#c23a2b;--vert:#2f7a55;--violet:#6b4a9c;
+  scrollbar-color:#b6bcc3 var(--fond);
+}
 
 body{font-family:"Titillium Web",sans-serif}
 h1,h2,h3,h4,.gro{font-family:"Titillium Web","Helvetica Neue",Arial,sans-serif}
 .mono,code{font-family:"Share Tech Mono",ui-monospace,monospace}
 header.tete .num{font-family:"Titillium Web",sans-serif}
-.sur{font-family:"Share Tech Mono",monospace}
-/* ce que la page contient — la meme information que sur les cartes de la frise */ .contenu{font-family:"Share Tech Mono",monospace}
-.k-savoirs{font-family:"Share Tech Mono",monospace}
-.tag{font-family:"Share Tech Mono",monospace}
-.chapeau-p{font-family:"Share Tech Mono",monospace}
+.sur{font-family:"Titillium Web",sans-serif}
+/* ce que la page contient — la meme information que sur les cartes de la frise */ .contenu{font-family:"Titillium Web",sans-serif}
+.k-savoirs{font-family:"Titillium Web",sans-serif}
+.tag{font-family:"Titillium Web",sans-serif}
+.chapeau-p{font-family:"Titillium Web",sans-serif}
 .prerequis b{font-family:"Titillium Web","Helvetica Neue",Arial,sans-serif}
-.prerequis .ou{font-family:"Share Tech Mono",monospace}
+.prerequis .ou{font-family:"Titillium Web",sans-serif}
 nav.somm a{font-family:"Titillium Web",sans-serif}
 .formule>p:first-child{font-family:"Share Tech Mono",monospace}
 .formule li strong:first-child{font-family:"Share Tech Mono",monospace}
 .piege::before{font-family:"Titillium Web",sans-serif}
-.etapes li::before{font-family:"Share Tech Mono",monospace}
+.etapes li::before{font-family:"Titillium Web",sans-serif}
 .mission>p:first-child strong{font-family:"Titillium Web",sans-serif}
 figcaption{font-family:"Titillium Web",sans-serif}
 .s-nom{font-family:"Titillium Web",sans-serif}
-.s-pet{font-family:"Share Tech Mono",monospace}
-.s-lab{font-family:"Share Tech Mono",monospace}
+.s-pet{font-family:"Titillium Web",sans-serif}
+.s-lab{font-family:"Titillium Web",sans-serif}
 .s-tit{font-family:"Titillium Web",sans-serif}
 .replis>.chapeau{font-family:"Titillium Web",sans-serif}
 .titre-appro{font-family:"Titillium Web",sans-serif}
-.etiq{font-family:"Share Tech Mono",monospace}
+.etiq{font-family:"Titillium Web",sans-serif}
 th{font-family:"Titillium Web",sans-serif}
 .quiz>.chapeau{font-family:"Titillium Web",sans-serif}
-.qq button{font-family:"Share Tech Mono",monospace}
+.qq button{font-family:"Titillium Web",sans-serif}
 .score{font-family:"Share Tech Mono",monospace}
-.outil .k{font-family:"Share Tech Mono",monospace}
+.outil .k{font-family:"Titillium Web",sans-serif}
 .chaine{font-family:"Share Tech Mono",monospace}
 .champ .v{font-family:"Share Tech Mono",monospace}
 input[type=number],select{font-family:"Share Tech Mono",monospace}
@@ -76,13 +94,13 @@ input[type=number],select{font-family:"Share Tech Mono",monospace}
 .case-sym span{font-family:"Titillium Web",sans-serif}
 .s-sym{font-family:"Share Tech Mono",monospace}
 .s-rep{font-family:"Share Tech Mono",monospace}
-.exo>.k{font-family:"Share Tech Mono",monospace}
+.exo>.k{font-family:"Titillium Web",sans-serif}
 .exo input[type=text]{font-family:"Share Tech Mono",monospace}
 .exo textarea{font-family:"Titillium Web",sans-serif}
 .exo .unite{font-family:"Share Tech Mono",monospace}
 .exo .btn{font-family:"Titillium Web",sans-serif}
 .exo .indice::before{font-family:"Titillium Web",sans-serif}
-.serie>.k{font-family:"Share Tech Mono",monospace}
+.serie>.k{font-family:"Titillium Web",sans-serif}
 .serie input[type=text]{font-family:"Share Tech Mono",monospace}
 .serie .unite{font-family:"Share Tech Mono",monospace}
 .serie .btn{font-family:"Titillium Web",sans-serif}
@@ -92,157 +110,212 @@ input[type=number],select{font-family:"Share Tech Mono",monospace}
 /* .pas-pas : remplace par .fleches, plus bas */ .barre-site .lu{font-family:inherit}
 .chercher input{font-family:"Titillium Web",sans-serif}
 .resultats a{font-family:"Titillium Web",sans-serif}
-.resultats .ou{font-family:"Share Tech Mono",monospace}
+.resultats .ou{font-family:"Titillium Web",sans-serif}
 .raccourcis a{font-family:"Titillium Web",sans-serif}
-.espace>.compte{font-family:"Share Tech Mono",monospace}
-.frise .n{font-family:"Share Tech Mono",monospace}
+.espace>.compte{font-family:"Titillium Web",sans-serif}
+.frise .n{font-family:"Titillium Web",sans-serif}
 .frise .t{font-family:"Titillium Web",sans-serif}
-.frise .meta{font-family:"Share Tech Mono",monospace}
+.frise .meta{font-family:"Titillium Web",sans-serif}
 .recap{font-family:"Titillium Web",sans-serif}
 .outils-grille .t{font-family:"Titillium Web",sans-serif}
-.outils-grille .ou{font-family:"Share Tech Mono",monospace}
+.outils-grille .ou{font-family:"Titillium Web",sans-serif}
 /* ─────────────────────────────────────────────── banque d'exercices    Un repertoire, pas une copie : chaque ligne renvoie a la seance qui porte    l'exercice. */ .filtres{font-family:"Titillium Web",sans-serif}
 .filtres select{font-family:inherit}
 .exo-ligne a{font-family:"Titillium Web",sans-serif}
-.exo-ligne .ou{font-family:"Share Tech Mono",monospace}
-.exo-ligne .etat{font-family:"Share Tech Mono",monospace}
-.partie .n{font-family:"Share Tech Mono",monospace}
+.exo-ligne .ou{font-family:"Titillium Web",sans-serif}
+.exo-ligne .etat{font-family:"Titillium Web",sans-serif}
+.partie .n{font-family:"Titillium Web",sans-serif}
 .partie .t{font-family:"Titillium Web",sans-serif}
-.partie .meta{font-family:"Share Tech Mono",monospace}
+.partie .meta{font-family:"Titillium Web",sans-serif}
 .partie .sv{font-family:"Share Tech Mono",monospace}
 .partie .rep{font-family:"Share Tech Mono",monospace}
 .chiffres b{font-family:"Titillium Web",sans-serif}
-.chiffres span{font-family:"Share Tech Mono",monospace}
-.porte .n{font-family:"Share Tech Mono",monospace}
+.chiffres span{font-family:"Titillium Web",sans-serif}
+.porte .n{font-family:"Titillium Web",sans-serif}
 .porte .t{font-family:"Titillium Web",sans-serif}
 /* ─────────────────────────────────────────────── reprendre la lecture */ .reprendre{font-family:"Titillium Web",sans-serif}
-.sequence .rang{font-family:"Share Tech Mono",monospace}
-/* l'avancement de lecture, posé par site.js */ .sequence .jauge{font-family:"Share Tech Mono",monospace}
-.chapeau-f{font-family:"Share Tech Mono",monospace}
-.grille-f .k{font-family:"Share Tech Mono",monospace}
+.sequence .rang{font-family:"Titillium Web",sans-serif}
+/* l'avancement de lecture, posé par site.js */ .sequence .jauge{font-family:"Titillium Web",sans-serif}
+.chapeau-f{font-family:"Titillium Web",sans-serif}
+.grille-f .k{font-family:"Titillium Web",sans-serif}
 .grille-f .t{font-family:"Titillium Web",sans-serif}
-/* ─────────────────────────────────────────────── le fil de séquence */ .barre-site .fil{font-family:"Share Tech Mono",monospace}
-.chapeau-s{font-family:"Share Tech Mono",monospace}
-.pas-a-pas .k{font-family:"Share Tech Mono",monospace}
+/* ─────────────────────────────────────────────── le fil de séquence */ .barre-site .fil{font-family:"Titillium Web",sans-serif}
+.chapeau-s{font-family:"Titillium Web",sans-serif}
+.pas-a-pas .k{font-family:"Titillium Web",sans-serif}
 .pas-a-pas .t{font-family:"Titillium Web",sans-serif}
 .vers-recap{font-family:"Titillium Web",sans-serif}
-.theme-outils .rang{font-family:"Share Tech Mono",monospace}
-/* ─────────────────────────────────────────────── exercices, par savoir */ .avancee{font-family:"Share Tech Mono",monospace}
+.theme-outils .rang{font-family:"Titillium Web",sans-serif}
+/* ─────────────────────────────────────────────── exercices, par savoir */ .avancee{font-family:"Titillium Web",sans-serif}
 .seg{font-family:"Titillium Web",sans-serif}
 .titre-savoir .code{font-family:"Share Tech Mono",monospace}
-.exo-ligne .genre{font-family:"Share Tech Mono",monospace}
+.exo-ligne .genre{font-family:"Titillium Web",sans-serif}
 .exo-ligne a{font-family:"Titillium Web",sans-serif}
-.suggestions .ou{font-family:"Share Tech Mono",monospace}
+.suggestions .ou{font-family:"Titillium Web",sans-serif}
 .recap.tenu{font-family:"Titillium Web",sans-serif}
 
 .page,table,.res,.champ .v,.compteur{font-variant-numeric:tabular-nums}
 
-/* ─── la feuille : exposition un peu inégale, comme un vrai tirage ─── */
-body{
-  background:
-    radial-gradient(ellipse 70% 55% at 50% 22%, #22272d 0%, rgba(34,39,45,0) 72%),
-    var(--fond);
-  background-attachment:fixed;color:var(--encre);
-}
+/* ═══ L'ÉPURE — 29 novembre 2026 ═══════════════════════════════════════
+   « C'est trop chargé, on a du mal à se repérer » : le cadre à double trait, les repères de pliage,
+   le cartouche réglé, la nomenclature numérotée et les petites capitales espacées sont partis. Il
+   reste le graphite, le trait blanc et le crayon rouge, une seule police de lecture, le Titillium,
+   et de l'air. Le Share Tech Mono ne sert plus qu'aux valeurs : champs, résultats, code.
+   ═══════════════════════════════════════════════════════════════════════ */
 
-/* ─── le cadre de feuille à double trait ─── */
-.page{
-  position:relative;margin:26px auto 60px;
-  padding:30px 40px 70px;
-  border:1px solid var(--trait);
-  box-shadow:inset 0 0 0 7px var(--fond),inset 0 0 0 8px var(--trait);
-}
-/* les repères de pliage, un tiret au milieu de chaque bord */
-.page::before,.page::after{
-  content:"";position:absolute;left:50%;width:1px;height:14px;background:var(--encre);
-  margin-left:-.5px;
-}
-.page::before{top:-1px}
-.page::after{bottom:-1px}
+/* ─── la feuille ─── */
+body{background:var(--fond);color:var(--encre)}
+/* le trait bleu du kit au-dessus de chaque titre : une seconde couleur, et un second filet sous le titre */
+h2::before{display:none}
+.page{position:relative;margin:0 auto 64px;padding:40px 44px 64px;border:0;box-shadow:none;background:transparent}
+@media (max-width:760px){.page{padding:26px 18px 56px}}
 
-/* ─── le cartouche ─── */
-header.tete{
-  position:relative;border:1px solid var(--encre);padding:0;margin-top:10px;
-  display:grid;grid-template-columns:1fr;
-}
-header.tete .sur{
-  order:0;font-family:"Share Tech Mono",monospace;font-size:12px;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--encre);opacity:1;
-  padding:8px 14px;border-bottom:1px solid var(--encre);margin:0;
-}
+/* ─── l'en-tête : un titre, sa phrase, et rien autour ─── */
+header.tete{border:0;padding:0 0 26px;margin:0 0 30px;border-bottom:1px solid var(--trait2);background:none}
+header.tete .sur{display:none}
+.titraille{gap:0}
 header.tete h1{
-  font-family:"Titillium Web",sans-serif;font-weight:700;letter-spacing:.01em;
-  padding:18px 16px 6px;margin:0;color:var(--encre);
+  font-family:"Titillium Web",sans-serif;font-weight:700;font-size:clamp(28px,3.6vw,40px);
+  line-height:1.12;letter-spacing:-.012em;margin:0;padding:0;color:var(--encre);
 }
-header.tete h1 span{color:var(--encre2);font-weight:400}
+header.tete h1 span{display:block;color:var(--encre2);font-weight:400;margin-top:4px}
 header.tete .accroche{
-  font-family:"Titillium Web",sans-serif;color:var(--encre2);
-  padding:0 16px 18px;margin:0;border-bottom:0;
+  font-family:"Titillium Web",sans-serif;font-size:17.5px;line-height:1.55;
+  color:var(--encre2);max-width:64ch;margin:14px 0 0;padding:0;
 }
-/* le schéma d'en-tête vit dans sa propre cellule, cadrée au trait */
-header.tete.a-img{grid-template-columns:1fr minmax(240px,34%)}
-header.tete.a-img .sur,header.tete.a-img h1,header.tete.a-img .accroche{grid-column:1}
-header.tete .tete-img{
-  grid-column:2;grid-row:1/4;align-self:stretch;
-  border-left:1px solid var(--encre);background:var(--carte);padding:14px;
+header.tete .contenu,.contenu{
+  font-family:"Titillium Web",sans-serif;font-size:13.5px;letter-spacing:0;
+  text-transform:none;color:var(--encre2);margin:16px 0 0;padding:0;
 }
-/* le schéma d'accueil est dessiné avec les jetons du kit : il suit la charte sans filtre */
-@media (max-width:760px){
-  header.tete.a-img{grid-template-columns:1fr}
-  header.tete.a-img .tete-img{grid-column:1;grid-row:auto;border-left:0;border-top:1px solid var(--encre)}
+.k-savoirs{
+  font-family:"Titillium Web",sans-serif;font-size:13.5px;letter-spacing:0;text-transform:none;
+  color:var(--encre2);opacity:1;margin:18px 0 8px;padding:0;
 }
+header.tete .savoirs{padding:0;margin:0}
+.tag{font-family:"Titillium Web",sans-serif;font-size:13px;border-radius:3px;padding:2px 9px;
+  border-color:var(--trait2);color:var(--encre2)}
+.tag.n3{border-color:var(--trait);color:var(--encre);font-weight:600}
+.tag.n3::before{color:var(--crayon)}
+/* « Avant de commencer » : en phrase, et souligné au trait, pas en bleu */
+.prerequis{border-color:var(--trait2);border-radius:6px}
+.chapeau-p{font-family:"Titillium Web",sans-serif;font-size:13.5px;font-weight:600;letter-spacing:0;
+  text-transform:none;opacity:1}
+.prerequis b{font-family:"Titillium Web",sans-serif}
+.prerequis a{border-bottom-color:var(--trait)}
+.prerequis a:hover{color:var(--crayon);border-bottom-color:var(--crayon)}
+.prerequis .ou{font-family:"Titillium Web",sans-serif;font-size:13px;letter-spacing:0}
+/* le schéma d'en-tête, s'il y en a un : sans cadre */
+header.tete .tete-img{background:none;border:0;padding:0}
 
-/* ─── la recherche : une cote à renseigner ─── */
+/* ─── la recherche ─── */
 .chercher input{
-  min-height:48px;background:transparent;color:var(--encre);
-  border:1px solid var(--trait);border-radius:0;padding:0 12px;
-  font-family:"Share Tech Mono",monospace;font-size:16px;
+  min-height:52px;background:var(--carte);color:var(--encre);
+  border:1px solid var(--trait2);border-radius:6px;padding:0 16px;
+  font-family:"Titillium Web",sans-serif;font-size:17px;
 }
 .chercher input::placeholder{color:var(--encre2);opacity:1}
 .chercher input:focus{outline:none;border-color:var(--crayon)}
 
-/* ─── la porte des outils ─── */
-nav.portes .porte{
-  background:transparent;border:1px solid var(--encre);border-radius:0;box-shadow:none;
-}
+/* ─── les portes (sans rubriques) ─── */
+nav.portes .porte{background:transparent;border:1px solid var(--trait2);border-radius:6px;box-shadow:none}
 nav.portes .porte::before{display:none}
-nav.portes .porte:hover{background:var(--carte)}
-nav.portes .porte .n{font-family:"Share Tech Mono",monospace;color:var(--encre2)}
-nav.portes .porte .t,nav.portes .porte .d{color:var(--encre)}
+nav.portes .porte:hover{background:var(--carte);border-color:var(--trait)}
+nav.portes .porte .n{font-family:"Titillium Web",sans-serif;color:var(--encre2)}
+nav.portes .porte .t{color:var(--encre)}
 nav.portes .porte .d{color:var(--encre2)}
-nav.portes .porte .ico{stroke:var(--encre)}
+nav.portes .porte .ico{stroke:var(--encre2)}
 
-/* ─── la nomenclature : chaque page est une ligne numérotée ─── */
+/* ─── la liste des pages d'un espace (sans rubriques) ─── */
 .espace>h2{
-  font-family:"Titillium Web",sans-serif;font-weight:700;letter-spacing:.02em;
-  text-transform:uppercase;font-size:17px;color:var(--encre);
-  border-bottom:1px solid var(--encre);padding-bottom:8px;
+  font-family:"Titillium Web",sans-serif;font-weight:700;letter-spacing:0;text-transform:none;
+  font-size:22px;color:var(--encre);border-bottom:0;padding-bottom:0;
 }
-.grille-f{grid-template-columns:1fr;gap:0;border-top:1px solid var(--encre)}
+.grille-f{grid-template-columns:1fr;gap:0;border-top:1px solid var(--trait2)}
 .grille-f a{
-  display:grid;grid-template-columns:72px 1fr;gap:2px 16px;align-items:start;
-  background:transparent;border:0;border-bottom:1px solid var(--trait2);
-  border-radius:0;box-shadow:none;padding:13px 10px 13px 0;color:var(--encre);
+  display:block;background:transparent;border:0;border-bottom:1px solid var(--trait2);
+  border-radius:0;box-shadow:none;padding:12px 10px 12px 0;color:var(--encre);
 }
 .grille-f a:hover{background:var(--carte)}
-.grille-f a .k{
-  grid-row:1/3;font-family:"Share Tech Mono",monospace;font-size:13px;
-  letter-spacing:.08em;color:var(--encre);opacity:1;text-transform:uppercase;
-  border-right:1px solid var(--trait);padding-right:10px;align-self:stretch;
+.grille-f a .k{display:none}
+.grille-f a .t{font-family:"Titillium Web",sans-serif;font-weight:600;font-size:17px;color:var(--encre)}
+.grille-f a .d{display:block;font-family:"Titillium Web",sans-serif;font-size:15px;color:var(--encre2)}
+
+/* ═══ L'ACCUEIL PAR RUBRIQUES — option « rubriques: » de SITE.md ═══════ */
+.page:has(.rubriques) header.tete{border-bottom:0;padding-bottom:0;margin-bottom:22px}
+.page:has(.rubriques) .chercher{margin:0 0 8px}
+.rubriques{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px;margin:36px 0 0;
 }
-.grille-f a .t{font-family:"Titillium Web",sans-serif;font-weight:700;font-size:18px;color:var(--encre)}
-.grille-f a .d{font-family:"Titillium Web",sans-serif;font-size:15px;color:var(--encre2)}
+@media (max-width:760px){.rubriques{grid-template-columns:1fr;gap:30px}}
+.rubrique{border-top:1px solid var(--trait);padding-top:16px;min-width:0}
+.rubrique h2{
+  display:flex;align-items:baseline;gap:12px;margin:0 0 6px;padding:0;border:0;
+  font-family:"Titillium Web",sans-serif;font-weight:700;font-size:22px;line-height:1.2;letter-spacing:-.005em;
+}
+.rubrique h2 a{color:var(--encre);text-decoration:none}
+.rubrique h2 a:hover{color:var(--crayon)}
+.rubrique h2 .n,.rubrique li .n{
+  margin-left:auto;font-weight:400;font-size:13.5px;color:var(--encre2);white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.rubrique>p{margin:0 0 12px;font-size:15.5px;line-height:1.5;color:var(--encre2);max-width:52ch}
+.rubrique ul{list-style:none;margin:0;padding:0}
+.rubrique li{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--trait2)}
+.rubrique li:last-child{border-bottom:0}
+.rubrique li a{
+  flex:1;min-width:0;display:block;padding:9px 0;color:var(--encre);text-decoration:none;font-size:16.5px;
+}
+.rubrique li a:hover{color:var(--crayon)}
+.portes-courtes{display:flex;flex-wrap:wrap;gap:8px 28px;margin:44px 0 0;padding-top:16px;border-top:1px solid var(--trait2)}
+.portes-courtes a{display:inline-flex;align-items:baseline;gap:8px;color:var(--encre);text-decoration:none;font-size:15.5px}
+.portes-courtes a:hover{color:var(--crayon)}
+.portes-courtes .n{font-size:13.5px;color:var(--encre2)}
+.page:has(.rubriques) .compteur{margin:18px 0 0;font-size:13.5px;color:var(--encre2)}
+.page:has(.rubriques) .reprendre{margin:12px 0 0}
+.a-propos{margin:10px 0 0;font-size:14.5px}
+.a-propos a{color:var(--encre2)}
+.a-propos a:hover{color:var(--crayon)}
+
+/* ─── la page d'une rubrique ─── */
+.rubrique-groupe{margin:0 0 40px}
+.rubrique-groupe h2{
+  font-family:"Titillium Web",sans-serif;font-weight:700;font-size:21px;letter-spacing:0;
+  text-transform:none;margin:0 0 6px;padding:0;border:0;color:var(--encre);
+}
+.liste-pages{list-style:none;margin:0;padding:0;border-top:1px solid var(--trait2)}
+.liste-pages li{border-bottom:1px solid var(--trait2)}
+.liste-pages .lien{display:block;padding:12px 10px 13px 0;color:var(--encre);text-decoration:none}
+.liste-pages a.lien:hover{background:var(--carte)}
+.liste-pages a.lien:hover .t{color:var(--crayon)}
+.liste-pages .t{display:block;font-weight:600;font-size:17px;line-height:1.3}
+.liste-pages .d{display:block;margin-top:3px;font-size:15px;line-height:1.5;color:var(--encre2);max-width:72ch}
+.liste-pages .tenu{color:var(--encre2)}
+
+/* ─── la coquille, au calque : le plan parle comme la page ───
+   « :root » devant : doc.css vient après le calque, et gagnerait à précision égale. */
+:root .doc-barre{background:var(--fond);border-bottom-color:var(--trait2)}
+:root .doc-barre button,:root .doc-barre .bouton{background:transparent;border-color:var(--trait2);border-radius:6px}
+:root .doc-barre button:hover,:root .doc-barre .bouton:hover{border-color:var(--trait)}
+:root .doc-plan{border-right-color:var(--trait2);padding-top:20px}
+:root .doc-plan h2{font-size:13.5px;letter-spacing:0;text-transform:none;font-weight:600;color:var(--encre2)}
+:root .doc-plan .vers-accueil{border-left:0;padding:6px 8px;border-radius:4px}
+:root .doc-plan summary{font-size:15px;padding:7px 6px;border-radius:4px}
+:root .doc-plan .groupe,:root .doc-plan details.groupe-d>summary{
+  font-size:14px;letter-spacing:0;text-transform:none;font-weight:600;color:var(--encre2);
+}
+:root .doc-plan details.groupe-d .compte{font-weight:400}
+:root .doc-plan a,:root .doc-plan .tenue{border-radius:0 4px 4px 0}
+:root .doc-plan a[aria-current="page"]{border-left-color:var(--crayon)}
+:root .doc-som p{font-size:13px;letter-spacing:0;text-transform:none;font-weight:600}
+:root .doc-som a.on{border-left-color:var(--crayon)}
+:root .doc-fil{font-size:13.5px}
 
 /* ─── le crayon rouge : contrôlé ─── */
-.barre-site{border-bottom:1px solid var(--trait)}
-.barre-site .accueil{
-  font-family:"Share Tech Mono",monospace;font-size:12.5px;letter-spacing:.06em;
-  color:var(--encre);border-bottom:1px solid var(--encre);
-}
-.barre-site .fleche{color:var(--encre);border-color:var(--trait)}
+.barre-site{border-bottom:1px solid var(--trait2)}
+.barre-site .accueil{font-family:"Titillium Web",sans-serif;font-size:14px;color:var(--encre);border-bottom:1px solid var(--trait)}
+.barre-site .fleche{color:var(--encre);border-color:var(--trait2)}
 .barre-site .lu{
-  font-family:"Share Tech Mono",monospace;font-size:12.5px;
-  border:1px solid var(--encre);border-radius:0;background:transparent;
+  font-family:"Titillium Web",sans-serif;font-size:14px;
+  border:1px solid var(--trait);border-radius:6px;background:transparent;
   color:var(--encre);min-height:36px;padding:6px 14px 6px 12px;
 }
 .barre-site .lu:hover{border-color:var(--crayon);color:var(--crayon)}
@@ -259,26 +332,23 @@ nav.portes .porte .ico{stroke:var(--encre)}
 /* ─── les pages de cours ─── */
 .page[data-page] header.tete{display:block}
 .page[data-page] header.tete .titraille{padding:0}
-.page[data-page] header.tete .sur{display:block}
-.page[data-page] header.tete .contenu,.page[data-page] header.tete .savoirs{padding:0 16px 14px;margin:0}
 .page[data-page] h2{
-  font-family:"Titillium Web",sans-serif;font-weight:700;letter-spacing:.02em;
-  color:var(--encre);border-bottom:1px solid var(--trait);padding-bottom:4px;
+  font-family:"Titillium Web",sans-serif;font-weight:700;letter-spacing:0;
+  color:var(--encre);border-bottom:1px solid var(--trait2);padding-bottom:6px;
 }
-nav.somm{background:var(--fond);border-top:1px solid var(--encre);border-bottom:1px solid var(--encre)}
-nav.somm a{font-family:"Share Tech Mono",monospace;font-size:12.5px;color:var(--encre2)}
+nav.somm{background:var(--fond);border-top:1px solid var(--trait2);border-bottom:1px solid var(--trait2)}
+nav.somm a{font-family:"Titillium Web",sans-serif;font-size:14px;color:var(--encre2)}
 nav.somm a.actif,nav.somm a:hover{color:var(--crayon)}
-.tag{border-color:var(--trait);color:var(--encre2)}
-table{font-family:"Share Tech Mono",monospace;font-size:13.5px;color:var(--encre)}
-th{font-family:"Titillium Web",sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:12px;
-   color:var(--encre);border-bottom:1px solid var(--encre)}
+table{font-family:"Titillium Web",sans-serif;font-size:15px;color:var(--encre)}
+th{font-family:"Titillium Web",sans-serif;text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;
+   color:var(--encre);border-bottom:1px solid var(--trait)}
 td{border-bottom:1px solid var(--trait2)}
 .encadre,.piege,.formule,.cle,.appro,.mission,.exo{
-  background:var(--carte);border-color:var(--trait);color:var(--encre);
+  background:var(--carte);border-color:var(--trait2);color:var(--encre);
 }
 .pied-site,.pied{
-  font-family:"Share Tech Mono",monospace;font-size:12px;color:var(--encre2);
-  border-top:1px solid var(--trait);padding-top:8px;
+  font-family:"Titillium Web",sans-serif;font-size:13.5px;color:var(--encre2);
+  border-top:1px solid var(--trait2);padding-top:10px;
 }
 
 /* ─── surfaces du navigateur ─── */
@@ -287,4 +357,5 @@ input,textarea{caret-color:var(--crayon)}
 :where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--crayon);outline-offset:2px}
 a{color:var(--encre);text-underline-offset:3px;text-decoration-thickness:1px}
 html{scrollbar-color:#3a424b var(--fond);scrollbar-width:thin}
+html[data-theme="light"]{scrollbar-color:#b6bcc3 var(--fond)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important}}

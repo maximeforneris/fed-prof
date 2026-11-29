@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 450" width="1000" height="450" font-family="Arial, Helvetica, sans-serif"><rect x="0" y="0" width="1000" height="450" fill="#fff"/><text x="20" y="26" font-size="18.2" text-anchor="start" fill="#111" font-weight="bold">La loi d'eau des panneaux rayonnants, U41 2020, question 3.1</text>
+<text x="20" y="44" font-size="14.3" text-anchor="start" fill="#444" font-style="italic">35 °C de départ par −11 °C dehors, 20 °C de départ à l'arrêt du chauffage par 18 °C dehors</text>
+<line x1="70" y1="92" x2="70" y2="372" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="70" y="387" font-size="13" text-anchor="middle" fill="#444">-15</text>
+<line x1="155.714" y1="92" x2="155.714" y2="372" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="155.714" y="387" font-size="13" text-anchor="middle" fill="#444">-10</text>
+<line x1="241.429" y1="92" x2="241.429" y2="372" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="241.429" y="387" font-size="13" text-anchor="middle" fill="#444">-5</text>
+<line x1="327.143" y1="92" x2="327.143" y2="372" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="327.143" y="387" font-size="13" text-anchor="middle" fill="#444">0</text>
+<line x1="412.857" y1="92" x2="412.857" y2="372" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="412.857" y="387" font-size="13" text-anchor="middle" fill="#444">5</text>
+<line x1="498.571" y1="92" x2="498.571" y2="372" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="498.571" y="387" font-size="13" text-anchor="middle" fill="#444">10</text>
+<line x1="584.286" y1="92" x2="584.286" y2="372" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="584.286" y="387" font-size="13" text-anchor="middle" fill="#444">15</text>
+<line x1="670" y1="92" x2="670" y2="372" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="670" y="387" font-size="13" text-anchor="middle" fill="#444">20</text>
+<line x1="70" y1="372" x2="670" y2="372" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="64" y="376" font-size="13" text-anchor="end" fill="#444">15</text>
+<line x1="70" y1="316" x2="670" y2="316" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="64" y="320" font-size="13" text-anchor="end" fill="#444">20</text>
+<line x1="70" y1="260" x2="670" y2="260" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="64" y="264" font-size="13" text-anchor="end" fill="#444">25</text>
+<line x1="70" y1="204" x2="670" y2="204" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="64" y="208" font-size="13" text-anchor="end" fill="#444">30</text>
+<line x1="70" y1="148" x2="670" y2="148" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="64" y="152" font-size="13" text-anchor="end" fill="#444">35</text>
+<line x1="70" y1="92" x2="670" y2="92" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="64" y="96" font-size="13" text-anchor="end" fill="#444">40</text>
+<line x1="70" y1="372" x2="678" y2="372" stroke="#111" stroke-width="1.3"/>
+<line x1="70" y1="372" x2="70" y2="84" stroke="#111" stroke-width="1.3"/>
+<text x="678" y="402" font-size="14.3" text-anchor="end" fill="#111" font-weight="bold">température extérieure (°C)</text>
+<text x="66" y="78" font-size="14.3" text-anchor="start" fill="#111" font-weight="bold">départ (°C)</text>
+<line x1="70" y1="148" x2="138.571" y2="148" stroke="#b3261e" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="138.571" y1="148" x2="635.714" y2="316" stroke="#b3261e" stroke-width="2.8"/>
+<circle cx="138.571" cy="148" r="4.5" fill="#b3261e" stroke="#b3261e" stroke-width="1.2"/>
+<circle cx="635.714" cy="316" r="4.5" fill="#b3261e" stroke="#b3261e" stroke-width="1.2"/>
+<line x1="412.857" y1="372" x2="412.857" y2="240.69" stroke="#111" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="70" y1="240.69" x2="412.857" y2="240.69" stroke="#111" stroke-width="1" stroke-dasharray="4 3"/>
+<circle cx="412.857" cy="240.69" r="4.5" fill="#111" stroke="#111" stroke-width="1.2"/>
+<circle cx="412.857" cy="232" r="4.5" fill="#fff" stroke="#c2611a" stroke-width="1.8"/>
+<text x="402.571" y="262.69" font-size="14.3" text-anchor="end" fill="#111" font-weight="bold">calcul : 26,7 °C</text>
+<text x="423.143" y="226" font-size="13.65" text-anchor="start" fill="#c2611a" font-weight="bold">corrigé : 27,5 °C (lecture graphique)</text>
+<text x="145.429" y="140" font-size="13.65" text-anchor="start" fill="#b3261e" font-weight="bold">(−11 ; 35)</text>
+<text x="641.714" y="308" font-size="13.65" text-anchor="start" fill="#b3261e" font-weight="bold">(18 ; 20)</text>
+<text x="700" y="90" font-size="15.6" text-anchor="start" fill="#111" font-weight="bold">La pente</text>
+<text x="700" y="112" font-size="14.95" text-anchor="start" fill="#111">(35 − 20) / (18 − (−11))</text>
+<text x="700" y="132.183" font-size="14.95" text-anchor="start" fill="#111">= 15 / 29 = 0,52 K par K</text>
+<text x="700" y="152.365" font-size="14.95" text-anchor="start" fill="#111"></text>
+<text x="700" y="172.548" font-size="14.95" text-anchor="start" fill="#111">Le départ à 5 °C dehors</text>
+<text x="700" y="192.73" font-size="14.95" text-anchor="start" fill="#111">35 − 0,52 × 16 = 26,7 °C</text>
+<text x="700" y="212.913" font-size="14.95" text-anchor="start" fill="#111"></text>
+<text x="700" y="233.095" font-size="14.95" text-anchor="start" fill="#111">Le corrigé lit 27,5 : un</text>
+<text x="700" y="253.278" font-size="14.95" text-anchor="start" fill="#111">correcteur accepte une</text>
+<text x="700" y="273.46" font-size="14.95" text-anchor="start" fill="#111">lecture à ±1 K près ; un</text>
+<text x="700" y="293.643" font-size="14.95" text-anchor="start" fill="#111">calcul à 26,7 est juste.</text></svg>

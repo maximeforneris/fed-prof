@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" width="1000" height="300" font-family="Arial, Helvetica, sans-serif"><rect x="0" y="0" width="1000" height="300" fill="#fff"/><text x="20" y="26" font-size="18.2" text-anchor="start" fill="#111" font-weight="bold">Le tour d'un automate : il ne voit le monde qu'une fois par tour</text>
+<rect x="40" y="70" width="190" height="90" rx="6" fill="#fff" stroke="#1f5f99" stroke-width="2"/>
+<text x="135" y="96" font-size="16.9" text-anchor="middle" fill="#1f5f99" font-weight="bold">1 · lire</text>
+<text x="135" y="118" font-size="13.65" text-anchor="middle" fill="#111">toutes les entrées, figées</text>
+<text x="135" y="134" font-size="13.65" text-anchor="middle" fill="#111">dans une image</text>
+<line x1="230" y1="115" x2="273" y2="115" stroke="#111" stroke-width="2"/>
+<path d="M280,115 L273.697,118.045 L273.697,111.955 z" fill="#111"/>
+<rect x="280" y="70" width="190" height="90" rx="6" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="375" y="96" font-size="16.9" text-anchor="middle" fill="#111" font-weight="bold">2 · calculer</text>
+<text x="375" y="118" font-size="13.65" text-anchor="middle" fill="#111">le programme, bloc après</text>
+<text x="375" y="134" font-size="13.65" text-anchor="middle" fill="#111">bloc, sur cette image</text>
+<line x1="470" y1="115" x2="513" y2="115" stroke="#111" stroke-width="2"/>
+<path d="M520,115 L513.697,118.045 L513.697,111.955 z" fill="#111"/>
+<rect x="520" y="70" width="190" height="90" rx="6" fill="#fff" stroke="#c2611a" stroke-width="2"/>
+<text x="615" y="96" font-size="16.9" text-anchor="middle" fill="#c2611a" font-weight="bold">3 · écrire</text>
+<text x="615" y="118" font-size="13.65" text-anchor="middle" fill="#111">toutes les sorties</text>
+<text x="615" y="134" font-size="13.65" text-anchor="middle" fill="#111">d'un coup</text>
+<line x1="710" y1="115" x2="753" y2="115" stroke="#111" stroke-width="2"/>
+<path d="M760,115 L753.697,118.045 L753.697,111.955 z" fill="#111"/>
+<rect x="760" y="70" width="190" height="90" rx="6" fill="#fff" stroke="#2f7d4a" stroke-width="2"/>
+<text x="855" y="96" font-size="16.9" text-anchor="middle" fill="#2f7d4a" font-weight="bold">4 · dialoguer</text>
+<text x="855" y="118" font-size="13.65" text-anchor="middle" fill="#111">supervision, bus,</text>
+<text x="855" y="134" font-size="13.65" text-anchor="middle" fill="#111">horloge, historiques</text>
+<polyline points="925,160 925,190 135,190 135,166" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<path d="M135,161 l-5,9 l10,0 z" fill="#111"/>
+<text x="530" y="206" font-size="13.65" text-anchor="middle" fill="#111" font-style="italic">et on recommence : un tour dure de l'ordre de 10 à 100 ms (ordre de grandeur)</text>
+<text x="40" y="238" font-size="13.65" text-anchor="start" fill="#111">Conséquence 1 : une impulsion plus courte qu'un tour peut passer entre deux lectures ; les compteurs rapides ont une entrée dédiée.</text>
+<text x="40" y="260.1" font-size="13.65" text-anchor="start" fill="#111">Conséquence 2 : l'ordre des blocs compte ; un bloc qui lit la sortie d'un bloc placé après lui lit la valeur du tour précédent.</text>
+<text x="40" y="282.2" font-size="13.65" text-anchor="start" fill="#111">Conséquence 3 : un régulateur PID n'a pas besoin d'aller vite ; un local répond en minutes, une batterie en dizaines de secondes.</text></svg>

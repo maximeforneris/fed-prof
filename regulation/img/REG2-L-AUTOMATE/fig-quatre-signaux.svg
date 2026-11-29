@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" font-family="Arial, Helvetica, sans-serif"><rect x="0" y="0" width="1000" height="640" fill="#fff"/><text x="20" y="26" font-size="18.2" text-anchor="start" fill="#111" font-weight="bold">Les quatre façons dont une information arrive à l'automate</text>
+<line x1="70" y1="80" x2="70" y2="250" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="70" y="265" font-size="13" text-anchor="middle" fill="#444">0</text>
+<line x1="138" y1="80" x2="138" y2="250" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="138" y="265" font-size="13" text-anchor="middle" fill="#444">20</text>
+<line x1="206" y1="80" x2="206" y2="250" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="206" y="265" font-size="13" text-anchor="middle" fill="#444">40</text>
+<line x1="274" y1="80" x2="274" y2="250" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="274" y="265" font-size="13" text-anchor="middle" fill="#444">60</text>
+<line x1="342" y1="80" x2="342" y2="250" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="342" y="265" font-size="13" text-anchor="middle" fill="#444">80</text>
+<line x1="410" y1="80" x2="410" y2="250" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="410" y="265" font-size="13" text-anchor="middle" fill="#444">100</text>
+<line x1="70" y1="250" x2="410" y2="250" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="64" y="254" font-size="13" text-anchor="end" fill="#444">1000</text>
+<line x1="70" y1="207.5" x2="410" y2="207.5" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="64" y="211.5" font-size="13" text-anchor="end" fill="#444">1100</text>
+<line x1="70" y1="165" x2="410" y2="165" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="64" y="169" font-size="13" text-anchor="end" fill="#444">1200</text>
+<line x1="70" y1="122.5" x2="410" y2="122.5" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="64" y="126.5" font-size="13" text-anchor="end" fill="#444">1300</text>
+<line x1="70" y1="80" x2="410" y2="80" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="64" y="84" font-size="13" text-anchor="end" fill="#444">1400</text>
+<line x1="70" y1="250" x2="418" y2="250" stroke="#111" stroke-width="1.3"/>
+<line x1="70" y1="250" x2="70" y2="72" stroke="#111" stroke-width="1.3"/>
+<text x="418" y="280" font-size="14.3" text-anchor="end" fill="#111" font-weight="bold">θ (°C)</text>
+<text x="66" y="66" font-size="14.3" text-anchor="start" fill="#111" font-weight="bold">A · résistance (Ω) · Pt1000</text>
+<line x1="70" y1="250" x2="410" y2="86.375" stroke="#1f5f99" stroke-width="2.6"/>
+<circle cx="70" cy="250" r="4" fill="#1f5f99" stroke="#1f5f99" stroke-width="1.2"/>
+<circle cx="410" cy="86.375" r="4" fill="#1f5f99" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="73.4" y="196.875" font-size="13.65" text-anchor="start" fill="#1f5f99" font-weight="bold">1 000 Ω à 0 °C</text>
+<text x="406.6" y="154.375" font-size="13.65" text-anchor="end" fill="#1f5f99" font-weight="bold">1 385 Ω à 100 °C</text>
+<text x="223" y="218.125" font-size="13" text-anchor="start" fill="#444">3,85 Ω par kelvin</text>
+<text x="223" y="235.675" font-size="13" text-anchor="start" fill="#444">(0,385 Ω pour une Pt100)</text>
+<text x="70" y="300" font-size="13" text-anchor="start" fill="#444" font-style="italic">passive : l'automate injecte un petit courant et lit la tension</text>
+<text x="70" y="314" font-size="13" text-anchor="start" fill="#444" font-style="italic">en 2 fils, le câble compte : 10 Ω de boucle font 2,6 K de trop</text>
+<line x1="580" y1="80" x2="580" y2="250" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="580" y="265" font-size="13" text-anchor="middle" fill="#444">0</text>
+<line x1="648" y1="80" x2="648" y2="250" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="648" y="265" font-size="13" text-anchor="middle" fill="#444">400</text>
+<line x1="716" y1="80" x2="716" y2="250" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="716" y="265" font-size="13" text-anchor="middle" fill="#444">800</text>
+<line x1="784" y1="80" x2="784" y2="250" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="784" y="265" font-size="13" text-anchor="middle" fill="#444">1200</text>
+<line x1="852" y1="80" x2="852" y2="250" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="852" y="265" font-size="13" text-anchor="middle" fill="#444">1600</text>
+<line x1="920" y1="80" x2="920" y2="250" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="920" y="265" font-size="13" text-anchor="middle" fill="#444">2000</text>
+<line x1="580" y1="250" x2="920" y2="250" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="574" y="254" font-size="13" text-anchor="end" fill="#444">0</text>
+<line x1="580" y1="216" x2="920" y2="216" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="574" y="220" font-size="13" text-anchor="end" fill="#444">2</text>
+<line x1="580" y1="182" x2="920" y2="182" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="574" y="186" font-size="13" text-anchor="end" fill="#444">4</text>
+<line x1="580" y1="148" x2="920" y2="148" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="574" y="152" font-size="13" text-anchor="end" fill="#444">6</text>
+<line x1="580" y1="114" x2="920" y2="114" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="574" y="118" font-size="13" text-anchor="end" fill="#444">8</text>
+<line x1="580" y1="80" x2="920" y2="80" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="574" y="84" font-size="13" text-anchor="end" fill="#444">10</text>
+<line x1="580" y1="250" x2="928" y2="250" stroke="#111" stroke-width="1.3"/>
+<line x1="580" y1="250" x2="580" y2="72" stroke="#111" stroke-width="1.3"/>
+<text x="928" y="280" font-size="14.3" text-anchor="end" fill="#111" font-weight="bold">CO₂ (ppm)</text>
+<text x="576" y="66" font-size="14.3" text-anchor="start" fill="#111" font-weight="bold">B · tension (V) · sonde de 2025</text>
+<line x1="580" y1="250" x2="920" y2="80" stroke="#c2611a" stroke-width="2.6"/>
+<line x1="648" y1="250" x2="648" y2="216" stroke="#111" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="580" y1="216" x2="648" y2="216" stroke="#111" stroke-width="1" stroke-dasharray="4 3"/>
+<circle cx="648" cy="216" r="4.5" fill="#111" stroke="#111" stroke-width="1.2"/>
+<text x="653.1" y="232" font-size="13.65" text-anchor="start" fill="#111" font-weight="bold">400 ppm → 10 × 400 / 2 000 = 2 V</text>
+<text x="580" y="300" font-size="13" text-anchor="start" fill="#444" font-style="italic">active : la sonde est alimentée (24 V) et sort une tension</text>
+<text x="580" y="314" font-size="13" text-anchor="start" fill="#444" font-style="italic">plage 0-2 000 ppm sur 0-10 V : 5 mV par ppm</text>
+<line x1="70" y1="380" x2="70" y2="550" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="70" y="565" font-size="13" text-anchor="middle" fill="#444">0</text>
+<line x1="138" y1="380" x2="138" y2="550" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="138" y="565" font-size="13" text-anchor="middle" fill="#444">2</text>
+<line x1="206" y1="380" x2="206" y2="550" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="206" y="565" font-size="13" text-anchor="middle" fill="#444">4</text>
+<line x1="274" y1="380" x2="274" y2="550" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="274" y="565" font-size="13" text-anchor="middle" fill="#444">6</text>
+<line x1="342" y1="380" x2="342" y2="550" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="342" y="565" font-size="13" text-anchor="middle" fill="#444">8</text>
+<line x1="410" y1="380" x2="410" y2="550" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="410" y="565" font-size="13" text-anchor="middle" fill="#444">10</text>
+<line x1="70" y1="550" x2="410" y2="550" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="64" y="554" font-size="13" text-anchor="end" fill="#444">0</text>
+<line x1="70" y1="516" x2="410" y2="516" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="64" y="520" font-size="13" text-anchor="end" fill="#444">4</text>
+<line x1="70" y1="482" x2="410" y2="482" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="64" y="486" font-size="13" text-anchor="end" fill="#444">8</text>
+<line x1="70" y1="448" x2="410" y2="448" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="64" y="452" font-size="13" text-anchor="end" fill="#444">12</text>
+<line x1="70" y1="414" x2="410" y2="414" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="64" y="418" font-size="13" text-anchor="end" fill="#444">16</text>
+<line x1="70" y1="380" x2="410" y2="380" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="64" y="384" font-size="13" text-anchor="end" fill="#444">20</text>
+<line x1="70" y1="550" x2="418" y2="550" stroke="#111" stroke-width="1.3"/>
+<line x1="70" y1="550" x2="70" y2="372" stroke="#111" stroke-width="1.3"/>
+<text x="418" y="580" font-size="14.3" text-anchor="end" fill="#111" font-weight="bold">pression (bar)</text>
+<text x="66" y="366" font-size="14.3" text-anchor="start" fill="#111" font-weight="bold">C · courant (mA) · transmetteur 0-10 bar</text>
+<rect x="70" y="519.4" width="340" height="30.6" rx="0" fill="#b3261e" fill-opacity="0.12" stroke="none" stroke-width="0"/>
+<text x="240" y="539.8" font-size="13" text-anchor="middle" fill="#b3261e" font-weight="bold">moins de 3,6 mA : fil coupé, défaut</text>
+<line x1="70" y1="516" x2="410" y2="380" stroke="#6a4c93" stroke-width="2.6"/>
+<line x1="240" y1="516" x2="240" y2="448" stroke="#111" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="70" y1="448" x2="240" y2="448" stroke="#111" stroke-width="1" stroke-dasharray="4 3"/>
+<circle cx="240" cy="448" r="4.5" fill="#111" stroke="#111" stroke-width="1.2"/>
+<text x="250.2" y="464" font-size="13.65" text-anchor="start" fill="#111" font-weight="bold">5 bar → 4 + 16 × 5/10 = 12 mA</text>
+<text x="70" y="600" font-size="13" text-anchor="start" fill="#444" font-style="italic">le « zéro vivant » : 0 bar vaut 4 mA, donc 0 mA veut dire panne ;</text>
+<text x="70" y="614" font-size="13" text-anchor="start" fill="#444" font-style="italic">un courant ne se perd pas dans la longueur du câble, une tension si</text>
+<text x="576" y="366" font-size="14.3" text-anchor="start" fill="#111" font-weight="bold">D · tout ou rien · contact sec</text>
+<line x1="580" y1="550" x2="928" y2="550" stroke="#111" stroke-width="1.3"/>
+<text x="928" y="580" font-size="14.3" text-anchor="end" fill="#111" font-weight="bold">temps</text>
+<polyline points="580,530 640,530 640,440 750,440 750,530 810,530 810,440 920,440" fill="none" stroke="#1f5f99" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="574" y="534" font-size="13" text-anchor="end" fill="#111">0</text>
+<text x="574" y="444" font-size="13" text-anchor="end" fill="#111">1</text>
+<text x="695" y="430" font-size="13.65" text-anchor="middle" fill="#1f5f99" font-weight="bold">fermé</text>
+<text x="610" y="520" font-size="13.65" text-anchor="middle" fill="#1f5f99" font-weight="bold">ouvert</text>
+<text x="580" y="600" font-size="13" text-anchor="start" fill="#444" font-style="italic">NF de sécurité : le défaut ouvre le contact, donc un fil coupé</text>
+<text x="580" y="614" font-size="13" text-anchor="start" fill="#444" font-style="italic">se voit comme un défaut (sécurité positive)</text></svg>

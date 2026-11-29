@@ -3292,29 +3292,7 @@ SCHEMAS["contre-courant"]=function(el){
 };
 
 /* ─── les quatre domaines du site, pour l'en-tete de l'accueil ─── */
-SCHEMAS["quatre-domaines"]=function(el){
-  var W=360,H=250;
-  var svg=S("svg",{viewBox:"0 0 "+W+" "+H,role:"img",
-    "aria-label":"Les quatre domaines : la chaleur, l'eau, l'air, la régulation"});
-  var cases=[
-    {x:0,  y:0,  k:"echangeur",c:"chaud", n:"la chaleur"},
-    {x:186,y:0,  k:"pompe",    c:"froid", n:"l'eau"},
-    {x:0,  y:128,k:"filtre",   c:"vert",  n:"l'air"},
-    {x:186,y:128,k:"sonde",    c:"tiede", n:"la régulation"}
-  ];
-  cases.forEach(function(o){
-    svg.appendChild(S("rect",{x:o.x+1,y:o.y+1,width:172,height:106,rx:6,
-      fill:V("carte"),stroke:V(o.c),"stroke-width":"1.5",opacity:"0.9"}));
-    /* le symbole du kit, transplante et centre */
-    var g=S("g",{transform:"translate("+(o.x+54)+","+(o.y+22)+") scale(1.05)"});
-    var sym=symbole(o.k,o.c);
-    [].slice.call(sym.childNodes).forEach(function(c){g.appendChild(c);});
-    svg.appendChild(g);
-    svg.appendChild(S("text",{x:o.x+86,y:o.y+92,"text-anchor":"middle",
-      "class":"s-tit",fill:V(o.c)},o.n.toUpperCase()));
-  });
-  el.appendChild(svg);
-};
+
 
 /* ═══════════════════════════════════════════════ LA MACHINE FRIGORIFIQUE
    Six fluides, leurs tables de saturation, et quatre outils qui s'en servent.

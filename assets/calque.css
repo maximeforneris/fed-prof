@@ -626,3 +626,127 @@ th{background:var(--carte2)}
 :root .replis>.chapeau{font-family:var(--titres);font-size:14px;letter-spacing:.02em;text-transform:none;color:var(--crayon)}
 :root .tete-outil :is(p,.k,.sous,small){color:#b9c4ce;opacity:1}
 :root .tete-outil .k{color:var(--voyant);letter-spacing:.06em}
+
+/* ═══ L'ENTREPÔT, PAR SECTION — 30 novembre 2026 (« applique le look entrepôt à la section MMCM du
+   site prof ») ════════════════════════════════════════════════════════════════════════════════
+   Les deux formations du BTS MMCM sont habillées en entrepôt (engins-pas-a-pas/src/entrepot.css) ;
+   leur section du site prend le même habit, le reste du site garde la supervision. Une section le
+   demande par « - § BTS MMCM [entrepot] : … » dans rubriques: (site.py), qui pose la classe
+   « habillage-entrepot » sur sa carte de l'accueil, sur la page de ses rubriques (.corps-rubrique)
+   et sur ses lignes du plan (doc.js). Le béton du sol et son marquage en tirets, la plaque sombre
+   et sa lisse orange perforée, des travées de rayonnage aux montants bleus, les étiquettes jaunes.
+   Les variables du site sont redéfinies dans la section : les règles d'au-dessus suivent seules.
+   ═══════════════════════════════════════════════════════════════════════════════════════════ */
+.habillage-entrepot,.page:has(>.corps-rubrique.habillage-entrepot),body:has(.corps-rubrique.habillage-entrepot){
+  --e-panneau:#ffd21a;--e-lisse:#e2621a;--e-montant:#1d4f8f;--e-plaque:#16202b;--e-beton:#e7e5e0;
+  --e-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.62' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3  0 0 0 0 .29  0 0 0 0 .27  0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --e-tirets:repeating-linear-gradient(90deg,var(--e-panneau) 0 48px,transparent 48px 72px);
+  --e-ombre:0 10px 0 -6px rgba(21,24,27,.14);
+}
+.habillage-entrepot,.page:has(>.corps-rubrique.habillage-entrepot){
+  --fond:#e7e5e0;--carte:#fff;--carte2:#efede8;--encre:#15181b;--encre2:#545a61;
+  --trait:rgba(21,24,27,.35);--trait2:#d9d6cf;--bord-metal:#cfccc5;
+  --crayon:#b24a0c;--voyant:#e2621a;--signal:#ffd21a;
+}
+:root[data-theme="dark"] :is(.habillage-entrepot,.page:has(>.corps-rubrique.habillage-entrepot),body:has(.corps-rubrique.habillage-entrepot)){
+  --e-montant:#2c5f9e;--e-plaque:#0b0f13;--e-ombre:none;--e-beton:#141719;
+  --e-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.62' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .8  0 0 0 0 .79  0 0 0 0 .77  0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+:root[data-theme="dark"] :is(.habillage-entrepot,.page:has(>.corps-rubrique.habillage-entrepot)){
+  --fond:#141719;--carte:#1d2125;--carte2:#252a2f;--encre:#ebe8e2;--encre2:#a5abb2;
+  --trait:rgba(235,232,226,.32);--trait2:#353b41;--bord-metal:#353b41;
+  --crayon:#f8a46a;--voyant:#f27d34;
+}
+
+/* ─── l'accueil : la section est une dalle de béton, marquée en tirets au bord ─── */
+:root .section-rubriques.habillage-entrepot{
+  color:var(--encre);padding:0 0 32px;
+  background:var(--e-tirets) bottom/100% 6px no-repeat,var(--e-grain),var(--fond);
+}
+:root .section-rubriques.habillage-entrepot>header{
+  overflow:visible;border:0;border-radius:0;padding:14px 26px 14px 0;
+  background:linear-gradient(180deg,#1f2a36,var(--e-plaque));box-shadow:none;
+}
+:root .section-rubriques.habillage-entrepot>header::before{
+  background:var(--e-panneau);color:#15181b;border-right:0;text-shadow:none;
+  font-family:var(--titres);font-weight:700;font-size:36px;letter-spacing:.02em;
+}
+/* la lisse orange du rayonnage et ses trous, sous la plaque */
+:root .section-rubriques.habillage-entrepot>header::after{
+  left:0;right:0;bottom:-9px;height:9px;animation:none;
+  background:repeating-linear-gradient(90deg,transparent 0 34px,rgba(0,0,0,.32) 34px 40px) center/100% 3px no-repeat,
+             linear-gradient(180deg,#ff8a3d,var(--e-lisse) 45%,#b9500d);
+}
+:root .section-rubriques.habillage-entrepot>header h2{color:#fff;text-transform:uppercase;letter-spacing:.01em}
+:root .section-rubriques.habillage-entrepot>header p{color:#c3ccd5}
+:root .section-rubriques.habillage-entrepot .rubriques{margin:36px 22px 0}
+@media (max-width:760px){
+  :root .section-rubriques.habillage-entrepot>header::after{left:0}
+  :root .section-rubriques.habillage-entrepot .rubriques{margin:30px 12px 0}
+}
+
+/* ─── les rubriques : des travées de rayonnage, montants bleus perforés, lisse orange ─── */
+:root .habillage-entrepot .rubrique{
+  border:0;border-top:9px solid var(--e-lisse);border-radius:0;padding:16px 28px 10px;
+  background:
+    repeating-linear-gradient(180deg,transparent 0 9px,rgba(255,255,255,.7) 9px 14px) 3px 0/4px 100% no-repeat,
+    repeating-linear-gradient(180deg,transparent 0 9px,rgba(255,255,255,.7) 9px 14px) calc(100% - 3px) 0/4px 100% no-repeat,
+    linear-gradient(var(--e-montant),var(--e-montant)) left/10px 100% no-repeat,
+    linear-gradient(var(--e-montant),var(--e-montant)) right/10px 100% no-repeat,
+    var(--carte);
+  box-shadow:var(--e-ombre);
+}
+:root[data-theme="dark"] .habillage-entrepot .rubrique{
+  background:
+    repeating-linear-gradient(180deg,transparent 0 9px,rgba(0,0,0,.45) 9px 14px) 3px 0/4px 100% no-repeat,
+    repeating-linear-gradient(180deg,transparent 0 9px,rgba(0,0,0,.45) 9px 14px) calc(100% - 3px) 0/4px 100% no-repeat,
+    linear-gradient(var(--e-montant),var(--e-montant)) left/10px 100% no-repeat,
+    linear-gradient(var(--e-montant),var(--e-montant)) right/10px 100% no-repeat,
+    var(--carte);
+}
+:root .habillage-entrepot .rubrique:hover{border-top-color:var(--e-panneau);box-shadow:var(--e-ombre)}
+/* l'étiquette d'emplacement à la place du voyant */
+:root .habillage-entrepot .rubrique :is(h2,h3) a::before{
+  width:12px;height:12px;border-radius:1px;box-shadow:inset 0 0 0 2px #15181b;background:var(--e-panneau);
+}
+:root .habillage-entrepot .rubrique :is(h2,h3) .n{
+  background:#15181b;color:var(--e-panneau);border:0;border-radius:2px;box-shadow:none;
+  font-family:var(--titres);font-weight:700;font-size:13.5px;letter-spacing:.03em;
+}
+:root .habillage-entrepot .rubrique li a{color:var(--encre)}
+:root .habillage-entrepot .rubrique li a:hover,:root .habillage-entrepot .rubrique :is(h2,h3) a:hover{color:var(--crayon)}
+
+/* ─── la page des rubriques de la section : le béton, le titre au marqueur jaune ─── */
+:root body:has(.corps-rubrique.habillage-entrepot){background:var(--e-grain),var(--e-beton)}
+.page:has(>.corps-rubrique.habillage-entrepot){color:var(--encre)}
+.page:has(>.corps-rubrique.habillage-entrepot) header.tete .sur{
+  display:inline-block;margin:0 0 12px;padding:2px 9px;background:#15181b;color:var(--e-panneau);
+  font-family:var(--titres);font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;border-radius:2px;
+}
+.page:has(>.corps-rubrique.habillage-entrepot) header.tete h1{
+  width:fit-content;padding:0 6px;margin-left:-6px;
+  background:linear-gradient(transparent 58%,var(--e-panneau) 58%,var(--e-panneau) 94%,transparent 94%) 0 0/100% 1.06em no-repeat;
+}
+:root[data-theme="dark"] .page:has(>.corps-rubrique.habillage-entrepot) header.tete h1{
+  background-image:linear-gradient(transparent 62%,rgba(255,210,26,.5) 62%,rgba(255,210,26,.5) 94%,transparent 94%);
+}
+.page:has(>.corps-rubrique.habillage-entrepot) header.tete h1 span:empty{display:none}
+:root .corps-rubrique.habillage-entrepot .rubrique-groupe h2{
+  border-left:0;padding:16px 0 0;background:var(--e-tirets) 0 0/100% 6px no-repeat;
+}
+:root .corps-rubrique.habillage-entrepot .liste-pages{border-top:0;display:grid;gap:12px}
+:root .corps-rubrique.habillage-entrepot .liste-pages li{
+  border:0;border-left:10px solid var(--e-montant);background:var(--carte);box-shadow:var(--e-ombre);
+}
+:root .corps-rubrique.habillage-entrepot .liste-pages a.lien{padding:13px 16px 14px;border-left:0}
+:root .corps-rubrique.habillage-entrepot .liste-pages li:has(a.lien:hover){border-left-color:var(--e-lisse)}
+:root .corps-rubrique.habillage-entrepot .liste-pages a.lien:hover{background:var(--carte)}
+:root .corps-rubrique.habillage-entrepot .liste-pages a.lien:hover .t{color:var(--crayon)}
+
+/* ─── le plan : la section en panneau jaune, ses pages marquées à l'orange ─── */
+:root .doc-plan .doc-section.habillage-entrepot{
+  background:var(--e-panneau);color:#15181b;border:2px solid #15181b;border-radius:2px;padding-left:28px;
+}
+:root .doc-plan .doc-section.habillage-entrepot::before{background:#15181b;box-shadow:none;border-radius:1px}
+:root .doc-plan details.habillage-entrepot>summary{border-left:4px solid var(--e-lisse)}
+:root .doc-plan details.habillage-entrepot a[aria-current="page"]{border-left-color:var(--e-lisse)}

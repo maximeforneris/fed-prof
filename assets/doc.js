@@ -186,7 +186,8 @@
   espaces.forEach(function (esp) {
     if (window.PLAN.rubriques && esp.section && esp.section !== sectionCour) {
       var st = document.createElement("p");
-      st.className = "doc-section";
+      /* une section habillee (« [entrepot] » dans rubriques:, 30 novembre 2026) le dit a la charte */
+      st.className = "doc-section" + (esp.section_habillage ? " habillage-" + esp.section_habillage : "");
       st.textContent = esp.section;
       plan.appendChild(st);
     }
@@ -200,6 +201,7 @@
     var dedans = pages.some(function (p) { return p.id === ici; });
 
     var d = document.createElement("details");
+    if (window.PLAN.rubriques && esp.section_habillage) d.className = "habillage-" + esp.section_habillage;
     /* « rubriques: » (29 novembre 2026) : sur l'accueil, les rubriques restent fermees, l'accueil
        les montre deja en cartes ; sur la page d'une rubrique, la sienne s'ouvre. */
     var pageRub = window.PLAN.rubriques && esp.url &&

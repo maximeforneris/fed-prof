@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" width="1000" height="470" font-family="Arial, Helvetica, sans-serif"><rect x="0" y="0" width="1000" height="470" fill="#fff"/><text x="20" y="26" font-size="17.55" text-anchor="start" fill="#111" font-weight="bold">La signature énergétique du collège (exercice de la séquence 4)</text>
+<text x="20" y="44" font-size="13.65" text-anchor="start" fill="#444" font-style="italic">consommation de gaz d'une journée contre la température extérieure moyenne</text>
+<line x1="110" y1="80" x2="110" y2="380" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="110" y="395" font-size="13" text-anchor="middle" fill="#444">0</text>
+<line x1="192" y1="80" x2="192" y2="380" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="192" y="395" font-size="13" text-anchor="middle" fill="#444">2</text>
+<line x1="274" y1="80" x2="274" y2="380" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="274" y="395" font-size="13" text-anchor="middle" fill="#444">4</text>
+<line x1="356" y1="80" x2="356" y2="380" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="356" y="395" font-size="13" text-anchor="middle" fill="#444">6</text>
+<line x1="438" y1="80" x2="438" y2="380" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="438" y="395" font-size="13" text-anchor="middle" fill="#444">8</text>
+<line x1="520" y1="80" x2="520" y2="380" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="520" y="395" font-size="13" text-anchor="middle" fill="#444">10</text>
+<line x1="602" y1="80" x2="602" y2="380" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="602" y="395" font-size="13" text-anchor="middle" fill="#444">12</text>
+<line x1="684" y1="80" x2="684" y2="380" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="684" y="395" font-size="13" text-anchor="middle" fill="#444">14</text>
+<line x1="766" y1="80" x2="766" y2="380" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="766" y="395" font-size="13" text-anchor="middle" fill="#444">16</text>
+<line x1="848" y1="80" x2="848" y2="380" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="848" y="395" font-size="13" text-anchor="middle" fill="#444">18</text>
+<line x1="930" y1="80" x2="930" y2="380" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="930" y="395" font-size="13" text-anchor="middle" fill="#444">20</text>
+<line x1="110" y1="380" x2="930" y2="380" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="104" y="384" font-size="13" text-anchor="end" fill="#444">0</text>
+<line x1="110" y1="346.667" x2="930" y2="346.667" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="104" y="350.667" font-size="13" text-anchor="end" fill="#444">200</text>
+<line x1="110" y1="313.333" x2="930" y2="313.333" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="104" y="317.333" font-size="13" text-anchor="end" fill="#444">400</text>
+<line x1="110" y1="280" x2="930" y2="280" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="104" y="284" font-size="13" text-anchor="end" fill="#444">600</text>
+<line x1="110" y1="246.667" x2="930" y2="246.667" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="104" y="250.667" font-size="13" text-anchor="end" fill="#444">800</text>
+<line x1="110" y1="213.333" x2="930" y2="213.333" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="104" y="217.333" font-size="13" text-anchor="end" fill="#444">1 000</text>
+<line x1="110" y1="180" x2="930" y2="180" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="104" y="184" font-size="13" text-anchor="end" fill="#444">1 200</text>
+<line x1="110" y1="146.667" x2="930" y2="146.667" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="104" y="150.667" font-size="13" text-anchor="end" fill="#444">1 400</text>
+<line x1="110" y1="113.333" x2="930" y2="113.333" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="104" y="117.333" font-size="13" text-anchor="end" fill="#444">1 600</text>
+<line x1="110" y1="80" x2="930" y2="80" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="104" y="84" font-size="13" text-anchor="end" fill="#444">1 800</text>
+<line x1="110" y1="380" x2="938" y2="380" stroke="#111" stroke-width="1.3"/>
+<line x1="110" y1="380" x2="110" y2="72" stroke="#111" stroke-width="1.3"/>
+<text x="938" y="410" font-size="14.3" text-anchor="end" fill="#111" font-weight="bold">température extérieure moyenne (°C)</text>
+<text x="106" y="66" font-size="14.3" text-anchor="start" fill="#111" font-weight="bold">kWh par jour</text>
+<line x1="110" y1="113.333" x2="838.889" y2="380" stroke="#1f5f99" stroke-width="2.4"/>
+<circle cx="110" cy="113.333" r="6" fill="#1f5f99" stroke="#fff" stroke-width="1.5"/>
+<circle cx="315" cy="188.333" r="6" fill="#1f5f99" stroke="#fff" stroke-width="1.5"/>
+<circle cx="520" cy="263.333" r="6" fill="#1f5f99" stroke="#fff" stroke-width="1.5"/>
+<circle cx="725" cy="338.333" r="6" fill="#1f5f99" stroke="#fff" stroke-width="1.5"/>
+<text x="329" y="180.333" font-size="13" text-anchor="start" fill="#1f5f99">les jours de janvier</text>
+<rect x="578.5" y="273.017" width="190.548" height="18.65" rx="0" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="581.5" y="286.667" font-size="13.65" text-anchor="start" fill="#1f5f99" font-weight="bold">pente : −90 kWh par kelvin</text>
+<text x="846.889" y="350" font-size="13" text-anchor="start" fill="#1f5f99" font-weight="bold">≈ 17,8 °C :</text>
+<text x="846.889" y="366" font-size="13" text-anchor="start" fill="#1f5f99">plus de chauffage</text>
+<circle cx="438" cy="233.333" r="6" fill="#fff" stroke="#1f5f99" stroke-width="2"/>
+<circle cx="438" cy="196.667" r="7" fill="#b3261e" stroke="#fff" stroke-width="1.5"/>
+<line x1="438" y1="225.333" x2="438" y2="213.667" stroke="#b3261e" stroke-width="1.6"/>
+<path d="M438,206.667 L441.045,212.97 L434.955,212.97 z" fill="#b3261e"/>
+<rect x="449" y="179.017" width="218.94" height="18.65" rx="0" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="452" y="192.667" font-size="13.65" text-anchor="start" fill="#b3261e" font-weight="bold">12 février : 1 100 kWh mesurés</text>
+<rect x="449" y="206" width="154.72" height="18" rx="0" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="452" y="219" font-size="13" text-anchor="start" fill="#b3261e">+ 220 kWh, soit + 25 %</text>
+<rect x="308.08" y="242.333" width="120.92" height="18" rx="0" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="426" y="255.333" font-size="13" text-anchor="end" fill="#1f5f99">attendu : 880 kWh</text></svg>

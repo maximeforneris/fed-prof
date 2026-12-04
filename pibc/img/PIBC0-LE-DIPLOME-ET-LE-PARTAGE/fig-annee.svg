@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" width="1000" height="470" font-family="Arial, Helvetica, sans-serif"><rect x="0" y="0" width="1000" height="470" fill="#fff"/><text x="20" y="26" font-size="17.55" text-anchor="start" fill="#111" font-weight="bold">La première année du PiBC, mois par mois</text>
+<text x="20" y="44" font-size="13.65" text-anchor="start" fill="#444" font-style="italic">deux progressions, un même atelier : ce que l'une lit, l'autre l'a configuré ou le configurera</text>
+<line x1="150" y1="66" x2="150" y2="310" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="192" y="80" font-size="13" text-anchor="middle" fill="#444">sept.</text>
+<line x1="234" y1="66" x2="234" y2="310" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="276" y="80" font-size="13" text-anchor="middle" fill="#444">oct.</text>
+<line x1="318" y1="66" x2="318" y2="310" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="360" y="80" font-size="13" text-anchor="middle" fill="#444">nov.</text>
+<line x1="402" y1="66" x2="402" y2="310" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="444" y="80" font-size="13" text-anchor="middle" fill="#444">déc.</text>
+<line x1="486" y1="66" x2="486" y2="310" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="528" y="80" font-size="13" text-anchor="middle" fill="#444">janv.</text>
+<line x1="570" y1="66" x2="570" y2="310" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="612" y="80" font-size="13" text-anchor="middle" fill="#444">févr.</text>
+<line x1="654" y1="66" x2="654" y2="310" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="696" y="80" font-size="13" text-anchor="middle" fill="#444">mars</text>
+<line x1="738" y1="66" x2="738" y2="310" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="780" y="80" font-size="13" text-anchor="middle" fill="#444">avril</text>
+<line x1="822" y1="66" x2="822" y2="310" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="864" y="80" font-size="13" text-anchor="middle" fill="#444">mai</text>
+<line x1="906" y1="66" x2="906" y2="310" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="948" y="80" font-size="13" text-anchor="middle" fill="#444">juin</text>
+<line x1="990" y1="66" x2="990" y2="310" stroke="#e4e4df" stroke-width="0.8"/>
+<text x="140" y="126" font-size="14.3" text-anchor="end" fill="#1f5f99" font-weight="bold">Pôle 3</text>
+<text x="140" y="143" font-size="12.35" text-anchor="end" fill="#1f5f99">pilotage du CVC</text>
+<rect x="153" y="96" width="162" height="72" rx="5" fill="#eaf1f8" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="234" y="118" font-size="16.9" text-anchor="middle" fill="#1f5f99" font-weight="bold">1</text>
+<text x="234" y="136" font-size="11.7" text-anchor="middle" fill="#111">l'installation,</text>
+<text x="234" y="150" font-size="11.7" text-anchor="middle" fill="#111">l'exploitant</text>
+<rect x="321" y="96" width="162" height="72" rx="5" fill="#eaf1f8" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="402" y="118" font-size="16.9" text-anchor="middle" fill="#1f5f99" font-weight="bold">2</text>
+<text x="402" y="136" font-size="11.7" text-anchor="middle" fill="#111">mesurer</text>
+<rect x="489" y="96" width="162" height="72" rx="5" fill="#eaf1f8" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="570" y="118" font-size="16.9" text-anchor="middle" fill="#1f5f99" font-weight="bold">3</text>
+<text x="570" y="136" font-size="11.7" text-anchor="middle" fill="#111">lire une</text>
+<text x="570" y="150" font-size="11.7" text-anchor="middle" fill="#111">supervision</text>
+<rect x="657" y="96" width="78" height="72" rx="5" fill="#eaf1f8" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="696" y="118" font-size="16.9" text-anchor="middle" fill="#1f5f99" font-weight="bold">4</text>
+<text x="696" y="136" font-size="11.7" text-anchor="middle" fill="#111">indicateurs</text>
+<rect x="741" y="96" width="78" height="72" rx="5" fill="#eaf1f8" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="780" y="118" font-size="16.9" text-anchor="middle" fill="#1f5f99" font-weight="bold">5</text>
+<text x="780" y="136" font-size="11.7" text-anchor="middle" fill="#111">maintenance</text>
+<rect x="825" y="96" width="162" height="72" rx="5" fill="#eaf1f8" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="906" y="118" font-size="16.9" text-anchor="middle" fill="#1f5f99" font-weight="bold">6</text>
+<text x="906" y="136" font-size="11.7" text-anchor="middle" fill="#111">diagnostics,</text>
+<text x="906" y="150" font-size="11.7" text-anchor="middle" fill="#111">réglages</text>
+<text x="140" y="248" font-size="14.3" text-anchor="end" fill="#c2611a" font-weight="bold">Pôles 1 et 2</text>
+<text x="140" y="265" font-size="12.35" text-anchor="end" fill="#c2611a">courants faibles</text>
+<rect x="152" y="226" width="80" height="56" rx="5" fill="#fbefe5" stroke="#c2611a" stroke-width="1.2"/>
+<text x="192" y="260" font-size="15.6" text-anchor="middle" fill="#c2611a" font-weight="bold">1</text>
+<rect x="236" y="226" width="164" height="56" rx="5" fill="#fbefe5" stroke="#c2611a" stroke-width="1.2"/>
+<text x="318" y="260" font-size="15.6" text-anchor="middle" fill="#c2611a" font-weight="bold">2</text>
+<rect x="404" y="226" width="80" height="56" rx="5" fill="#fbefe5" stroke="#c2611a" stroke-width="1.2"/>
+<text x="444" y="260" font-size="15.6" text-anchor="middle" fill="#c2611a" font-weight="bold">3</text>
+<rect x="488" y="226" width="80" height="56" rx="5" fill="#fbefe5" stroke="#c2611a" stroke-width="1.2"/>
+<text x="528" y="260" font-size="15.6" text-anchor="middle" fill="#c2611a" font-weight="bold">4</text>
+<rect x="572" y="226" width="80" height="56" rx="5" fill="#fbefe5" stroke="#c2611a" stroke-width="1.2"/>
+<text x="612" y="260" font-size="15.6" text-anchor="middle" fill="#c2611a" font-weight="bold">5</text>
+<rect x="656" y="226" width="38" height="56" rx="5" fill="#fbefe5" stroke="#c2611a" stroke-width="1.2"/>
+<text x="675" y="260" font-size="15.6" text-anchor="middle" fill="#c2611a" font-weight="bold">6</text>
+<rect x="698" y="226" width="80" height="56" rx="5" fill="#fbefe5" stroke="#c2611a" stroke-width="1.2"/>
+<text x="738" y="260" font-size="15.6" text-anchor="middle" fill="#c2611a" font-weight="bold">7</text>
+<rect x="782" y="226" width="38" height="56" rx="5" fill="#fbefe5" stroke="#c2611a" stroke-width="1.2"/>
+<text x="801" y="260" font-size="15.6" text-anchor="middle" fill="#c2611a" font-weight="bold">8</text>
+<rect x="824" y="226" width="80" height="56" rx="5" fill="#fbefe5" stroke="#c2611a" stroke-width="1.2"/>
+<text x="864" y="260" font-size="15.6" text-anchor="middle" fill="#c2611a" font-weight="bold">9</text>
+<rect x="908" y="226" width="80" height="56" rx="5" fill="#fbefe5" stroke="#c2611a" stroke-width="1.2"/>
+<text x="948" y="260" font-size="15.6" text-anchor="middle" fill="#c2611a" font-weight="bold">10</text>
+<line x1="603.6" y1="172" x2="731.439" y2="219.559" stroke="#6a4c93" stroke-width="1.5" stroke-dasharray="6 3"/>
+<path d="M738,222 L731.031,222.656 L733.154,216.949 z" fill="#6a4c93"/>
+<text x="788.4" y="198" font-size="11.7" text-anchor="start" fill="#6a4c93">Modbus, BACnet : lus en pôle 3,</text>
+<text x="788.4" y="212" font-size="11.7" text-anchor="start" fill="#6a4c93">configurés en séquence 7</text>
+<line x1="360" y1="222" x2="504.554" y2="174.198" stroke="#2f7d4a" stroke-width="1.5" stroke-dasharray="6 3"/>
+<path d="M511.2,172 L506.172,176.87 L504.26,171.088 z" fill="#2f7d4a"/>
+<text x="350" y="198" font-size="11.7" text-anchor="end" fill="#2f7d4a">la supervision KNX des maquettes,</text>
+<text x="350" y="212" font-size="11.7" text-anchor="end" fill="#2f7d4a">lue dès janvier</text>
+<text x="40" y="336" font-size="12.35" text-anchor="start" fill="#111">1 · bâtiment connecté, sécurité électrique</text>
+<text x="40" y="361" font-size="12.35" text-anchor="start" fill="#111">2 · le bus KNX</text>
+<text x="40" y="386" font-size="12.35" text-anchor="start" fill="#111">3 · éclairage, ouvrants, occultants</text>
+<text x="40" y="411" font-size="12.35" text-anchor="start" fill="#111">4 · le réseau IP</text>
+<text x="40" y="436" font-size="12.35" text-anchor="start" fill="#111">5 · intrusion, vidéo, accès</text>
+<text x="520" y="336" font-size="12.35" text-anchor="start" fill="#111">6 · sécurité incendie</text>
+<text x="520" y="361" font-size="12.35" text-anchor="start" fill="#111">7 · interopérabilité, intégration numérique</text>
+<text x="520" y="386" font-size="12.35" text-anchor="start" fill="#111">8 · cybersécurité</text>
+<text x="520" y="411" font-size="12.35" text-anchor="start" fill="#111">9 · confort, autonomie, multimédia</text>
+<text x="520" y="436" font-size="12.35" text-anchor="start" fill="#111">10 · projet de fin d'année</text></svg>

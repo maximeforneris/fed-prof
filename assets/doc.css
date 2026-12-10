@@ -287,3 +287,7 @@
 
 /* Les sections de « rubriques: » (29 novembre 2026) : un intertitre dans le plan. */
 .doc-plan .doc-section{margin:18px 0 4px;padding:0 6px;font-weight:700;font-size:14px}
+/* une section qui a sa page : son nom est un lien (10 decembre 2026) */
+.doc-plan a.doc-section{display:block;text-decoration:none;color:inherit}
+.doc-plan a.doc-section::after{content:" \2192";font-weight:400;opacity:.7}
+.doc-plan a.doc-section:hover::after,.doc-plan a.doc-section:focus-visible::after{opacity:1}

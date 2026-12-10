@@ -185,10 +185,16 @@
   var sectionCour = null;
   espaces.forEach(function (esp) {
     if (window.PLAN.rubriques && esp.section && esp.section !== sectionCour) {
-      var st = document.createElement("p");
+      /* une section qui a sa page (« (id) » dans rubriques:, 10 decembre 2026) : son nom y mene */
+      var st = document.createElement(esp.section_url ? "a" : "p");
       /* une section habillee (« [entrepot] » dans rubriques:, 30 novembre 2026) le dit a la charte */
       st.className = "doc-section" + (esp.section_habillage ? " habillage-" + esp.section_habillage : "");
       st.textContent = esp.section;
+      if (esp.section_url) {
+        st.href = racine + esp.section_url;
+        st.title = "La page du " + esp.section + " : toutes ses rubriques et toutes ses pages";
+        if (location.pathname.split("/").pop() === esp.section_url) st.setAttribute("aria-current", "page");
+      }
       plan.appendChild(st);
     }
     if (window.PLAN.rubriques) sectionCour = esp.section || null;
@@ -284,6 +290,37 @@
       });
     });
   });
+  /* La page d'une rubrique, ou celle de sa section, n'est pas dans le plan : un fil court la situe,
+     quand la section a sa page (10 decembre 2026). */
+  if (!ouEsp && window.PLAN.rubriques) {
+    var nomIci = location.pathname.split("/").pop(), rubIci = null, secIci = null;
+    (window.PLAN.espaces || []).forEach(function (esp) {
+      if (esp.url && esp.url === nomIci) rubIci = esp;
+      if (esp.section_url && esp.section_url === nomIci) secIci = esp;
+    });
+    var eIci = rubIci && rubIci.section_url ? rubIci : secIci;
+    if (eIci) {
+      var filR = document.createElement("nav");
+      filR.className = "doc-fil";
+      filR.setAttribute("aria-label", "Fil d'Ariane");
+      var morceaux = [[window.PLAN.site, racine + "index.html"],
+                      [eIci.section, secIci ? null : racine + eIci.section_url]];
+      if (!secIci) morceaux.push([rubIci.nom, null]);
+      morceaux.forEach(function (m, i) {
+        if (i) {
+          var sp = document.createElement("span");
+          sp.className = "sep"; sp.setAttribute("aria-hidden", "true"); sp.textContent = "›";
+          filR.appendChild(sp);
+        }
+        var el = document.createElement(m[1] ? "a" : "span");
+        if (m[1]) el.href = m[1];
+        if (i === morceaux.length - 1) { el.className = "ici"; el.setAttribute("aria-current", "page"); }
+        el.textContent = m[0];
+        filR.appendChild(el);
+      });
+      zone.insertBefore(filR, page);
+    }
+  }
   if (ouEsp) {
     var fil = document.createElement("nav");
     fil.className = "doc-fil";
@@ -301,6 +338,7 @@
       fil.appendChild(el);
     };
     cran(window.PLAN.site, racine + "index.html");
+    if (ouEsp.section_url) cran(ouEsp.section, racine + ouEsp.section_url);
     cran(ouEsp.nom, racine + (ouEsp.url || ("index.html#" + ouEsp.id)));
     if (ouGrp && ouGrp.titre) cran(ouGrp.titre);
     cran(ouPage.k || ouPage.t, null, true);

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><script>/* apparence: choix */try{var t=localStorage.getItem("apparence.fed-prof");if(t==="light"||t==="dark"){var h=document.documentElement;h.setAttribute("data-theme",t);h.style.colorScheme=t}}catch(e){}</script>
+<meta charset="utf-8"><script>/* apparence: choix */try{var t=localStorage.getItem("apparence.fed-prof");if(t==="light"||t==="dark"){var h=document.documentElement;h.setAttribute("data-theme",t);h.style.colorScheme=t}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ce que dit l’ohmmètre, et ce qu’il ne dit pas</title>
 <meta name="description" content="Un collègue affirme qu’avec la résistance lue à l’ohmmètre, on sait tout d’un appareil. On mesure à froid, puis sous tension, on calcule U ÷ I, et on lui répond : vrai pour une résistance chauffante, faux pour une lampe à filament.">
@@ -1601,7 +1601,8 @@ var Sim = (function () {
      L'ENTRAINEMENT AU CCF (14 octobre 2026, pour les simulations de premiere et de terminale) :
      « ccf: { problematique } » donne le cadrage de l'epreuve, releve sur un vrai CCF du lycee (le
      vigneron, M. Meunier) : quatre parties cotees separement, APP, ANA, REA, VAL ; COM sur l'appel 1
-     et la conclusion ; deux appels professeur ; bonus d'autonomie de +0,25 ; note sur 10. Les phases
+     et la conclusion ; deux appels professeur (un seul possible : l'accueil compte ceux du sujet,
+     et COM ne se cote plus que sur la conclusion) ; bonus d'autonomie de +0,25 ; note sur 10. Les phases
      s'appellent « Partie n », la derniere, si elle est COM, « Conclusion ».
      - type « appel » : { type: "appel", numero: 1, competence: "COM", lib, attendus: [...] }. L'eleve
        appelle et CONTINUE ; le professeur valide quand il passe, par son code, sur la tablette meme
@@ -1627,6 +1628,13 @@ var Sim = (function () {
      le fichier compte les aides. Une phase porte une competence, chaque question peut porter la sienne ;
      « conclusion: true » sur la derniere partie la nomme « Conclusion ». Le fichier porte la ligne
      « Grille : BTS FED · U41 », que NOTER-LES-BILANS lit pour noter sur la bonne grille.
+     UNE AUTRE GRILLE (6 decembre 2026, le TD de diagnostic du BTS MMCM, DIAG-01) : « u41: { problematique, duree,
+     grille: { nom, ordre: [...], noms: {...}, epreuves: {...}, titre } } » remplace les sept competences de l'U41
+     par celles d'une autre epreuve : « nom » va a la ligne « Grille : » du fichier (« BTS MMCM · E4 et U51 »),
+     « ordre » et « noms » font la grille de l'accueil et les blocs du fichier, « epreuves » (facultatif) ecrit
+     l'epreuve de chaque competence a cote de son nom, « titre » (facultatif) remplace « L'U41 et ce TD ». Sans
+     « grille », rien ne change. Les codes s'ecrivent avec un point (« C2.4 ») pour ne pas se confondre avec ceux
+     de l'U41 (« C2-1 ») : NOTER-LES-BILANS reconnait la grille mmcm a la ligne « Grille : » ou a ces codes.
      LA NAVIGATION LIBRE (14 octobre 2026, « comme sur un controle ») : une fois commence, toutes les parties
      sont ouvertes, dans l'ordre qu'on veut ; « Partie suivante » ne bloque plus. Une partie dont les questions
      sont une fonction de ctx (des phrases ecrites avec les nombres de l'eleve) se recalcule a chaque visite tant
@@ -1924,7 +1932,8 @@ var Sim = (function () {
     var SCELLE = NOTE && sceauxPossibles();             // LES SCEAUX (en-tete de ce fichier) : en note, si le navigateur sait
     /* une question a une reponse : verifiee (TD), ou enregistree (note) ; un appel, des qu'il est lance */
     function fait(f) { return !!f && (NOTE && !f.appel ? !!f.enr : !!f.fini); }
-    var NOMS = u41 ? U41 : COMPETENCES, ORDRE = u41 ? ORDRE_U41 : ORDRE_COMP;
+    var G41 = u41 && o.u41.grille || null;              // UNE AUTRE GRILLE (en-tete) : sans elle, celle de l'U41
+    var NOMS = G41 ? G41.noms : u41 ? U41 : COMPETENCES, ORDRE = G41 ? G41.ordre : u41 ? ORDRE_U41 : ORDRE_COMP;
     function nomComp(k) { return NOMS[k] || COMPETENCES[k] || U41[k] || k; }
     var niveaux = o.niveaux || ["CAP", "Seconde"];
     var etat = { niveau: niveaux.length === 1 ? niveaux[0] : null, debut: null, courante: -1, ouverte: -1,
@@ -2188,7 +2197,8 @@ var Sim = (function () {
           });
         });
         if (u41 && !ou.length) return;                 // une competence que le sujet n'evalue pas ne s'affiche pas
-        grille.appendChild(el("li", null, [el("div", { classe: "pc-grille-ligne" }, [el("span", { html: "<b>" + k + "</b> " + nomComp(k) }),
+        grille.appendChild(el("li", null, [el("div", { classe: "pc-grille-ligne" }, [el("span", { html: "<b>" + k + "</b> " + nomComp(k) +
+            (G41 && G41.epreuves && G41.epreuves[k] ? " <i>(" + G41.epreuves[k] + ")</i>" : "") }),
           el("span", { classe: "pc-grille-ou", texte: ou.join(" · ") || "—" })]), u41 ? null : el("div", { classe: "pc-grille-cap", texte: CAPACITES[k] })]));
       });
       var nAppels = 0;
@@ -2198,11 +2208,15 @@ var Sim = (function () {
         el("p", { html: cc.format || "Au CCF, <b>45 minutes</b> sur une seule situation, notées <b>sur 10</b>. Ici, <b>une heure</b> : le temps de prendre la simulation en main." }),
         grille,
         el("p", { classe: "consigne", html: "<b>Chaque compétence est cotée à part</b> : non acquis, en cours d'acquisition, acquis. Rater une partie ne fait pas perdre les autres." }),
-        el("p", { classe: "pc-appel-annonce", html: "<span class=\"pc-main\" aria-hidden=\"true\">✋</span><span><b>Deux appels professeur</b>, à des moments précis du sujet, et notés. Vous appelez, puis vous continuez : le professeur vient valider sur la tablette.</span>" }),
+        /* le nombre d'appels du sujet : deux d'ordinaire, un seul dans CCF-24 (celui du document d'origine, avant la mise sous tension) */
+        el("p", { classe: "pc-appel-annonce", html: "<span class=\"pc-main\" aria-hidden=\"true\">✋</span><span>" + (nAppels === 1
+          ? "<b>Un appel professeur</b>, à un moment précis du sujet, et noté."
+          : "<b>" + (nAppels === 2 ? "Deux appels" : nAppels + " appels") + " professeur</b>, à des moments précis du sujet, et notés.")
+          + " Vous appelez, puis vous continuez : le professeur vient valider sur la tablette.</span>" }),
         el("p", { classe: "consigne", html: NOTE ? "<b>Bonus d'autonomie de +0,25</b> : il va à qui répond à toutes les questions sans voir d'indice. Trois indices au plus pour toute l'évaluation."
           : "<b>Bonus d'autonomie de +0,25</b> : il va à qui termine sans voir d'indice. « Voir l'indice » n'est pas interdit, et ne retire rien d'autre." }),
         bandeauMode, choixNiv, partir] : [
-        el("h2", { texte: "L'U41 et ce TD" }),
+        el("h2", { texte: (G41 && G41.titre) || "L'U41 et ce TD" }),
         /* les parts des consignes : relevees sur les neuf sujets 2018-2026 (bts-fed-c-u41.yml) */
         el("p", { html: cc.format || "À l'examen, l'U41 dure <b>4 heures</b> : cinq parties indépendantes autour d'un dossier technique. " +
           "On y <b>extrait</b> des informations (40 % des consignes), on <b>justifie</b> (23 %), on <b>trace et complète</b> (18 %), on <b>calcule</b> (17 %). " +
@@ -2838,7 +2852,7 @@ var Sim = (function () {
         recap = el("div", { classe: "carte" });
         var simpl = null;
         if (o.simplifie && o.simplifie.length) {
-          simpl = el("details", { classe: "modele carte" }, [el("summary", { texte: "Ce que la simulation simplifie" }),
+          simpl = el("details", { classe: "modele carte" }, [el("summary", { texte: "Les simplifications" }),
             el("ul", null, o.simplifie.map(function (t) { return el("li", { html: t }); }))]);
         }
         if (!NOTE) {                                       // en TD : rien a rendre
@@ -3035,7 +3049,7 @@ var Sim = (function () {
       if (NOTE) out.push("Indices    : " + etat.aides + " sur " + INDICES_NOTE);
       if (NOTE) out.push.apply(out, lignesVigil(d));
       if (ccf) out.push("Autonomie  : " + autonomie().texte);
-      if (u41) out.push("Grille     : BTS FED · U41", "Aides      : " + autonomie().texte);
+      if (u41) out.push("Grille     : " + ((G41 && G41.nom) || "BTS FED · U41"), "Aides      : " + autonomie().texte);
       out.push(new Array(64).join("="), "");
       o.phases.forEach(function (ph, i) {
         var fs = etat.fiches[i];
@@ -3830,7 +3844,29 @@ ul.verif em{display:block;font-style:normal;color:var(--muted);font-size:.84rem;
 .ck-ligne{display:flex;align-items:center;gap:6px;font-size:.88rem;margin:6px 0;cursor:pointer}
 .ck-ligne input{accent-color:var(--accent);width:17px;height:17px;margin:0}
 .pan-watt{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
-.pince-pl{pointer-events:none}
+.pince-pl .bulle,.pince-pl.glisse,.sonde,.mm-bulle{pointer-events:none}
+.pince-pl{cursor:grab}
+.sonde-cible{fill:none;stroke:var(--accent);stroke-width:3;stroke-dasharray:5 4}
+/* les modules du multimètre et de la pince (5 décembre 2026) */
+.instr-bar button{display:inline-flex;align-items:center;gap:6px}
+.instr-bar svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.instr-win .win-body{padding:6px 10px 10px;gap:4px}
+.instr.mod{max-width:380px;width:100%;margin:2px auto 0}
+/* sur la page d'un parcours, les deux modules se rangent côte à côte en tête du panneau, sous la platine */
+.cab-parcours #panel{flex-flow:row wrap;align-items:flex-start;column-gap:10px}
+.cab-parcours #panel>.instr-win.docked{flex:1 1 280px;max-width:calc(50% - 5px);margin-bottom:10px}
+.cab-parcours #panel>#propsBox{flex:1 1 100%}
+.mod-zone{fill:transparent}
+[data-sonde],[data-pince-mod]{cursor:grab;touch-action:none}
+.mod-prise.en-main .mod-zone{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.5}
+.win-lcd{font:700 .85rem var(--mono);background:#C3CFAA;color:#1C2416;border:1px solid #5B6650;border-radius:5px;padding:1px 6px;margin-left:auto;white-space:nowrap}
+.win:not(.min) .win-lcd{display:none}
+.fantome{position:fixed;z-index:300;pointer-events:none;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:4px solid;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.fantome.f-rouge{border-color:#C62828;background:rgba(198,40,40,.25)}.fantome.f-noire{border-color:#202020;background:rgba(0,0,0,.2)}
+.fantome.f-pince{width:36px;height:36px;margin:-18px 0 0 -18px;border:7px solid #2F3438;background:transparent}
+.fantome[hidden]{display:none}
+.im-ou{font-size:.78rem;color:var(--muted);margin:5px 0 6px;line-height:1.3}
+.im-p{font-weight:800;color:#202020}.im-p.r{color:#C62828}
 
 /* le guidage de la consigne, les indices de la vérification, la documentation (12 novembre 2026) */
 .guidage{margin:8px 14px 0;align-self:flex-start}
@@ -3967,8 +4003,10 @@ pre.fcode{font-family:var(--mono);font-size:.86rem;background:var(--paper);color
           <button data-outil="gomme" aria-pressed="false">Gomme</button>
           <button data-outil="vat" aria-pressed="false">VAT</button>
           <button data-outil="ohm" aria-pressed="false">Ohmmètre</button>
-          <button data-outil="multi" aria-pressed="false">Multimètre</button>
-          <button data-outil="pince" aria-pressed="false">Pince</button>
+        </div>
+        <div class="seg instr-bar" role="group" aria-label="Instruments de mesure">
+          <button data-instr="multi" aria-pressed="false" title="Sortir ou ranger le multimètre"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><rect x="8.5" y="5" width="7" height="4" rx="1"/><circle cx="12" cy="15" r="2.6"/></svg>Multimètre</button>
+          <button data-instr="pince" aria-pressed="false" title="Sortir ou ranger la pince ampèremétrique"><svg viewBox="0 0 24 24"><path d="M8.5 11a5.5 5.5 0 1 1 7 0"/><rect x="8" y="12" width="8" height="10" rx="2"/></svg>Pince</button>
         </div>
         <details class="pop" id="popCol">
           <summary class="btn" title="Couleur du conducteur"><span class="colnow" id="colNow"></span><span id="colLab"></span></summary>
@@ -4639,9 +4677,9 @@ function autoNom(t){const pre=TYPES[t].pre;if(pre==='Réseau')return st.devs.som
 function ajoute(t,x,y,p,nm){const ty=TYPES[t],d={id:'a'+(st.nid++),t,x:Math.round(x),y:Math.round(y),p:{},nm:nm||autoNom(t)};
   for(const q of ty.params||[])d.p[q.k]=q.def;Object.assign(d.p,p||{});if(ty.norm)ty.norm(d);if(ty.init)ty.init(d);else d.s={};st.devs.push(d);return d;}
 function fil(a,b,col,sec,ext){const w=Object.assign({id:'w'+(st.nid++),a,b,col:col||'marron',sec:sec||1.5},ext||{});st.wires.push(w);return w;}
-function bornePos(k){const i=k.lastIndexOf('.');const d=devId(k.slice(0,i));if(!d)return null;const b=TYPES[d.t].bornes.find(x=>x.n===k.slice(i+1));
+function bornePos(k){if(!k)return null;const i=k.lastIndexOf('.');const d=devId(k.slice(0,i));if(!d)return null;const b=TYPES[d.t].bornes.find(x=>x.n===k.slice(i+1));
   return b?{x:d.x+b.x,y:d.y+b.y,d:b.d,dev:d,b}:null;}
-function nomBorne(k){const p=bornePos(k);if(!p)return k;const l=p.b.l!=null?p.b.l:p.b.n;return p.dev.nm+' · '+(l||'n° '+p.b.n.replace(/^\D+/,''));}
+function nomBorne(k){const p=bornePos(k);if(!p)return k||'—';const l=p.b.l!=null?p.b.l:p.b.n;return p.dev.nm+' · '+(l||'n° '+p.b.n.replace(/^\D+/,''));}
 function snapshot(){return JSON.stringify(st,(k,v)=>k==='r'||k==='route'?undefined:v);}
 function restore(s){const o=JSON.parse(s);st={devs:[],wires:[],nid:o.nid||1,mis:o.mis||null};
   for(const d of o.devs||[]){const ty=TYPES[d.t];if(!ty)continue;const p={};for(const q of ty.params||[])p[q.k]=q.def;
@@ -4964,11 +5002,14 @@ function render(){
       T(g,x+dx,y+dy,l,{'text-anchor':b.d==='l'?'start':b.d==='r'?'end':'middle',class:'bl'});}}}
   /* l'élastique du conducteur en cours, les pointes de mesure */
   if(attente&&attente.k){const A=bornePos(attente.k);if(A&&survol)E('line',{x1:A.x,y1:A.y,x2:survol.x,y2:survol.y,class:'elast'+(attente.outil==='fil'?'':' mes')},gU);}
-  if(mesure){[[mesure.a,'#C62828','+'],[mesure.b,'#202020','−']].forEach(([k,c,s])=>{const P=bornePos(k);if(!P)return;
-    E('circle',{cx:P.x,cy:P.y,r:13,fill:'none',stroke:c,'stroke-width':4},gU);T(gU,P.x+14,P.y-12,s,{class:'bl b',fill:c});});}
+  /* chaque pointe a son manche, rouge à gauche, noir à droite : on la prend sur sa borne pour la glisser ailleurs */
+  if(mesure){[['a','#C62828','+',-1],['b','#202020','−',1]].forEach(([w,c,s,sx])=>{const P=posSonde(w);if(!P)return;const g=E('g',{class:'sonde'},gU);
+      E('line',{x1:P.x+sx*8,y1:P.y-10,x2:P.x+sx*20,y2:P.y-27,stroke:c,'stroke-width':7,'stroke-linecap':'round'},g);
+      E('circle',{cx:P.x,cy:P.y,r:13,fill:'none',stroke:c,'stroke-width':4},g);T(g,P.x+sx*26,P.y-26,s,{class:'bl b',fill:c,'text-anchor':sx<0?'end':'start'});});
+    if(drag&&drag.k==='sonde'&&drag.moved&&drag.cible){const C=bornePos(drag.cible);if(C)E('circle',{cx:C.x,cy:C.y,r:18,class:'sonde-cible'},gU);}}
   if(attente&&attente.k&&attente.outil!=='fil'){const P=bornePos(attente.k);if(P)E('circle',{cx:P.x,cy:P.y,r:13,fill:'none',stroke:'#C62828','stroke-width':4},gU);}
   dessinInstruments(gU);
-  statut();
+  statut();majModules();
 }
 function animeMoteurs(){for(const d of st.devs)if(estMot(d)){const f=document.getElementById('fan-'+d.id);if(f)f.setAttribute('transform',`translate(202 80) rotate(${(d.s.ang||0).toFixed(1)})`);}}
 function statut(){const s=$('status');if(!s)return;const on=sousTensionReseau();
@@ -5097,6 +5138,12 @@ function alignerRangee(d){if(!modulaire(d))return;
    Sept outils : Sélection (déplacer, manœuvrer, choisir), Conducteur (une borne, puis l'autre),
    Gomme, VAT (deux bornes, sous tension), Ohmmètre (deux bornes, hors tension), Multimètre
    (deux bornes, la grandeur choisie au commutateur), Pince (un ou plusieurs conducteurs).
+   Le multimètre et la pince ne sont plus des outils depuis le 5 décembre 2026 (« que ce soit plus maniable,
+   pas besoin de changer de menu à chaque fois », puis « comme des modules plutôt que des sous-menus ») : ce
+   sont deux modules (075-instruments.js), qu'on sort par la barre et d'où l'on glisse les pointes et la pince
+   sur la platine, quel que soit l'outil pris. Posées, elles se glissent encore d'une borne ou d'un conducteur
+   à l'autre, ou se rangent en les ramenant sur leur module. Les organes (leviers, bascules, boutons) se
+   manœuvrent aussi avec le VAT et l'ohmmètre.
    On ne câble jamais sous tension : poser, ôter un appareil ou un conducteur demande d'avoir
    coupé l'alimentation. Le glisser du fond déplace la vue ; deux doigts zooment. */
 let outil='sel',place=null;
@@ -5127,7 +5174,10 @@ function cliqueBorneMesure(k){
   else if(sousTensionReseau())mesure.err='Ohmmètre sous tension : la mesure est fausse et l’appareil risque d’être détruit. Consignez d’abord.';
   else mesure.val=mesureOhm(a,k);
   render();renderPanel();}
-function choisirOutil(o){outil=o;attente=null;if(!mesure||mesure.kind!==o)mesure=null;place=null;
+function choisirOutil(o){
+  /* les anciens outils « Multimètre » et « Pince » (les scénarios d'essai les prennent encore) : on sort le module */
+  if(o==='multi'||o==='pince'){if(!winState(o).open)openWin(o);o='sel';}
+  outil=o;attente=null;if(mesure&&mesure.kind!=='multi'&&mesure.kind!==o)mesure=null;place=null;
   document.querySelectorAll('[data-outil]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.outil===o)));
   $('pl').dataset.outil=o;render();renderPanel();}
 function initEdition(){
@@ -5137,24 +5187,40 @@ function initEdition(){
     if(ptrs.size===2){const[a,b]=[...ptrs.values()];pinch={d0:Math.hypot(a.x-b.x,a.y-b.y),v:Object.assign({},VUE),c:ptSVG((a.x+b.x)/2,(a.y+b.y)/2)};drag=null;
       if(actEnCours){manoeuvre(actEnCours.d,actEnCours.a,'up');actEnCours=null;}return;}
     const p=ptSVG(e.clientX,e.clientY),t=e.target;
-    const bo=t.closest('[data-borne]'),ac=t.closest('[data-act]'),dv=t.closest('[data-dev]'),wi=t.closest('[data-wire]');
+    const bo=t.closest('[data-borne]'),wi=t.closest('[data-wire]');
     if(place){poser(place,p);place=null;majLib();return;}
+    /* une pointe ou la pince prise sur son module d'un toucher : le toucher suivant la pose */
+    if(enMain&&enMain.k==='sonde'&&bo){poserSondeMod(enMain.w,bo.dataset.borne);return;}
+    if(enMain&&enMain.k==='pince'&&wi){poserPinceMod(wi.dataset.wire,p);return;}
+    /* une pointe du multimètre ou la pince, prise là où elle est : un glisser la déplace, un simple toucher
+       garde le geste habituel de l'outil sur cette borne ou ce conducteur */
+    const so=bo&&sondeSur(bo.dataset.borne);
+    if(so){drag={k:'sonde',w:so,t,p,x0:e.clientX,y0:e.clientY,moved:false,pos:p};return;}
+    const pz=t.closest('[data-pince]'),idp=pz?pz.dataset.pince:wi&&pinceTenue(wi.dataset.wire,p)?wi.dataset.wire:null;
+    if(idp){const fh=$('lyFil').querySelector('[data-wire="'+idp+'"] .fil-hit');
+      drag={k:'pince',id:idp,t:pz&&fh?fh:t,p,x0:e.clientX,y0:e.clientY,moved:false,pos:p};return;}
+    toucher(t,p,e.clientX,e.clientY);});
+  /* le geste de l'outil choisi, sur ce que le doigt a touché */
+  function toucher(t,p,cx,cy){
+    const bo=t.closest('[data-borne]'),ac=t.closest('[data-act]'),dv=t.closest('[data-dev]'),wi=t.closest('[data-wire]');
     if(outil==='fil'&&bo){cliqueBorneFil(bo.dataset.borne);return;}
     if((outil==='vat'||outil==='ohm'||outil==='multi')&&bo){cliqueBorneMesure(bo.dataset.borne);return;}
     if(outil==='pince'&&wi){clamperFil(wi.dataset.wire,p);return;}
     if(outil==='peigne'&&(dv||bo)){cliquePeigne(dv?devId(dv.dataset.dev):bornePos(bo.dataset.borne).dev);return;}
     if(outil==='gomme'){if(wi){supprimeFil(st.wires.find(w=>w.id===wi.dataset.wire));return;}if(dv){supprimeDev(devId(dv.dataset.dev));return;}}
-    if(outil==='sel'&&ac&&dv){const d=devId(dv.dataset.dev);sel={k:'dev',id:d.id};actEnCours={d,a:ac.dataset.act};manoeuvre(d,ac.dataset.act,'down');return;}
+    if((outil==='sel'||OUTILS_MESURE.has(outil))&&ac&&dv){const d=devId(dv.dataset.dev);if(outil==='sel')sel={k:'dev',id:d.id};actEnCours={d,a:ac.dataset.act};manoeuvre(d,ac.dataset.act,'down');return;}
     if(bo&&outil==='sel'){const P=bornePos(bo.dataset.borne);sel={k:'dev',id:P.dev.id};render();renderPanel();return;}
     if(dv&&(outil==='sel'||outil==='fil')){const d=devId(dv.dataset.dev);sel={k:'dev',id:d.id};
-      drag={k:'dev',d,ox:p.x-d.x,oy:p.y-d.y,x0:e.clientX,y0:e.clientY,moved:false,snap:snapshot()};render();renderPanel();return;}
+      drag={k:'dev',d,ox:p.x-d.x,oy:p.y-d.y,x0:cx,y0:cy,moved:false,snap:snapshot()};render();renderPanel();return;}
     if(wi&&outil!=='gomme'){sel={k:'fil',id:wi.dataset.wire};render();renderPanel();return;}
     if(outil==='sel'){sel=null;renderPanel();}
-    drag={k:'pan',x0:e.clientX,y0:e.clientY,v:Object.assign({},VUE),moved:false};render();});
+    drag={k:'pan',x0:cx,y0:cy,v:Object.assign({},VUE),moved:false};render();}
   pl.addEventListener('pointermove',e=>{
     if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(pinch&&ptrs.size===2){const[a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(d>10){const k=pinch.d0/d;
       const w=clamp(pinch.v.w*k,260,PLW*2.2),f=w/pinch.v.w;VUE={x:pinch.c.x-(pinch.c.x-pinch.v.x)*f,y:pinch.c.y-(pinch.c.y-pinch.v.y)*f,w,h:pinch.v.h*f};appliqueVue();}return;}
+    if(drag&&(drag.k==='sonde'||drag.k==='pince')){if(!drag.moved&&Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)<6)return;drag.moved=true;
+      drag.pos=ptSVG(e.clientX,e.clientY);if(drag.k==='sonde')drag.cible=borneProche(drag.pos);render();return;}
     if(drag&&drag.k==='dev'){if(!drag.moved&&Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)<5)return;drag.moved=true;
       const p=ptSVG(e.clientX,e.clientY);drag.d.x=snap(p.x-drag.ox);drag.d.y=snap(p.y-drag.oy);const pre=drag.d.id+'.';for(const w of st.wires)if(w.a.startsWith(pre)||w.b.startsWith(pre))w.route=null;render();return;}
     if(drag&&drag.k==='pan'){const r=$('pl').getBoundingClientRect(),k=VUE.w/r.width;
@@ -5163,31 +5229,37 @@ function initEdition(){
     if(attente){survol=ptSVG(e.clientX,e.clientY);render();}});
   const fin=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;
     if(actEnCours){manoeuvre(actEnCours.d,actEnCours.a,'up');actEnCours=null;}
+    if(drag&&(drag.k==='sonde'||drag.k==='pince')){const dd=drag;drag=null;
+      if(e.type==='pointercancel'){render();return;}
+      if(!dd.moved){toucher(dd.t,dd.p,dd.x0,dd.y0);return;}
+      const el=document.elementFromPoint(e.clientX,e.clientY);
+      /* ramenée sur son module, la pointe ou la pince y retourne */
+      if(el&&el.closest&&el.closest(dd.k==='sonde'?'#w-multi':'#w-pince')){if(dd.k==='sonde')rangerSonde(dd.w);else lacherFil(dd.id);return;}
+      if(dd.k==='sonde')poserSonde(dd.w,borneProche(ptSVG(e.clientX,e.clientY)));
+      else{const w2=el&&el.closest&&el.closest('[data-wire]');
+        deplacerPince(dd.id,w2?w2.dataset.wire:null,ptSVG(e.clientX,e.clientY));}
+      return;}
     if(drag&&drag.k==='dev'&&drag.moved){alignerRangee(drag.d);hist.push(drag.snap);if(hist.length>80)hist.shift();save();majRangement();render();}
     drag=null;};
   pl.addEventListener('pointerup',fin);pl.addEventListener('pointercancel',fin);
   pl.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();const p=ptSVG(e.clientX,e.clientY);zoom(e.deltaY>0?1.12:1/1.12,p.x,p.y);},{passive:false});
   addEventListener('keydown',e=>{const tag=(e.target.tagName||'').toLowerCase();if(tag==='input'||tag==='select'||tag==='textarea')return;
     if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();annuler();return;}
-    if(e.key==='Escape'){attente=null;place=null;majLib();render();renderPanel();}
+    if(e.key==='Escape'){attente=null;place=null;enMain=null;majLib();render();renderPanel();}
     if((e.key==='Delete'||e.key==='Backspace')&&sel){e.preventDefault();if(sel.k==='dev')supprimeDev(devId(sel.id));else supprimeFil(st.wires.find(w=>w.id===sel.id));}});
 }
 /* ================= le panneau de droite =================
    Selon ce qui est choisi : l'appareil (repère, réglages, état, tensions des bornes), le
    conducteur (couleur, section), la mesure en cours, ou l'aide de l'outil. */
 const AIDE={
-  sel:'Touchez un organe (levier, bascule, bouton) pour le manœuvrer. Glissez un appareil pour le déplacer, le fond pour déplacer la vue.',
+  sel:'Touchez un organe (levier, bascule, bouton) pour le manœuvrer. Glissez un appareil pour le déplacer, le fond pour déplacer la vue. Le multimètre et la pince se sortent par leurs boutons, au-dessus de la platine.',
   fil:'Touchez une borne, puis une autre : le conducteur prend la couleur et la section choisies dans la barre. Toucher deux fois la même borne annule.',
   gomme:'Touchez un conducteur ou un appareil pour l’ôter. Hors tension seulement.',
   vat:'Sous tension : touchez deux bornes. Le VAT indique la tension entre elles. C’est aussi lui qui vérifie l’absence de tension avant d’intervenir.',
   ohm:'Hors tension : touchez deux bornes. L’ohmmètre indique la résistance entre elles : 0 Ω pour un conducteur sain, OL pour un circuit ouvert.',
-  multi:'Choisissez la grandeur au commutateur (tension, résistance, continuité, capacité), puis touchez deux bornes : la pointe rouge, puis la noire.',
-  pince:'Touchez un conducteur : la pince se referme autour de lui et lit le courant qui le parcourt.',
   peigne:'Touchez un disjoncteur ou un interrupteur différentiel, puis un autre. Sur la même rangée : un peigne horizontal relie leurs entrées (1 et N) et celles des appareils entre eux. Sur deux rangées : un peigne vertical relie les entrées des deux. Hors tension seulement ; la gomme ôte un peigne entier.'};
 function renderPanel(){const box=$('propsBox');if(!box)return;box.textContent='';
-  if((outil==='vat'||outil==='ohm')&&(mesure||attente)){panneauMesure(box);journal(box);return;}
-  if(outil==='multi'){panneauMulti(box);journal(box);return;}
-  if(outil==='pince'){panneauPince(box);journal(box);return;}
+  if((outil==='vat'||outil==='ohm')&&(mesure&&mesure.kind===outil||attente&&attente.outil===outil)){panneauMesure(box);journal(box);return;}
   if(sel&&sel.k==='dev'){const d=devId(sel.id);if(d){panneauDev(box,d);journal(box);return;}}
   if(sel&&sel.k==='fil'){const w=st.wires.find(x=>x.id===sel.id);if(w){panneauFil(box,w);journal(box);return;}}
   const h=H('div','pan-aide');h.innerHTML=`<h2>${{sel:'Sélection',fil:'Conducteur',gomme:'Gomme',vat:'VAT',ohm:'Ohmmètre',peigne:'Peigne'}[outil]}</h2><p class="note">${AIDE[outil]}</p>`;
@@ -5258,24 +5330,57 @@ function panneauPeigne(box,w){const grp=ressortPeigne(w),ks=new Set();for(const 
    le multimètre dans sa gaine, commutateur rotatif et trois douilles ; la pince et ses mâchoires,
    où l'on voit passer les conducteurs pincés ; le wattmètre-prise, qui s'enfiche dans une prise et
    s'alimente sur elle. Leurs lectures suivent le circuit en direct (majVivant). L'afficheur écrit
-   les nombres avec un point, comme un vrai écran. */
+   les nombres avec un point, comme un vrai écran.
+   Depuis le 5 décembre 2026 (« que ce soit plus maniable, pas besoin de changer de menu à chaque fois », puis
+   « comme des modules plutôt que des sous-menus »), le multimètre et la pince sont des MODULES et non plus des
+   outils : deux fenêtres (080-fenetres.js), sorties par leurs boutons de la barre, rangées en tête de la colonne
+   de droite ou détachées au-dessus de la platine. On y tourne le commutateur et on y lit l'écran ; on en glisse
+   les pointes, ou la pince, sur la platine (un toucher sur la pointe puis un toucher sur la borne fait la même
+   chose), quel que soit l'outil pris. Posées, elles se glissent d'une borne ou d'un conducteur à l'autre, et
+   ramenées sur leur module, elles y retournent. Fermer un module ne les ôte pas : leur lecture reste écrite à
+   côté d'elles sur la platine. Une seule mesure à pointes à la fois : prendre le VAT ou l'ohmmètre rend ses
+   pointes au multimètre. */
 let pince=null;                        // {fils:[id], pts:{id:{x,y}}}
+const OUTILS_MESURE=new Set(['vat','ohm']);      // leurs pointes se posent borne par borne ; les organes se manœuvrent aussi
+const INSTRUMENTS=['multi','pince'];               // les deux modules
+let enMain=null;      // {k:'sonde',w:'a'|'b'} ou {k:'pince'} : pris sur son module d'un toucher, posé au toucher suivant
+let dragMod=null;     // une pointe ou la pince glissée depuis son module
 const LCD_ON='#C3CFAA',LCD_OFF='#99A08C',LCD_TXT='#1C2416';
 function lcdT(g,x,y,s,taille,ancre,id){const t=T(g,x,y,s,{'text-anchor':ancre||'end',style:`font:700 ${taille}px var(--mono);fill:${LCD_TXT}`});if(id)t.id=id;return t;}
 function txI(g,x,y,s,taille,coul,ancre,graisse){return T(g,x,y,s,{'text-anchor':ancre||'middle',style:`font:${graisse||700} ${taille}px var(--ui);fill:${coul}`});}
 /* trois chiffres significatifs au moins, comme une gamme automatique */
 function auto(v,lims){for(const[l,dec]of lims)if(v<l)return v.toFixed(dec);return 'OL';}
 
+/* ---------- les pointes posées, qu'on déplace au doigt ---------- */
+/* la pointe posée sur une borne : 'a' (rouge, VΩ) ou 'b' (noire, COM) */
+function sondeSur(k){if(!mesure||!k)return null;return mesure.a===k?'a':mesure.b===k?'b':null;}
+/* là où une pointe est dessinée : sur sa borne, ou sous le doigt qui la déplace */
+function posSonde(w){if(!mesure)return null;if(drag&&drag.k==='sonde'&&drag.moved&&drag.w===w)return drag.pos;return mesure[w]?bornePos(mesure[w]):null;}
+/* la borne la plus proche du doigt, à une trentaine de pixels de l'écran au plus */
+function toleranceEcran(px){const r=$('pl').getBoundingClientRect();return Math.max(px*0.55,px*VUE.w/(r.width||PLW));}
+function borneProche(p){const tol=toleranceEcran(30);let best=null,dm=tol*tol;
+  for(const d of st.devs)for(const b of TYPES[d.t].bornes){const x=d.x+b.x-p.x,y=d.y+b.y-p.y,dd=x*x+y*y;if(dd<dm){dm=dd;best=nk(d,b.n);}}return best;}
+function poserSonde(w,k){if(!mesure){render();return;}const autre=w==='a'?mesure.b:mesure.a;
+  if(k&&k!==autre&&k!==mesure[w]){mesure[w]=k;delete mesure.err;
+    if(mesure.kind==='vat')mesure.val=mesureVAT(mesure.a,mesure.b);
+    else if(mesure.kind==='ohm'){if(sousTensionReseau()){delete mesure.val;mesure.err='Ohmmètre sous tension : la mesure est fausse et l’appareil risque d’être détruit. Consignez d’abord.';}else mesure.val=mesureOhm(mesure.a,mesure.b);}}
+  render();renderPanel();}
+function oterPointes(){mesure=null;attente=null;if(enMain&&enMain.k==='sonde')enMain=null;render();renderPanel();}
+/* une pointe posée depuis son module, ou ramenée sur lui */
+function poserSondeMod(w,k){if(!mesure||mesure.kind!=='multi')mesure={kind:'multi',a:null,b:null};mesure[w]=k;attente=null;
+  if(enMain&&enMain.k==='sonde')enMain=null;render();renderPanel();}
+function rangerSonde(w){if(mesure&&mesure.kind==='multi'){mesure[w]=null;if(!mesure.a&&!mesure.b)mesure=null;}render();renderPanel();}
+
 /* ---------- le multimètre ---------- */
 const MM=[['off','OFF',-115],['Vac','V~',-62],['Vdc','V⎓',-22],['ohm','Ω',22],['bip','•)))',62],['cap','⊣⊢',102]];
 function lectureMulti(){const m=opts.mm||'Vac',r={mode:m,aff:'',unit:'',ind:'',note:'',bip:false};
   if(m==='off'){r.note='Le multimètre est éteint : tournez le commutateur sur la grandeur à mesurer.';return r;}
-  const pl=mesure&&mesure.kind==='multi',ou=pl?nomBorne(mesure.a)+' (pointe rouge) ↔ '+nomBorne(mesure.b)+' (pointe noire)':'';
+  const pl=!!(mesure&&mesure.kind==='multi'&&mesure.a&&mesure.b),ou=pl?nomBorne(mesure.a)+' (pointe rouge) ↔ '+nomBorne(mesure.b)+' (pointe noire)':'';
   if(m==='Vac'||m==='Vdc'){r.unit='V';r.ind=m==='Vac'?'AC':'DC';
     const u=pl&&SIM.ok?cabs(csub(SIM.V(mesure.a),SIM.V(mesure.b))):0;
-    if(m==='Vdc'){r.aff='0.000';r.note=pl?ou+'. Le calibre continu (V⎓) lit la moyenne de la tension : sur une tension alternative, elle est nulle. Passez sur V~.':'Posez la pointe rouge, puis la noire, sur deux bornes.';return r;}
+    if(m==='Vdc'){r.aff='0.000';r.note=pl?ou+'. Le calibre continu (V⎓) lit la moyenne de la tension : sur une tension alternative, elle est nulle. Passez sur V~.':'Glissez la pointe rouge et la pointe noire sur deux bornes de la platine.';return r;}
     r.aff=auto(u,[[6,3],[60,2],[600,1],[1000,0]]);
-    r.note=!pl?'Posez la pointe rouge (douille VΩ), puis la noire (COM), sur deux bornes.':ou+' : '+(u<2?'pas de tension entre ces deux points.':u<50?'très basse tension.':'tension dangereuse.');return r;}
+    r.note=!pl?'Glissez la pointe rouge (douille VΩ) et la pointe noire (COM) sur deux bornes de la platine.':ou+' : '+(u<2?'pas de tension entre ces deux points.':u<50?'très basse tension.':'tension dangereuse.');return r;}
   /* le capacimètre (12 novembre 2026, pour le condensateur du moteur monophasé) : hors tension, et sur un
      condensateur isolé ; un enroulement ou un conducteur entre les pointes fausse la lecture */
   if(m==='cap'){r.unit='µF';r.ind='';
@@ -5296,32 +5401,98 @@ function lectureMulti(){const m=opts.mm||'Vac',r={mode:m,aff:'',unit:'',ind:'',n
   r.bip=m==='bip'&&R<40;
   r.note=ou+' : '+(!isFinite(R)||R>=6e6?'circuit ouvert, aucune continuité.':R<0.5?'continuité : les deux points sont reliés.':'un récepteur ou une bobine se trouve entre les deux points.')+(m==='bip'?(r.bip?' Le multimètre bipe.':' Pas de bip.'):'');
   return r;}
-function panneauMulti(box){const r=lectureMulti(),m=opts.mm||'Vac';
-  const h=H('div','pan-tete');h.innerHTML='<h2>Multimètre</h2><div class="sub">voltmètre, ohmmètre, continuité, capacimètre</div>';box.appendChild(h);
-  const sv=E('svg',{viewBox:'0 0 220 352',class:'instr',role:'img','aria-label':'Multimètre'});
-  E('rect',{x:0,y:0,width:220,height:336,rx:24,fill:'#F2B33D',stroke:'#A8780F','stroke-width':2},sv);
-  E('rect',{x:12,y:12,width:196,height:312,rx:16,fill:'#3B4045'},sv);
-  E('rect',{x:24,y:24,width:172,height:82,rx:8,fill:'#24282B'},sv);
-  E('rect',{x:31,y:31,width:158,height:68,rx:4,fill:m==='off'?LCD_OFF:LCD_ON},sv);
-  if(m!=='off'){lcdT(sv,182,88,r.aff,30,'end','mmAff');lcdT(sv,182,48,r.unit,13,'end','mmUnit');lcdT(sv,38,48,r.ind,10,'start','mmInd');lcdT(sv,38,93,'AUTO',8,'start');
-    if(r.bip)lcdT(sv,110,48,'♪',12,'middle','mmBip');}
-  [['HOLD',30],['RANGE',86],['☀',142]].forEach(([s,x])=>{E('rect',{x,y:114,width:48,height:16,rx:8,fill:'#5A6066'},sv);txI(sv,x+24,125.5,s,8,'#FFFFFF');});
-  const cx=110,cy=206;E('circle',{cx,cy,r:52,fill:'#2E3337',stroke:'#4F555A','stroke-width':2},sv);
-  for(const[k,l,a]of MM){const x=cx+66*Math.sin(a*Math.PI/180),y=cy-66*Math.cos(a*Math.PI/180);
-    txI(sv,x,y+4,l,k==='bip'?10:13,k===m?'#F2B33D':'#E8EAEC','middle',800);
-    const z=E('circle',{cx:x,cy:y,r:16,fill:'transparent',class:'instr-pos','data-mm':k},sv);E('title',{},z).textContent=l;}
+/* ---------- les modules ----------
+   Le commutateur, l'écran et les pointes (ou la tête de la pince) sont dessinés dans la fenêtre du module. Les
+   pointes et la tête se prennent au doigt (touch-action et touchstart bloqués : la colonne ne défile pas sous le
+   doigt) ; glissées sur la platine, elles y sont dessinées sous le doigt par le dessin de la platine (drag). */
+function basculerInstrument(id){const s=winState(id),w=WINS[id];
+  if(s.open&&!s.min){if(!s.dock&&+(w.el.style.zIndex||0)!==winZ){toFront(w);return;}closeWin(id);}else openWin(id);}
+function majBarreInstr(){document.querySelectorAll('[data-instr]').forEach(b=>b.setAttribute('aria-pressed',String(!!winState(b.dataset.instr).open)));}
+function initInstruments(){
+  makeWin('multi','Multimètre',{onOpen:remplirMulti,defW:340,minW:280});
+  makeWin('pince','Pince ampèremétrique',{onOpen:remplirPince,defW:340,minW:280});
+  for(const id of INSTRUMENTS){const w=WINS[id];w.el.classList.add('instr-win');
+    w.head.querySelector('.win-title').insertAdjacentHTML('afterend',`<span class="win-lcd" id="${id==='multi'?'mmHead':'pHead'}"></span>`);
+    w.head.querySelector('[data-w="close"]').title='Fermer le module (ses pointes restent posées)';}}
+const cleMod={};
+function cleDe(id){return id==='multi'?[opts.mm,mesure&&mesure.kind==='multi'?mesure.a+'|'+mesure.b:'',enMain&&enMain.k==='sonde'?enMain.w:''].join('/')
+  :[opts.pm,!!opts.pmulti,filsPince().join(','),enMain&&enMain.k==='pince'?1:0].join('/');}
+/* après chaque dessin de la platine : le module se refait si ce qu'il montre a changé, sinon ses lectures seulement
+   (jamais pendant qu'on en glisse une pointe : le doigt serait perdu) */
+function majModules(){if(dragMod)return;for(const id of INSTRUMENTS){if(!WINS[id]||!winState(id).open)continue;
+  if(cleMod[id]!==cleDe(id)||!WINS[id].body.firstChild)(id==='multi'?remplirMulti:remplirPince)();else majTextes(id);}}
+function majTextes(id){const set=(i,v)=>{const e=document.getElementById(i);if(e&&e.textContent!==v)e.textContent=v;};
+  if(id==='multi'){const r=lectureMulti(),off=r.mode==='off';set('mmAff',off?'':r.aff);set('mmUnit',off?'':r.unit);set('mmBip',r.bip?'♪':'');set('mmNote',r.note);
+    set('mmHead',off?'OFF':(r.aff+' '+r.unit).trim());}
+  else{const r=lecturePince();set('pAff',r.on?r.aff:'');set('pUnit',r.on?r.unit:'');set('pNote',r.note);set('pHead',r.on?r.aff+' '+r.unit:'OFF');}}
+function surPlatine(x,y){const el=document.elementFromPoint(x,y);return !!(el&&el.closest&&el.closest('#pl'));}
+let fant=null;
+function fantome(x,y,quoi){if(x==null){if(fant)fant.hidden=true;return;}if(!fant){fant=H('div','fantome');document.body.appendChild(fant);}
+  fant.hidden=false;fant.className='fantome '+(quoi.k==='pince'?'f-pince':quoi.w==='a'?'f-rouge':'f-noire');fant.style.left=x+'px';fant.style.top=y+'px';}
+/* glisser depuis le module : sur la platine, la pointe ou la pince est dessinée sous le doigt ; ailleurs, un fantôme suit */
+function brancherGlisser(sv,sel,quoi){
+  sv.querySelectorAll(sel).forEach(g=>g.addEventListener('touchstart',e=>e.preventDefault(),{passive:false}));
+  sv.addEventListener('pointerdown',e=>{if(e.button>0)return;const t=e.target.closest(sel);if(!t)return;e.preventDefault();
+    try{sv.setPointerCapture(e.pointerId);}catch(_){}dragMod={quoi:quoi(t),x0:e.clientX,y0:e.clientY,moved:false,id:e.pointerId};});
+  sv.addEventListener('pointermove',e=>{const d=dragMod;if(!d||d.id!==e.pointerId)return;
+    if(!d.moved&&Math.hypot(e.clientX-d.x0,e.clientY-d.y0)<6)return;d.moved=true;
+    if(surPlatine(e.clientX,e.clientY)){fantome(null);const p=ptSVG(e.clientX,e.clientY);
+      if(d.quoi.k==='sonde'){if(!mesure||mesure.kind!=='multi')mesure={kind:'multi',a:null,b:null};drag={k:'sonde',w:d.quoi.w,moved:true,pos:p,cible:borneProche(p)};}
+      else drag={k:'pinceNeuve',moved:true,pos:p};}
+    else{fantome(e.clientX,e.clientY,d.quoi);drag=null;}
+    render();});
+  const fin=e=>{const d=dragMod;if(!d||d.id!==e.pointerId)return;dragMod=null;drag=null;fantome(null);
+    if(e.type==='pointercancel'){render();return;}
+    if(!d.moved){const meme=enMain&&enMain.k===d.quoi.k&&enMain.w===d.quoi.w;enMain=meme?null:d.quoi;attente=null;render();renderPanel();return;}
+    if(surPlatine(e.clientX,e.clientY)){const p=ptSVG(e.clientX,e.clientY);
+      if(d.quoi.k==='sonde'){const k=borneProche(p);if(k){poserSondeMod(d.quoi.w,k);return;}}
+      else{const el=document.elementFromPoint(e.clientX,e.clientY),w2=el&&el.closest&&el.closest('[data-wire]');if(w2){poserPinceMod(w2.dataset.wire,p);return;}}}
+    render();};
+  sv.addEventListener('pointerup',fin);sv.addEventListener('pointercancel',fin);}
+function remplirMulti(){const w=WINS.multi;if(!w)return;const b=w.body,m=opts.mm||'Vac',r=lectureMulti(),off=m==='off';b.textContent='';
+  const pose={a:!!(mesure&&mesure.kind==='multi'&&mesure.a),b:!!(mesure&&mesure.kind==='multi'&&mesure.b)};
+  const sv=E('svg',{viewBox:'0 0 330 184',class:'instr mod',role:'img','aria-label':'Multimètre et ses pointes'});
+  const PEN={a:{x:244,c:'#C62828',j:172},b:{x:298,c:'#202020',j:140}};
+  /* les cordons, sous le reste : vers la pointe rangée, ou hors du module vers la platine */
+  for(const k of['b','a']){const P=PEN[k];
+    E('path',{d:pose[k]?`M ${P.j} 166 Q ${P.j} 184 ${P.j-34} 184`:`M ${P.j} 166 C ${P.j} 184, ${P.x} 184, ${P.x} 162`,fill:'none',stroke:P.c,'stroke-width':4,'stroke-linecap':'round'},sv);}
+  E('rect',{x:0,y:0,width:200,height:176,rx:18,fill:'#F2B33D',stroke:'#A8780F','stroke-width':2},sv);
+  E('rect',{x:8,y:8,width:184,height:160,rx:12,fill:'#3B4045'},sv);
+  E('rect',{x:16,y:16,width:168,height:56,rx:6,fill:'#24282B'},sv);
+  E('rect',{x:21,y:21,width:158,height:46,rx:3,fill:off?LCD_OFF:LCD_ON},sv);
+  lcdT(sv,174,60,off?'':r.aff,27,'end','mmAff');lcdT(sv,174,35,off?'':r.unit,11,'end','mmUnit');lcdT(sv,27,35,off?'':r.ind,9,'start');lcdT(sv,100,35,r.bip?'♪':'',12,'middle','mmBip');
+  if(!off)lcdT(sv,27,62,'AUTO',7,'start');
+  const cx=70,cy=126;E('circle',{cx,cy,r:31,fill:'#2E3337',stroke:'#4F555A','stroke-width':2},sv);
+  for(const[k,l,a]of MM){const x=cx+45*Math.sin(a*Math.PI/180),y=cy-45*Math.cos(a*Math.PI/180);
+    txI(sv,x,y+4,l,k==='bip'?9:12,k===m?'#F2B33D':'#E8EAEC','middle',800);
+    const z=E('circle',{cx:x,cy:y,r:14,fill:'transparent',class:'instr-pos','data-mm':k},sv);E('title',{},z).textContent=l;}
   const a=(MM.find(x=>x[0]===m)||MM[1])[2];
-  E('circle',{cx,cy,r:38,fill:'#1E2226',stroke:'#0F1113','stroke-width':2},sv);
-  E('rect',{x:cx-10,y:cy-40,width:20,height:80,rx:10,fill:'#454B51',transform:`rotate(${a} ${cx} ${cy})`},sv);
-  E('line',{x1:cx,y1:cy,x2:cx,y2:cy-34,stroke:'#FFFFFF','stroke-width':3,'stroke-linecap':'round',transform:`rotate(${a} ${cx} ${cy})`},sv);
-  txI(sv,110,268,'CAT III 600 V',7,'#AEB4B9');
-  [[50,'A','#C62828',false],[110,'COM','#111111',true],[170,'VΩ','#C62828',true]].forEach(([x,l,c,branche])=>{
-    E('circle',{cx:x,cy:298,r:10,fill:'#111',stroke:c==='#111111'?'#6B737A':c,'stroke-width':3},sv);txI(sv,x,282,l,8,'#E8EAEC');
-    if(branche){E('circle',{cx:x,cy:298,r:6,fill:c},sv);E('line',{x1:x,y1:302,x2:x,y2:352,stroke:c,'stroke-width':6,'stroke-linecap':'round'},sv);}});
-  sv.addEventListener('click',e=>{const t=e.target.closest('[data-mm]');if(!t)return;opts.mm=t.dataset.mm;save();renderPanel();});
-  box.appendChild(sv);
-  if(attente&&attente.outil==='multi'&&!mesure)box.appendChild(H('p','hint','Pointe rouge sur '+esc(nomBorne(attente.k))+'. Touchez la borne de la pointe noire.'));
-  const n=H('p','note',esc(r.note));n.id='mmNote';box.appendChild(n);}
+  E('circle',{cx,cy,r:24,fill:'#1E2226',stroke:'#0F1113','stroke-width':2},sv);
+  E('rect',{x:cx-7,y:cy-26,width:14,height:52,rx:7,fill:'#454B51',transform:`rotate(${a} ${cx} ${cy})`},sv);
+  E('line',{x1:cx,y1:cy,x2:cx,y2:cy-22,stroke:'#FFFFFF','stroke-width':3,'stroke-linecap':'round',transform:`rotate(${a} ${cx} ${cy})`},sv);
+  txI(sv,156,96,'CAT III 600 V',7,'#AEB4B9');
+  for(const k of['b','a']){const P=PEN[k];E('circle',{cx:P.j,cy:158,r:8,fill:'#111',stroke:k==='a'?P.c:'#6B737A','stroke-width':3},sv);E('circle',{cx:P.j,cy:158,r:4.5,fill:P.c},sv);
+    txI(sv,P.j,141,k==='a'?'VΩ':'COM',8,'#E8EAEC');}
+  /* les deux pointes, debout dans leur étui, à prendre au doigt */
+  for(const k of['a','b']){const P=PEN[k],x=P.x,main=enMain&&enMain.k==='sonde'&&enMain.w===k;
+    const g=E('g',{class:'mod-prise'+(pose[k]?' posee':'')+(main?' en-main':''),'data-sonde':k},sv);
+    E('title',{},g).textContent=pose[k]?'Pointe '+(k==='a'?'rouge':'noire')+' posée : glissez-la depuis la platine pour la déplacer':'Pointe '+(k==='a'?'rouge':'noire')+' : glissez-la sur une borne';
+    E('rect',{x:x-25,y:2,width:50,height:170,rx:10,class:'mod-zone'},g);
+    if(pose[k]){E('rect',{x:x-9,y:20,width:18,height:140,rx:7,fill:'none',stroke:P.c,'stroke-width':1.6,'stroke-dasharray':'4 3'},g);
+      T(g,x+3,92,'sur la platine',{transform:`rotate(-90 ${x+3} 92)`,'text-anchor':'middle',style:'font:700 8px var(--ui);fill:var(--muted)'});}
+    else{E('path',{d:`M ${x} 10 L ${x+3.5} 32 L ${x-3.5} 32 Z`,fill:'#C9CED2',stroke:'#6B737A','stroke-width':0.8},g);
+      E('rect',{x:x-8,y:32,width:16,height:98,rx:6,fill:P.c},g);
+      E('rect',{x:x-12,y:56,width:24,height:7,rx:3,fill:P.c,stroke:'rgba(0,0,0,.35)'},g);
+      E('rect',{x:x-6,y:130,width:12,height:32,rx:4,fill:P.c,opacity:.85},g);
+      txI(g,x,104,k==='a'?'+':'−',16,'#FFFFFF','middle',800);}}
+  sv.addEventListener('click',e=>{const t=e.target.closest('[data-mm]');if(!t)return;opts.mm=t.dataset.mm;save();render();});
+  brancherGlisser(sv,'[data-sonde]',t=>({k:'sonde',w:t.dataset.sonde}));
+  b.appendChild(sv);
+  if(enMain&&enMain.k==='sonde')b.appendChild(H('p','hint','Pointe '+(enMain.w==='a'?'rouge':'noire')+' en main : touchez une borne de la platine.'));
+  else if(pose.a&&pose.b)b.appendChild(H('p','im-ou','<span class="im-p r">+</span> '+esc(nomBorne(mesure.a))+' ↔ <span class="im-p">−</span> '+esc(nomBorne(mesure.b))));
+  const n=H('p','note',esc(r.note));n.id='mmNote';b.appendChild(n);
+  if(pose.a||pose.b){const row=H('div','row'),bt=H('button','btn sm','Ranger les pointes');bt.onclick=oterPointes;row.appendChild(bt);b.appendChild(row);}
+  cleMod.multi=cleDe('multi');majTextes('multi');}
 
 /* ---------- la pince ampèremétrique ---------- */
 function clamperFil(id,p){
@@ -5330,59 +5501,94 @@ function clamperFil(id,p){
     else{pince.fils.push(id);pince.pts[id]={x:p.x,y:p.y};}}
   sel=null;render();renderPanel();}
 function filsPince(){return pince?pince.fils.filter(id=>st.wires.some(w=>w.id===id)):[];}
+/* le doigt prend la pince : sur son anneau, ou sur le conducteur tout près d'elle */
+function pinceTenue(id,p){if(!pince||!pince.fils.includes(id)||!pince.pts[id])return false;const q=pointSurFil(id,pince.pts[id]);
+  return Math.hypot(q.x-p.x,q.y-p.y)<toleranceEcran(34);}
+/* lâchée sur un autre conducteur, la pince s'y referme ; sur le même, elle y glisse ; ailleurs, elle revient */
+function deplacerPince(id,id2,p){if(!pince||!pince.fils.includes(id)){render();return;}
+  if(id2&&id2!==id&&!pince.fils.includes(id2)){const i=pince.fils.indexOf(id);pince.fils[i]=id2;delete pince.pts[id];pince.pts[id2]={x:p.x,y:p.y};}
+  else if(id2===id)pince.pts[id]={x:p.x,y:p.y};
+  render();renderPanel();}
+function ouvrirPince(){pince=null;if(enMain&&enMain.k==='pince')enMain=null;render();renderPanel();}
+function poserPinceMod(id,p){if(enMain&&enMain.k==='pince'&&!opts.pmulti)enMain=null;clamperFil(id,p);}
+function lacherFil(id){if(pince){pince.fils=pince.fils.filter(x=>x!==id);delete pince.pts[id];if(!pince.fils.length)pince=null;}render();renderPanel();}
 /* deux calibres : A~ pour les courants de service, mA~ pour les fuites (sensibilité d'une pince de fuite) */
 function lecturePince(){const pm=opts.pm||'A',on=pm!=='off',ids=filsPince(),r={on,aff:'',unit:pm==='mA'?'mA':'A',note:'',I:0};
   if(!on){r.note='La pince est éteinte : tournez le commutateur sur A~ ou mA~.';return r;}
   r.I=ids.length?courantPince(ids):0;
   r.aff=pm==='mA'?auto(r.I*1000,[[40,2],[400,1],[4000,0]]):auto(r.I,[[4,3],[40,2],[400,1],[1000,0]]);
-  if(!ids.length)r.note='Touchez un conducteur sur la platine : la pince se referme autour de lui.';
+  if(!ids.length)r.note='Glissez la pince sur un conducteur de la platine : elle se referme autour de lui.';
   else if(ids.length===1)r.note='Un seul conducteur dans la pince : elle lit le courant qui le parcourt.';
   else r.note='Plusieurs conducteurs dans la pince : elle lit la somme de leurs courants, dans le sens où ils courent. Phase et neutre d’un même circuit : 0 A, sauf s’il y a une fuite à la terre'+(pm==='mA'?' : la pince lit alors ce qui fuit.':', qui se lit sur le calibre mA~.');
   return r;}
 function nomFil(w){return COUL[w.col].n+', '+nomBorne(w.a)+' → '+nomBorne(w.b);}
-function panneauPince(box){const r=lecturePince(),ids=filsPince(),on=r.on;
-  const h=H('div','pan-tete');h.innerHTML='<h2>Pince ampèremétrique</h2><div class="sub">l’intensité sans ouvrir le circuit</div>';box.appendChild(h);
-  const sv=E('svg',{viewBox:'0 0 200 372',class:'instr',role:'img','aria-label':'Pince ampèremétrique'});
-  E('circle',{cx:100,cy:80,r:62,fill:'#2F3438'},sv);E('circle',{cx:100,cy:80,r:34,style:'fill:var(--surface)'},sv);
-  E('rect',{x:96,y:14,width:8,height:34,style:'fill:var(--surface)'},sv);E('path',{d:'M 52 52 A 56 56 0 0 1 92 24',fill:'none',stroke:'#4A5157','stroke-width':3,'stroke-linecap':'round'},sv);
-  E('circle',{cx:100,cy:80,r:34,fill:'none',stroke:'#1B1F22','stroke-width':2},sv);
-  const ws=ids.map(id=>st.wires.find(w=>w.id===id)),n=ws.length,rr=n>3?6:8;
-  ws.forEach((w,i)=>{const c=COUL[w.col]||COUL.marron,x=100+(i-(n-1)/2)*(2*rr+3);
-    E('circle',{cx:x,cy:80,r:rr,fill:c.c,stroke:c.c2||'rgba(0,0,0,.45)','stroke-width':c.c2?3:1.2},sv);});
-  E('path',{d:'M 156 150 q 22 6 20 34 q -2 14 -14 16 z',fill:'#C9382A'},sv);
-  E('rect',{x:30,y:140,width:140,height:14,rx:7,fill:'#C9382A'},sv);
-  E('rect',{x:44,y:150,width:112,height:210,rx:18,fill:'#3B4045'},sv);
-  E('rect',{x:54,y:166,width:92,height:58,rx:6,fill:'#24282B'},sv);
-  E('rect',{x:58,y:170,width:84,height:50,rx:3,fill:on?LCD_ON:LCD_OFF},sv);
-  if(on){lcdT(sv,138,210,r.aff,22,'end','pAff');lcdT(sv,138,184,r.unit,11,'end','pUnit');lcdT(sv,64,184,'AC',8,'start');lcdT(sv,64,215,'AUTO',6.5,'start');}
-  E('rect',{x:70,y:232,width:60,height:16,rx:8,fill:'#5A6066'},sv);txI(sv,100,243.5,'HOLD',8,'#FFFFFF');
-  const cx=100,cy=298,pos=[['off','OFF',-58],['A','A~',8],['mA','mA~',66]],m=opts.pm||'A';
-  E('circle',{cx,cy,r:32,fill:'#2E3337',stroke:'#4F555A','stroke-width':2},sv);
-  for(const[k,l,a]of pos){const x=cx+44*Math.sin(a*Math.PI/180),y=cy-44*Math.cos(a*Math.PI/180);
-    txI(sv,x,y+4,l,k==='mA'?10.5:12,k===m?'#F2B33D':'#E8EAEC','middle',800);E('circle',{cx:x,cy:y,r:15,fill:'transparent',class:'instr-pos','data-pm':k},sv);}
-  const a=pos.find(p=>p[0]===m)[2];
-  E('circle',{cx,cy,r:22,fill:'#1E2226',stroke:'#0F1113','stroke-width':2},sv);
-  E('line',{x1:cx,y1:cy,x2:cx,y2:cy-20,stroke:'#FFFFFF','stroke-width':3,'stroke-linecap':'round',transform:`rotate(${a} ${cx} ${cy})`},sv);
-  txI(sv,100,350,'1000 A ~ · CAT III 600 V',6.5,'#AEB4B9');
-  sv.addEventListener('click',e=>{const t=e.target.closest('[data-pm]');if(!t)return;opts.pm=t.dataset.pm;save();render();renderPanel();});
-  box.appendChild(sv);
-  const nt=H('p','note',esc(r.note));nt.id='pNote';box.appendChild(nt);
-  if(ws.length){const ul=H('ul','pince-liste');for(const w of ws)ul.appendChild(H('li',null,esc(nomFil(w))));box.appendChild(ul);}
-  const lb=H('label','ck-ligne');const cb=H('input');cb.type='checkbox';cb.checked=!!opts.pmulti;
-  cb.onchange=()=>{opts.pmulti=cb.checked;save();};lb.appendChild(cb);lb.appendChild(document.createTextNode(' Pincer plusieurs conducteurs ensemble'));box.appendChild(lb);
-  if(pince){const row=H('div','row'),b=H('button','btn sm','Ouvrir la pince');b.onclick=()=>{pince=null;render();renderPanel();};row.appendChild(b);box.appendChild(row);}}
+function remplirPince(){const w=WINS.pince;if(!w)return;const b=w.body,r=lecturePince(),ids=filsPince(),pm=opts.pm||'A',on=r.on;b.textContent='';
+  const pose=ids.length>0,main=enMain&&enMain.k==='pince';
+  const sv=E('svg',{viewBox:'0 0 330 160',class:'instr mod',role:'img','aria-label':'Pince ampèremétrique'});
+  /* la tête, qu'on glisse sur un conducteur ; posée, elle montre les conducteurs qu'elle entoure */
+  const g=E('g',{class:'mod-prise'+(pose?' posee':'')+(main?' en-main':''),'data-pince-mod':'1'},sv);
+  E('title',{},g).textContent=pose?'La pince est sur la platine : glissez-la depuis la platine pour la déplacer':'La pince : glissez-la sur un conducteur';
+  E('rect',{x:2,y:4,width:104,height:152,rx:12,class:'mod-zone'},g);
+  if(pose){E('circle',{cx:56,cy:72,r:40,fill:'none',stroke:'#7F878D','stroke-width':2,'stroke-dasharray':'5 4'},g);
+    const ws=ids.map(id=>st.wires.find(x=>x.id===id)),n=ws.length,rr=n>3?6:8;
+    ws.forEach((x,i)=>{const c=COUL[x.col]||COUL.marron;E('circle',{cx:56+(i-(n-1)/2)*(2*rr+3),cy:72,r:rr,fill:c.c,stroke:c.c2||'rgba(0,0,0,.45)','stroke-width':c.c2?3:1.2},g);});
+    txI(g,56,136,'sur la platine',8,'var(--muted)');}
+  else{E('circle',{cx:56,cy:72,r:44,fill:'#2F3438'},g);E('circle',{cx:56,cy:72,r:25,style:'fill:var(--surface)'},g);
+    E('rect',{x:52,y:24,width:8,height:26,style:'fill:var(--surface)'},g);E('path',{d:'M 22 50 A 40 40 0 0 1 48 32',fill:'none',stroke:'#4A5157','stroke-width':3,'stroke-linecap':'round'},g);}
+  E('rect',{x:100,y:20,width:14,height:120,rx:7,fill:'#C9382A'},sv);
+  E('rect',{x:110,y:28,width:216,height:104,rx:16,fill:'#3B4045'},sv);
+  E('rect',{x:122,y:40,width:122,height:54,rx:6,fill:'#24282B'},sv);
+  E('rect',{x:126,y:44,width:114,height:46,rx:3,fill:on?LCD_ON:LCD_OFF},sv);
+  lcdT(sv,234,83,on?r.aff:'',23,'end','pAff');lcdT(sv,234,59,on?r.unit:'',10,'end','pUnit');if(on){lcdT(sv,132,59,'AC',8,'start');lcdT(sv,132,85,'AUTO',6.5,'start');}
+  txI(sv,183,116,'1000 A ~ · CAT III 600 V',7,'#AEB4B9');
+  const cx=288,cy=86,pos=[['off','OFF',-58],['A','A~',8],['mA','mA~',66]];
+  E('circle',{cx,cy,r:22,fill:'#2E3337',stroke:'#4F555A','stroke-width':2},sv);
+  for(const[k,l,a]of pos){const x=cx+33*Math.sin(a*Math.PI/180),y=cy-33*Math.cos(a*Math.PI/180);
+    txI(sv,x,y+4,l,k==='mA'?9.5:11,k===pm?'#F2B33D':'#E8EAEC','middle',800);E('circle',{cx:x,cy:y,r:13,fill:'transparent',class:'instr-pos','data-pm':k},sv);}
+  const a=pos.find(p=>p[0]===pm)[2];
+  E('circle',{cx,cy,r:15,fill:'#1E2226',stroke:'#0F1113','stroke-width':2},sv);
+  E('line',{x1:cx,y1:cy,x2:cx,y2:cy-13,stroke:'#FFFFFF','stroke-width':3,'stroke-linecap':'round',transform:`rotate(${a} ${cx} ${cy})`},sv);
+  sv.addEventListener('click',e=>{const t=e.target.closest('[data-pm]');if(!t)return;opts.pm=t.dataset.pm;save();render();});
+  brancherGlisser(sv,'[data-pince-mod]',()=>({k:'pince'}));
+  b.appendChild(sv);
+  if(main)b.appendChild(H('p','hint','Pince en main : touchez un conducteur de la platine.'+(opts.pmulti?' Chaque conducteur touché entre dans la pince, ou en sort ; « Échap » pour finir.':'')));
+  else if(pose){if(ids.length===1)b.appendChild(H('p','im-ou',esc(nomFil(st.wires.find(x=>x.id===ids[0])))));
+    else{const ul=H('ul','pince-liste');for(const id of ids)ul.appendChild(H('li',null,esc(nomFil(st.wires.find(x=>x.id===id)))));b.appendChild(ul);}}
+  const nt=H('p','note',esc(r.note));nt.id='pNote';b.appendChild(nt);
+  const row=H('div','row'),pl=H('button','btn sm tog','Plusieurs conducteurs');pl.type='button';pl.setAttribute('aria-pressed',String(!!opts.pmulti));
+  pl.title='Une pince posée sur un autre conducteur l’ajoute à ceux qu’elle entoure, au lieu de s’y déplacer';
+  pl.onclick=()=>{opts.pmulti=!opts.pmulti;save();render();renderPanel();};row.appendChild(pl);
+  if(pose){const o=H('button','btn sm','Ouvrir la pince');o.onclick=ouvrirPince;row.appendChild(o);}
+  b.appendChild(row);
+  cleMod.pince=cleDe('pince');majTextes('pince');}
 /* la pince dessinée sur la platine, refermée sur chaque conducteur pincé, et ce qu'elle lit */
 function pointSurFil(id,p){const el=$('lyFil').querySelector('[data-wire="'+id+'"] .fil-hit');if(!el||!el.getTotalLength)return p;
   let L=0;try{L=el.getTotalLength();}catch(e){return p;}if(!L)return p;let best=null,dm=1e18;
   for(let i=0;i<=60;i++){const q=el.getPointAtLength(L*i/60),dd=(q.x-p.x)**2+(q.y-p.y)**2;if(dd<dm){dm=dd;best=q;}}return best?{x:best.x,y:best.y}:p;}
-function dessinInstruments(gU){if(outil!=='pince'||!pince)return;const ids=filsPince(),r=lecturePince();
-  ids.forEach((id,i)=>{const q=pointSurFil(id,pince.pts[id]),g=E('g',{transform:`translate(${q.x} ${q.y})`,class:'pince-pl'},gU);
-    E('rect',{x:-7,y:14,width:14,height:40,rx:5,fill:'#3B4045',transform:'rotate(-35)'},g);
-    E('rect',{x:-9,y:12,width:18,height:6,rx:3,fill:'#C9382A',transform:'rotate(-35)'},g);
-    E('circle',{cx:0,cy:0,r:15,fill:'none',stroke:'#2F3438','stroke-width':7},g);
-    E('line',{x1:0,y1:-19,x2:0,y2:-11,stroke:'#E6E8E4','stroke-width':2},g);
-    if(i===0&&r.on){const s=r.aff+' '+r.unit;E('rect',{x:20,y:-34,width:s.length*8+14,height:22,rx:5,fill:'#24282B'},g);
-      T(g,27,-18,s,{style:`font:700 14px var(--mono);fill:${LCD_ON}`});}});}
+function dessinInstruments(gU){if(mesure&&mesure.kind==='multi')bulleMulti(gU);
+  const neuve=drag&&drag.k==='pinceNeuve'&&drag.moved?drag.pos:null;
+  if(neuve)pinceDessin(gU,neuve,null,true);
+  if(!pince)return;const ids=filsPince(),r=lecturePince();
+  ids.forEach((id,i)=>{const glisse=drag&&drag.k==='pince'&&drag.moved&&drag.id===id,q=glisse?drag.pos:pointSurFil(id,pince.pts[id]);
+    const g=pinceDessin(gU,q,id,glisse);
+    if(i===0){const s=r.on?r.aff+' '+r.unit+(ids.length>1?' · '+ids.length+' cond.':''):'OFF',b=E('g',{class:'bulle',transform:`scale(${echelleBulle()})`},g);
+      E('rect',{x:20,y:-34,width:s.length*8+14,height:22,rx:5,fill:'#24282B'},b);
+      T(b,27,-18,s,{style:`font:700 14px var(--mono);fill:${r.on?LCD_ON:LCD_OFF}`});}});}
+/* la pince sur la platine : son anneau (qui se prend au doigt) et son manche */
+function pinceDessin(gU,q,id,glisse){const g=E('g',{transform:`translate(${q.x} ${q.y})`,class:'pince-pl'+(glisse?' glisse':'')},gU);if(id)g.dataset.pince=id;
+  E('rect',{x:-7,y:14,width:14,height:40,rx:5,fill:'#3B4045',transform:'rotate(-35)'},g);
+  E('rect',{x:-9,y:12,width:18,height:6,rx:3,fill:'#C9382A',transform:'rotate(-35)'},g);
+  E('circle',{cx:0,cy:0,r:15,fill:'transparent',stroke:'#2F3438','stroke-width':7},g);
+  E('line',{x1:0,y1:-19,x2:0,y2:-11,stroke:'#E6E8E4','stroke-width':2},g);return g;}
+/* la lecture du multimètre, écrite à côté de ses pointes */
+function bulleMulti(gU){const A=posSonde('a'),B=posSonde('b');if(!A||!B)return;const r=lectureMulti(),off=r.mode==='off';
+  const s=off?'OFF':(r.aff+' '+r.unit+(r.mode==='Vac'?' ~':r.mode==='Vdc'?' ⎓':'')+(r.bip?' ♪':'')).replace(/\s+/g,' ').trim();
+  const k=echelleBulle(),g=E('g',{class:'bulle mm-bulle',transform:`translate(${Math.max(A.x,B.x)+30+14*k} ${Math.min(A.y,B.y)-14-22*k}) scale(${k})`},gU);
+  E('rect',{x:0,y:0,width:s.length*8+34,height:22,rx:5,fill:'#24282B'},g);
+  E('rect',{x:5,y:5,width:10,height:12,rx:2,fill:'#F2B33D'},g);
+  T(g,21,16,s,{style:`font:700 14px var(--mono);fill:${off?LCD_OFF:LCD_ON}`});}
+/* une lecture reste lisible quand on voit toute la platine : elle grossit jusqu'à 1,8 fois quand on s'éloigne */
+function echelleBulle(){const r=$('pl').getBoundingClientRect();return clamp(VUE.w/(r.width||PLW),1,1.8);}
 
 /* ---------- le wattmètre-prise ---------- */
 const WMODES=[['W','la puissance'],['V','la tension'],['A','l’intensité'],['cos φ','le facteur de puissance'],['kWh','l’énergie consommée'],['h','la durée de fonctionnement']];
@@ -5424,8 +5630,8 @@ function panneauWatt(box,d){const r=lectureWatt(d);
 
 /* les lectures en direct, sans reconstruire le panneau (un clic en cours n'est pas perdu) */
 function majVivant(){let ok=false;const set=(id,v)=>{const e=document.getElementById(id);if(!e)return;ok=true;if(e.textContent!==v)e.textContent=v;};
-  if(outil==='multi'&&$('mmNote')){const r=lectureMulti();set('mmAff',r.aff);set('mmUnit',r.unit);set('mmNote',r.note);}
-  if(outil==='pince'&&$('pNote')){const r=lecturePince();set('pAff',r.aff);set('pUnit',r.unit);set('pNote',r.note);}
+  /* les modules suivent aussi, sans compter : le panneau de l'appareil choisi doit se refaire */
+  for(const id of INSTRUMENTS)if(WINS[id]&&winState(id).open)majTextes(id);
   if($('wAff')&&sel&&sel.k==='dev'){const d=devId(sel.id);if(d&&d.t==='pc'){const r=lectureWatt(d);set('wAff',r.aff);set('wUnit',r.on?r.unit:'');
     const f=$('wFond');if(f)f.setAttribute('fill',r.on?LCD_ON:LCD_OFF);
     WMODES.forEach(([u],i)=>{const e=$('wM'+i);if(e){e.textContent=r.on?u.replace('cos φ','cos'):'';e.style.opacity=i===r.mode?'1':'.32';}});}}
@@ -5439,7 +5645,7 @@ function mesureCap(ka,kb){const B=construit(),ra=B.uf.find(ka),rb=B.uf.find(kb);
    l'atelier schéma électrique, à l'identique dans son principe. */
 const WINS={};
 let winZ=40;
-function winState(id){return opts.wins[id]||(opts.wins[id]={open:false,dock:id==='consigne',min:false});}
+function winState(id){return opts.wins[id]||(opts.wins[id]={open:false,dock:id==='consigne'||INSTRUMENTS.includes(id),min:false});}
 function makeWin(id,title,o){o=o||{};
   const el=document.createElement('section');el.className='win';el.id='w-'+id;el.hidden=true;el.setAttribute('aria-label',title);
   el.innerHTML=`<header class="win-head"><b class="win-title">${title}</b><div class="win-btns">
@@ -5467,16 +5673,17 @@ function makeWin(id,title,o){o=o||{};
   grip.addEventListener('pointerup',endG);grip.addEventListener('pointercancel',endG);
   el.addEventListener('pointerdown',()=>toFront(w));return w;}
 function toFront(w){if(!winState(w.id).dock)w.el.style.zIndex=String(++winZ);}
-function layoutWin(id){const w=WINS[id],s=winState(id),el=w.el,dock=$('dock');
+function layoutWin(id){const w=WINS[id],s=winState(id),el=w.el,instr=INSTRUMENTS.includes(id),dock=instr&&PARC?$('panel'):$('dock');
   el.hidden=!s.open;el.classList.toggle('docked',!!s.dock);el.classList.toggle('float',!s.dock);el.classList.toggle('min',!!s.min);
   w.head.querySelector('[data-w="dock"]').title=s.dock?'Détacher la fenêtre':'Ranger dans la colonne de droite';
   w.head.querySelector('[data-w="min"]').title=s.min?'Déplier':'Réduire';
-  if(s.dock){if(el.parentNode!==dock)dock.appendChild(el);Object.assign(el.style,{left:'',top:'',right:'',bottom:'',width:'',zIndex:'',maxHeight:''});}
+  /* un instrument rangé passe en tête de sa colonne, avant les autres fenêtres (et, sur la page d'un parcours, en tête du panneau) */
+  if(s.dock){if(el.parentNode!==dock){if(instr){const avant=[...dock.children].find(c=>c.classList.contains('win')&&!c.classList.contains('instr-win'))||(dock===$('panel')?$('propsBox'):null);dock.insertBefore(el,avant);}else dock.appendChild(el);}Object.assign(el.style,{left:'',top:'',right:'',bottom:'',width:'',zIndex:'',maxHeight:''});}
   else{if(el.parentNode!==document.body)document.body.appendChild(el);const width=Math.min(s.w||w.defW,innerWidth-16);el.style.width=width+'px';
     /* la fenêtre ne dépasse jamais le haut de l'écran : sa hauteur suit la place qui reste (12 novembre 2026) */
     if(s.x!=null&&s.y!=null){const top=clamp(s.y,0,Math.max(0,hautVisible()-48));Object.assign(el.style,{left:clamp(s.x,0,Math.max(0,innerWidth-width))+'px',top:top+'px',right:'auto',bottom:'auto',maxHeight:hautMax(top+12)});}
     else{const n=Object.keys(WINS).indexOf(id);Object.assign(el.style,{left:'',top:'',right:(16+24*n)+'px',bottom:(16+24*n)+'px',maxHeight:hautMax(32+24*n+12)});}toFront(w);requestAnimationFrame(()=>garderTitre(id));}
-  applyLayout();}
+  applyLayout();majBarreInstr();}
 /* la hauteur qu'on voit vraiment (20 novembre 2026, « sur tablette la doc gêne, on ne peut pas la fermer,
    la croix est trop haute ») : sur tablette, 100vh compte l'écran comme si la barre d'adresse était
    cachée ; tant qu'elle est là, une fenêtre longue calée sur 100vh montait sous le haut de l'écran, son
@@ -5720,6 +5927,9 @@ function sBob(b,x,y,lab,o){o=o||{};b.l(x,y,x,y+15);b.r(x-15,y+15,30,20);b.l(x,y+
 function sLampe(b,x,y,lab,gauche){b.l(x,y,x,y+15);b.c(x,y+25,10);b.l(x-7,y+18,x+7,y+32);b.l(x+7,y+18,x-7,y+32);b.l(x,y+35,x,y+50);if(lab)b.t(gauche?x-16:x+16,y+30,lab,gauche?{'text-anchor':'end'}:{});}
 function sFus(b,x,y,lab){b.l(x,y,x,y+10);b.r(x-6,y+10,12,30);b.l(x,y+10,x,y+40);b.l(x,y+40,x,y+50);if(lab)b.t(x-12,y+30,lab,{'text-anchor':'end'});}
 function sTerre(b,x,y){b.l(x,y,x,y+8);b.l(x-10,y+8,x+10,y+8);b.l(x-6,y+12,x+6,y+12);b.l(x-2,y+16,x+2,y+16);}
+/* la terre d'un récepteur : un trait pointillé depuis son flanc, le symbole, « PE » dessous (1er décembre 2026 :
+   la vérification l'exige sur chaque récepteur à masse métallique, le schéma doit donc la montrer) */
+function sPE(b,x,y,dx){b.l(x,y,x+dx,y,DASH);sTerre(b,x+dx,y);b.t(x+dx,y+32,'PE',{class:'sn','text-anchor':'middle'});}
 function sTh(b,x,y){b.l(x,y,x,y+12);b.r(x-8,y+12,16,26);b.pl([[x,y+12],[x,y+20],[x-5,y+20],[x-5,y+30],[x,y+30],[x,y+38]]);b.l(x,y+38,x,y+50);}
 function rails(b,x1,x2,yp,yn,lp,ln){b.l(x1,yp,x2,yp);b.l(x1,yn,x2,yn);b.t(x1,yp-8,lp,{class:'st b'});b.t(x1,yn+18,ln||'N',{class:'st b'});}
 /* trois conducteurs et un appareil tripolaire */
@@ -5757,21 +5967,21 @@ const SCH={
     b.l(210,185,260,185,DASH);sTerre(b,260,185);b.t(275,200,'PE');return b.svg;},
   d2(){const b=SB(420,390,'Va-et-vient');rails(b,60,360,60,350,'Ph · après Q2 (16 A)');
     b.dot(210,60);sInv(b,210,60,{haut:1,lab:'S1'});b.l(198,110,198,180);b.l(222,110,222,180);b.t(232,150,'navettes',{class:'sn'});
-    sInv(b,210,180,{lab:'S2'});b.l(210,230,210,250);sLampe(b,210,250,'E1');b.l(210,300,210,350);b.dot(210,350);return b.svg;},
+    sInv(b,210,180,{lab:'S2'});b.l(210,230,210,250);sLampe(b,210,250,'E1');sPE(b,200,275,-40);b.l(210,300,210,350);b.dot(210,350);return b.svg;},
   d3(){const b=SB(460,340,'Double allumage');rails(b,60,400,60,300,'Ph · après Q2 (16 A)');
     b.dot(235,60);b.l(235,60,235,80);b.l(170,80,300,80);b.dot(235,80);
     sCt(b,170,80,{act:'man',b1:'L',b2:'1'});sCt(b,300,80,{act:'man',b1:'L',b2:'2'});b.r(120,72,200,66,Object.assign({rx:8},DASH));b.t(116,108,'S1',{'text-anchor':'end'});
-    b.l(170,130,170,170);b.l(300,130,300,170);sLampe(b,170,170,'E1');sLampe(b,300,170,'E2');b.l(170,220,170,300);b.l(300,220,300,300);b.dot(170,300);b.dot(300,300);return b.svg;},
+    b.l(170,130,170,170);b.l(300,130,300,170);sLampe(b,170,170,'E1');sLampe(b,300,170,'E2');sPE(b,160,195,-40);sPE(b,290,195,-40);b.l(170,220,170,300);b.l(300,220,300,300);b.dot(170,300);b.dot(300,300);return b.svg;},
   d4(){const b=SB(540,370,'Télérupteur, trois poussoirs');rails(b,40,500,60,330,'Ph · après Q2 (16 A)');
     [90,160,230].forEach((x,i)=>{b.dot(x,60);sCt(b,x,60,{act:'bp',lab:'S'+(i+1)});});b.l(90,110,230,110);b.dot(160,110);b.l(160,110,160,180);
     sBob(b,160,180,'KL1',{kl:1});b.l(160,230,160,330);b.dot(160,330);
-    b.dot(400,60);sCt(b,400,60,{lab:'KL1',b1:'1',b2:'2'});b.l(400,110,400,150);b.l(360,150,440,150);b.dot(400,150);
-    sLampe(b,360,150,'E1');sLampe(b,440,150,'E2');b.l(360,200,360,330);b.l(440,200,440,330);b.dot(360,330);b.dot(440,330);return b.svg;},
+    b.dot(400,60);sCt(b,400,60,{lab:'KL1',b1:'1',b2:'2'});b.l(400,110,400,150);b.l(330,150,470,150);b.dot(400,150);
+    sLampe(b,330,150,'E1');sLampe(b,470,150,'E2');sPE(b,320,175,-40);sPE(b,460,175,-40);b.l(330,200,330,330);b.l(470,200,470,330);b.dot(330,330);b.dot(470,330);return b.svg;},
   d5(){const b=SB(560,380,'Minuterie de cage d’escalier');rails(b,40,520,60,340,'Ph · après Q2 (16 A)');
     [90,160].forEach((x,i)=>{b.dot(x,60);sCt(b,x,60,{act:'bp',lab:'S'+(i+1)});});b.l(90,110,160,110);b.dot(125,110);b.l(125,110,125,190);b.l(125,190,250,190);
     b.r(250,150,110,90,{rx:6});b.t(305,198,'KT1',{'text-anchor':'middle',class:'st b'});b.t(256,194,'3',{class:'sn'});b.t(354,194,'⊗',{class:'sn','text-anchor':'end'});
     b.dot(280,60);b.l(280,60,280,150);b.t(284,166,'L',{class:'sn'});b.l(330,240,330,340);b.dot(330,340);b.t(334,236,'N',{class:'sn'});
-    b.l(360,190,440,190);b.l(440,190,500,190);b.dot(440,190);sLampe(b,440,190,'E1');sLampe(b,500,190,'E2');b.l(440,240,440,340);b.l(500,240,500,340);b.dot(440,340);b.dot(500,340);return b.svg;},
+    b.l(360,190,510,190);b.dot(420,190);sLampe(b,420,190,'E1');sLampe(b,510,190,'E2');sPE(b,410,215,-30);sPE(b,500,215,-30);b.l(420,240,420,340);b.l(510,240,510,340);b.dot(420,340);b.dot(510,340);return b.svg;},
   d6(){const b=SB(560,340,'Circuit de prises de courant');rails(b,40,520,60,250,'Ph · après Q2 (20 A)');b.l(40,295,520,295,DASH);b.t(40,315,'PE',{class:'st b'});
     [170,310,450].forEach((x,i)=>{b.dot(x,60);b.l(x,60,x,120);b.r(x-24,120,48,60,{rx:8});b.t(x,155,'2P+T',{'text-anchor':'middle',class:'sn'});b.t(x+30,140,'X'+(i+1));
       b.l(x-10,180,x-10,250);b.dot(x-10,250);b.l(x+12,180,x+12,295);b.dot(x+12,295);});
@@ -5787,7 +5997,7 @@ const SCH={
   d8(){const b=SB(460,470,'Va-et-vient à trois points de commande');rails(b,60,400,50,430,'Ph · après Q2 (16 A)');
     b.dot(230,50);sInv(b,230,50,{haut:1,lab:'S1'});b.l(218,100,218,150);b.l(242,100,242,150);
     b.r(200,150,60,60,{rx:4});b.l(212,150,212,210);b.l(248,150,248,210);b.l(212,160,248,200,DASH);b.l(248,160,212,200,DASH);b.t(194,186,'S2',{'text-anchor':'end'});b.t(268,186,'permutateur',{class:'sn'});
-    b.l(218,210,218,260);b.l(242,210,242,260);sInv(b,230,260,{lab:'S3'});b.l(230,310,230,330);sLampe(b,230,330,'E1');b.l(230,380,230,430);b.dot(230,430);return b.svg;},
+    b.l(218,210,218,260);b.l(242,210,242,260);sInv(b,230,260,{lab:'S3'});b.l(230,310,230,330);sLampe(b,230,330,'E1');sPE(b,220,355,-40);b.l(230,380,230,430);b.dot(230,430);return b.svg;},
   ic(){const b=SB(580,450,'Démarrage direct : circuit de commande (24 V)');const yb=110,y0=420;sAlim24(b,26,yb,y0,540);
     b.dot(170,110);sCt(b,170,110,{nf:1,act:'th',lab:'F1',b1:'95',b2:'96'});sCt(b,170,160,{nf:1,act:'bp',lab:'S0',b1:'11',b2:'12'});
     b.dot(170,210);b.l(170,210,250,210);b.dot(250,210);sCt(b,170,210,{act:'bp',lab:'S1',b1:'13',b2:'14'});sCt(b,250,210,{b1:'13',b2:'14'});b.t(262,240,'KM1',{class:'sn'});
@@ -5843,7 +6053,7 @@ Object.assign(SCH,{
     b.l(188,216,188,290);b.dot(188,290);b.l(212,216,212,246,DASH);sTerre(b,212,246);b.t(228,262,'PE',{class:'sn'});return b.svg;},
   d10(){const b=SB(600,380,'Chauffe-eau en heures creuses');
     b.t(40,50,'Ph · Q2 (20 A)',{class:'st b'});b.l(40,60,260,60);b.t(40,328,'N',{class:'st b'});b.l(40,310,260,310);
-    b.dot(150,60);sCt(b,150,60,{act:'man',lab:'KM1',b1:'1',b2:'2'});b.l(150,110,150,160);b.r(136,160,28,62);b.t(176,190,'B1');b.t(176,206,'2 400 W',{class:'sn'});
+    b.dot(150,60);sCt(b,150,60,{act:'man',lab:'KM1',b1:'1',b2:'2'});b.l(150,110,150,160);b.r(136,160,28,62);b.t(176,190,'B1');sPE(b,136,191,-40);b.t(176,206,'2 400 W',{class:'sn'});
     b.l(150,222,150,310);b.dot(150,310);
     b.t(330,50,'Ph · Q3 (2 A)',{class:'st b'});b.l(330,60,560,60);b.t(330,328,'N',{class:'st b'});b.l(330,310,560,310);
     b.dot(440,60);sCt(b,440,60,{lab:'compteur',b1:'C1',b2:'C2'});b.l(440,110,440,180);sBob(b,440,180,'KM1');b.l(440,230,440,310);b.dot(440,310);
@@ -6023,16 +6233,16 @@ const MISSIONS=[
       if(!T.ok(b[0]!==b[1]&&c[0]!==c[1]&&b[0]!==c[0],'Chaque touche commande sa lampe, et une seule','Une touche commande les deux lampes, ou aucune : chaque touche (1 et 2) doit alimenter le retour de sa propre lampe.'))return;
       T.ok(d[0]&&d[1],'Les deux touches fermées : les deux lampes allumées','Les deux lampes ne s’allument pas ensemble.');s(1,1);essaiPolarite(T,'E1');essaiPolarite(T,'E2');s(0,0);essaiLampe(T,['E1','E2']);}},
   {id:'d4',grp:'Domestique · CAP',titre:'Le télérupteur et ses trois poussoirs',schema:'d4',court:'Un couloir commandé de trois endroits.',
-    consigne:'<p>Un long couloir : les lampes <b>E1</b> et <b>E2</b> doivent changer d’état à chaque appui sur l’un des trois boutons-poussoirs <b>S1</b>, <b>S2</b>, <b>S3</b>. Un télérupteur <b>KL1</b> est posé.</p><p>Câblez à partir de <b>Q2</b> (16 A). La documentation du télérupteur dit le rôle de ses bornes.</p>',guide:'<ul><li>1,5 mm².</li><li>Les trois poussoirs sont en parallèle : ils envoient la phase sur A1 de KL1 ; A2 va au neutre.</li><li>La bobine de KL1 est en 230 V : elle se branche directement entre phase et neutre.</li><li>Le contact 1-2 de KL1 alimente les lampes, en parallèle.</li></ul>',
-    prep(){tabDom([16]);ajoute('tl',240,200,{},'KL1');ajoute('wago5',540,360,{},'W1');ajoute('wago5',700,360,{},'W2');ajoute('wago3',860,360,{},'W3');
+    consigne:'<p>Un long couloir : les lampes <b>E1</b> et <b>E2</b> doivent changer d’état à chaque appui sur l’un des trois boutons-poussoirs <b>S1</b>, <b>S2</b>, <b>S3</b>. Un télérupteur <b>KL1</b> est posé.</p><p>Câblez à partir de <b>Q2</b> (16 A). La documentation du télérupteur dit le rôle de ses bornes.</p>',guide:'<ul><li>1,5 mm².</li><li>Les trois poussoirs sont en parallèle : ils envoient la phase sur A1 de KL1 ; A2 va au neutre.</li><li>La bobine de KL1 est en 230 V : elle se branche directement entre phase et neutre.</li><li>Le contact 1-2 de KL1 alimente les lampes, en parallèle.</li><li>La terre va de la barrette XPE à la borne PE de chaque point lumineux.</li></ul>',
+    prep(){tabDom([16]);ajoute('tl',240,200,{},'KL1');ajoute('wago5',540,360,{},'W1');ajoute('wago5',700,360,{},'W2');ajoute('wago5',860,360,{},'W3');
       ajoute('dcl',620,130,{},'E1');ajoute('dcl',840,130,{},'E2');ajoute('bp',520,600,{},'S1');ajoute('bp',700,600,{},'S2');ajoute('bp',880,600,{},'S3');},
     test(T){for(const s of['S1','S2','S3']){T.etape('Appui sur '+s);const e0=T.lampe('E1');T.imp(s);
         if(!T.ok(T.lampe('E1')!==e0,'Un appui sur '+s+' change l’état des lampes','Rien ne change à l’appui sur '+s+' : le poussoir doit alimenter A1 de KL1 ; A2 va au neutre ; le contact 1-2 de KL1 alimente les lampes.'))return;}
       T.ok(T.lampe('E1')===T.lampe('E2'),'E1 et E2 s’allument et s’éteignent ensemble','Les deux lampes ne suivent pas le même contact de KL1.');
       if(!T.lampe('E1'))T.imp('S1');essaiPolarite(T,'E1');T.imp('S1');essaiLampe(T,['E1','E2']);}},
   {id:'d5',grp:'Domestique · CAP',titre:'La minuterie de l’escalier',schema:'d5',court:'Un appui, et la lumière s’éteint seule.',
-    consigne:'<p>Une cage d’escalier : un appui sur <b>S1</b> ou <b>S2</b> allume <b>E1</b> et <b>E2</b>, qui s’éteignent seules au bout d’une minute. Une minuterie <b>KT1</b> est posée.</p><p>Câblez à partir de <b>Q2</b> (16 A).</p>',guide:'<ul><li>1,5 mm².</li><li>KT1 est alimentée par L et N.</li><li>Les poussoirs, en parallèle, envoient la phase sur sa borne 3.</li><li>Sa sortie ⊗ alimente les lampes.</li></ul>',
-    prep(){tabDom([16]);ajoute('min',240,200,{},'KT1');ajoute('wago5',540,360,{},'W1');ajoute('wago5',700,360,{},'W2');ajoute('wago3',860,360,{},'W3');
+    consigne:'<p>Une cage d’escalier : un appui sur <b>S1</b> ou <b>S2</b> allume <b>E1</b> et <b>E2</b>, qui s’éteignent seules au bout d’une minute. Une minuterie <b>KT1</b> est posée.</p><p>Câblez à partir de <b>Q2</b> (16 A).</p>',guide:'<ul><li>1,5 mm².</li><li>KT1 est alimentée par L et N.</li><li>Les poussoirs, en parallèle, envoient la phase sur sa borne 3.</li><li>Sa sortie ⊗ alimente les lampes.</li><li>La terre va de la barrette XPE à la borne PE de chaque point lumineux.</li></ul>',
+    prep(){tabDom([16]);ajoute('min',240,200,{},'KT1');ajoute('wago5',540,360,{},'W1');ajoute('wago5',700,360,{},'W2');ajoute('wago5',860,360,{},'W3');
       ajoute('dcl',620,130,{},'E1');ajoute('dcl',840,130,{},'E2');ajoute('bp',560,600,{},'S1');ajoute('bp',800,600,{},'S2');},
     test(T){T.ok(!T.lampe('E1'),'Au repos, l’escalier est éteint','Les lampes restent allumées au repos : elles doivent être alimentées par la sortie ⊗ de KT1, pas par la phase directe.');
       T.etape('Appui sur S1');T.imp('S1');if(!T.ok(T.lampe('E1')&&T.lampe('E2'),'Un appui sur S1 allume les deux lampes','Rien ne s’allume : KT1 doit être alimenté (L, N), S1 doit envoyer la phase sur sa borne 3, et ⊗ alimenter les lampes.'))return;
@@ -6448,6 +6658,7 @@ let libRaf=0;const ajusteLibBientot=()=>{if(!libRaf)libRaf=requestAnimationFrame
 const TP_NOTES=[]/*TP_NOTES*/;
 function construitBarre(){
   document.querySelectorAll('[data-outil]').forEach(b=>b.onclick=()=>choisirOutil(b.dataset.outil));
+  document.querySelectorAll('[data-instr]').forEach(b=>b.onclick=()=>basculerInstrument(b.dataset.instr));
   const sw=$('swCol');sw.textContent='';
   for(const k of ORDRE_COUL){const b=H('button','sw');b.type='button';b.dataset.c=k;b.title=COUL[k].n;
     b.style.background=COUL[k].c2?`repeating-linear-gradient(45deg,${COUL[k].c} 0 6px,${COUL[k].c2} 6px 12px)`:COUL[k].c;
@@ -6583,7 +6794,7 @@ function remplirFiche(b,m){b.textContent='';const guide=opts.guide==='guide';
     p.q.forEach((q,iq)=>{const n=H('div','fq');n.dataset.q=q.id;s.appendChild(n);dessineQ(n,m,q,String.fromCharCode(97+iq));});
     f.appendChild(s);});
   if(m.retenir)f.appendChild(H('details','fbloc retenir',`<summary>À retenir, pour la trace écrite commune</summary>${m.retenir}`));
-  if(m.simplifie)f.appendChild(H('details','fbloc',`<summary>Ce que l’atelier simplifie</summary>${m.simplifie}`));
+  if(m.simplifie)f.appendChild(H('details','fbloc',`<summary>Les simplifications de l’atelier</summary>${m.simplifie}`));
   const ef=H('button','btn sm danger','Effacer mes réponses');ef.type='button';
   ef.onclick=()=>{if(!confirm('Effacer toutes les réponses de cette activité, sur cette tablette ?'))return;REP[m.id]={};delete prog[m.id];save();majMission();remplirConsigne();};
   const pied=H('div','fpied');pied.appendChild(ef);pied.appendChild(H('span','note','Les réponses restent sur cette tablette, avec la platine.'));f.appendChild(pied);
@@ -6639,7 +6850,7 @@ MISSIONS.push({id:'co1',grp:'Co-intervention · CAP',act:true,range:true,titre:'
   consigne:'<p><b>Le vestiaire du club de foot.</b> Trois sèche-serviettes sont branchés sur les prises X1, X2 et X3. Le différentiel Q1 saute dès qu’on branche le troisième. L’an dernier, un dépanneur a changé le différentiel&nbsp;: ça recommence.</p><p><b>Votre mission</b>&nbsp;: mesurer, comprendre, et dire au club quoi faire.</p>',
   prep(){const{Qs,X}=tabDom([20]);prisesEtoile(Qs[0],X,3,2.5);toutVerrouiller();},
   parties:[
-    {titre:'1. Un seul sèche-serviettes',texte:'<p>Touchez la prise X1 et branchez-y le sèche-serviettes (le panneau de la prise). Mettez sous tension.</p><p>Prenez la pince, calibre <b>mA~</b>, cochez «&nbsp;Pincer plusieurs conducteurs ensemble&nbsp;», puis touchez la phase (marron) et le neutre (bleu) qui partent de Q2.</p>',
+    {titre:'1. Un seul sèche-serviettes',texte:'<p>Touchez la prise X1 et branchez-y le sèche-serviettes (le panneau de la prise). Mettez sous tension.</p><p>Sortez la pince (bouton «&nbsp;Pince&nbsp;»), calibre <b>mA~</b>, «&nbsp;Plusieurs conducteurs&nbsp;» allumé, puis glissez-la sur la phase (marron), et encore sur le neutre (bleu), qui partent de Q2.</p>',
       q:[{id:'a',type:'nombre',lib:'La pince lit&nbsp;:',unite:'mA',val:8,tolAbs:0.4,
           methode:'Pince sur le calibre mA~, refermée sur les <b>deux</b> conducteurs de Q2 à la fois, la phase et le neutre.',
           erreurs:[[x=>x>2&&x<2.4||x>2000&&x<2400,'c’est le courant du sèche-serviettes, de l’ordre de 2 A : la pince ne doit pas entourer la phase seule, mais la phase et le neutre ensemble.']]},
@@ -6677,7 +6888,7 @@ MISSIONS.push({id:'co2',grp:'Co-intervention · CAP',act:true,range:true,titre:'
   consigne:'<p><b>La cuisine d’un studio.</b> Trois prises X1, X2 et X3 sur le disjoncteur Q2 de 16&nbsp;A, câblées en 1,5&nbsp;mm². Le locataire veut brancher en même temps sa bouilloire et deux radiateurs d’appoint.</p><p><b>Votre mission</b>&nbsp;: mesurer, puis lui dire si c’est possible.</p>',
   prep(){const{Qs,X}=tabDom([16]);prisesEtoile(Qs[0],X,3,1.5,['bouilloire','radiateur','lampe']);toutVerrouiller();},
   parties:[
-    {titre:'1. Chaque conducteur à la pince',texte:'<p>La bouilloire est sur X1, un radiateur sur X2, une lampe de bureau sur X3. Mettez sous tension.</p><p>Pince sur <b>A~</b>, «&nbsp;Pincer plusieurs conducteurs ensemble&nbsp;» décoché&nbsp;: touchez un conducteur de phase (marron) à la fois.</p>',
+    {titre:'1. Chaque conducteur à la pince',texte:'<p>La bouilloire est sur X1, un radiateur sur X2, une lampe de bureau sur X3. Mettez sous tension.</p><p>Pince sur <b>A~</b>, «&nbsp;Plusieurs conducteurs&nbsp;» éteint&nbsp;: glissez-la sur un conducteur de phase (marron) à la fois.</p>',
       q:[{id:'a',type:'tab',lib:'Relevez le courant dans chaque conducteur de phase.',cols:['Conducteur de phase','Courant (A)'],
           rows:[['de W1 à X1, la bouilloire',{val:8.70,tol:0.02}],['de W1 à X2, le radiateur',{val:6.52,tol:0.02}],['de W1 à X3, la lampe',{val:0.174,tolAbs:0.01}],['de Q2 à W1, la tête de ligne',{val:15.39,tol:0.02}]],
           methode:'Touchez le conducteur marron qui arrive à la prise : la pince se referme dessus. Pour la tête de ligne, le marron qui va de Q2 au connecteur W1.'},
@@ -6985,6 +7196,7 @@ makeWin('consigne','La consigne',{onOpen:remplirConsigne,defW:460});
 makeWin('schema','Le schéma',{onOpen:remplirSchema,defW:620});
 makeWin('verif','La vérification',{onOpen:remplirVerif,defW:480});
 makeWin('doc','La documentation',{onOpen:remplirDoc,defW:520});
+initInstruments();
 let charge=false;
 if(!PARC)try{const o=JSON.parse(localStorage.getItem(KEY)||'null');
   if(o&&o.s){restore(o.s);Object.assign(opts,o.o||{});opts.wins=opts.wins&&typeof opts.wins==='object'?opts.wins:{};prog=o.p||{};REP=o.r&&typeof o.r==='object'?o.r:{};charge=true;
@@ -7086,7 +7298,7 @@ PARCOURS_CAB.push({id:'co1',code:'CAB-01',nom:'cab-fuites',titre:'Ça saute, mai
         bravo:'Q1 coupe à coup sûr à 30 mA. Reste à mesurer ce qui fuit.'},
       {competence:'ANA',titre:'Le plan de mesure',
         recit:'Une fuite, c’est un courant qui part par la phase et ne revient pas par le neutre&nbsp;: il s’en va à la terre. Pour la voir, on compare ce qui part et ce qui revient.',
-        consigne:'Prenez l’outil «&nbsp;Pince&nbsp;»&nbsp;: son panneau porte le calibre et la case «&nbsp;Pincer plusieurs conducteurs ensemble&nbsp;». Touchez un conducteur pour refermer la pince dessus.',
+        consigne:'Sortez la pince (bouton «&nbsp;Pince&nbsp;», au-dessus de la platine)&nbsp;: son module porte le commutateur et le bouton «&nbsp;Plusieurs conducteurs&nbsp;». Glissez-la sur un conducteur pour la refermer dessus.',
         questions:[
           {type:'choix',lib:'Pour lire la fuite de toutes les prises, la pince entoure…',options:['la phase seule qui part de Q2','la phase et le neutre qui partent de Q2, ensemble','le conducteur de terre d’une prise'],bonne:1,
             methode:'Ce qui part par la phase revient par le neutre&nbsp;: la pince fait la différence des deux, c’est-à-dire ce qui fuit.'},
@@ -7097,7 +7309,7 @@ PARCOURS_CAB.push({id:'co1',code:'CAB-01',nom:'cab-fuites',titre:'Ça saute, mai
               if(!q.every(id=>f.includes(id)))c.push('la pince n’entoure pas à la fois la phase et le neutre qui partent de Q2');
               if(f.some(id=>!q.includes(id)))c.push('la pince entoure un conducteur de trop');
               return{corriger:c,reponse:'pince sur '+(opts.pm==='mA'?'mA~':'A~')+', '+f.length+' conducteur(s)'};},
-            methode:'Outil «&nbsp;Pince&nbsp;»&nbsp;: calibre mA~, cochez «&nbsp;Pincer plusieurs conducteurs ensemble&nbsp;», puis touchez la phase (marron) et le neutre (bleu) qui vont de Q2 aux connecteurs.'}],
+            methode:'Module «&nbsp;Pince&nbsp;»&nbsp;: calibre mA~, «&nbsp;Plusieurs conducteurs&nbsp;» allumé, puis glissez la pince sur la phase (marron), et encore sur le neutre (bleu), qui vont de Q2 aux connecteurs.'}],
         bravo:'La pince lira tout ce qui fuit sur le circuit des prises.'},
       {competence:'REA',titre:'Les mesures',
         recit:'On branche les appareils un par un, la pince en place, et on note ce qu’elle lit à chaque fois.',
@@ -7188,7 +7400,7 @@ PARCOURS_CAB.push({id:'co2',code:'CAB-02',nom:'cab-cuisine',titre:'Le circuit de
         bravo:'Q2 et son câble vont ensemble. Reste à savoir ce qui y passera.'},
       {competence:'ANA',titre:'Le plan de mesure',
         recit:'Tout le courant des prises passe par Q2, puis se partage au connecteur W1. On va le mesurer prise par prise, et là où il passe tout entier.',
-        consigne:'Prenez l’outil «&nbsp;Pince&nbsp;»&nbsp;: calibre A~, «&nbsp;Pincer plusieurs conducteurs ensemble&nbsp;» décoché. Touchez un conducteur pour refermer la pince dessus.',
+        consigne:'Sortez la pince (bouton «&nbsp;Pince&nbsp;», au-dessus de la platine)&nbsp;: calibre A~, «&nbsp;Plusieurs conducteurs&nbsp;» éteint. Glissez-la sur un conducteur pour la refermer dessus.',
         questions:[
           {type:'choix',lib:'Pour lire d’un coup le courant de toutes les prises, la pince se referme sur…',
             options:['le conducteur de phase qui va de Q2 au connecteur W1','le conducteur de phase qui va du connecteur W1 à la prise X1','la phase et le neutre qui partent de Q2, ensemble dans la pince'],bonne:0,
@@ -7199,11 +7411,11 @@ PARCOURS_CAB.push({id:'co2',code:'CAB-02',nom:'cab-cuisine',titre:'Le circuit de
               if(!q.every(id=>f.includes(id)))c.push('la pince n’entoure pas le conducteur de phase qui arrive à X1');
               if(f.some(id=>!q.includes(id)))c.push(f.length>1?'la pince entoure '+f.length+' conducteurs : un seul pour cette mesure':'la pince entoure un autre conducteur');
               return{corriger:c,reponse:'pince sur '+(opts.pm==='mA'?'mA~':'A~')+', '+f.length+' conducteur(s)'};},
-            methode:'Outil «&nbsp;Pince&nbsp;», calibre A~, la case «&nbsp;plusieurs conducteurs&nbsp;» décochée, puis touchez le conducteur marron qui arrive à la borne L de X1.'}],
+            methode:'Module «&nbsp;Pince&nbsp;», calibre A~, «&nbsp;Plusieurs conducteurs&nbsp;» éteint, puis glissez la pince sur le conducteur marron qui arrive à la borne L de X1.'}],
         bravo:'La pince est en place. On peut brancher.'},
       {competence:'REA',titre:'Les mesures',
         recit:'On branche les appareils prévus, la pince en place, et on relève ce qu’elle lit.',
-        consigne:'Touchez une prise (outil «&nbsp;Sélection&nbsp;»)&nbsp;: son panneau permet d’y brancher un appareil. Le bouton «&nbsp;Mettre sous tension&nbsp;» est au-dessus de la platine. La pince reste refermée quand on change d’outil&nbsp;; on la lit en reprenant l’outil «&nbsp;Pince&nbsp;».',
+        consigne:'Touchez une prise (outil «&nbsp;Sélection&nbsp;»)&nbsp;: son panneau permet d’y brancher un appareil. Le bouton «&nbsp;Mettre sous tension&nbsp;» est au-dessus de la platine. La pince reste refermée&nbsp;: on la lit sur son module, et à côté d’elle sur la platine.',
         questions:[
           {type:'action',lib:'Branchez '+liste+', puis mettez sous tension.',
             verifier(){const a=appareilsDe(...prises);if(a.every(x=>x==='rien')&&!sousTensionReseau())return null;const c=[];
@@ -7212,9 +7424,9 @@ PARCOURS_CAB.push({id:'co2',code:'CAB-02',nom:'cab-cuisine',titre:'Le circuit de
               return{corriger:c,reponse:a.join(', ')+(sousTensionReseau()?', sous tension':', hors tension')};},
             methode:'Une prise après l’autre&nbsp;: touchez-la, choisissez l’appareil dans «&nbsp;Appareil branché&nbsp;». Puis «&nbsp;Mettre sous tension&nbsp;».'},
           {type:'nombre',lib:'La pince, sur la phase de X1, lit&nbsp;:',unite:'A',attendu:S.I[0],tolerance:0.02,
-            methode:'Reprenez l’outil «&nbsp;Pince&nbsp;»&nbsp;: son écran est dans le panneau, et à côté d’elle sur la platine.'},
+            methode:'L’écran de la pince est sur son module, et sa lecture à côté d’elle sur la platine.'},
           {type:'nombre',lib:'Refermez la pince sur la phase qui va de Q2 à W1, la tête de ligne. Elle lit&nbsp;:',unite:'A',attendu:S.tete,tolerance:0.02,
-            methode:'Outil «&nbsp;Pince&nbsp;»&nbsp;: touchez le conducteur marron entre Q2 et le connecteur W1. La pince quitte X1 et s’y referme.'},
+            methode:'Glissez la pince, depuis la platine, sur le conducteur marron entre Q2 et le connecteur W1&nbsp;: elle quitte X1 et s’y referme.'},
           {type:'nombre',lib:'Sur les autres prises, la pince lit '+autres+'. Calculez la somme des courants des prises, '+somme+'&nbsp;:',unite:'A',attendu:S.tete,tolerance:0.02,
             methode:'Additionnez votre mesure sur X1 et les courants donnés pour les autres prises.'}],
         bravo:'Une mesure par prise, une mesure en tête de ligne, et une somme.'},
@@ -7296,7 +7508,7 @@ PARCOURS_CAB.push({id:'co3',code:'CAB-03',nom:'cab-resistance',titre:'Ce que dit
     phases:[
       {competence:'APP',titre:'Le banc de contrôle',
         recit:'Le banc, c’est une prise X1 derrière son disjoncteur. On y mesure de deux façons : à l’ohmmètre, hors tension, et sous tension, au multimètre et à la pince.',
-        consigne:'Prenez l’outil «&nbsp;Multimètre&nbsp;»&nbsp;: son commutateur porte V~, V⎓ et Ω. Le bouton «&nbsp;Documentation&nbsp;» décrit chaque appareil de la platine.',
+        consigne:'Sortez le multimètre (bouton «&nbsp;Multimètre&nbsp;», au-dessus de la platine)&nbsp;: son commutateur porte V~, V⎓ et Ω, et l’on glisse ses pointes sur les bornes. Le bouton «&nbsp;Documentation&nbsp;» décrit chaque appareil de la platine.',
         questions:[
           {type:'choix',lib:'Une résistance se mesure à l’ohmmètre…',
             options:['hors tension, l’appareil branché seul sur la prise','sous tension, pour que l’appareil chauffe comme quand il sert','sous tension ou hors tension : l’ohmmètre lit la même chose'],bonne:0,
@@ -7324,9 +7536,9 @@ PARCOURS_CAB.push({id:'co3',code:'CAB-03',nom:'cab-resistance',titre:'Ce que dit
         questions:[
           {type:'action',lib:'Hors tension, branchez <b>'+S.nom+'</b> sur X1, et posez l’ohmmètre entre les bornes L et N de X1.',aide:'Faites-le sur la platine, puis vérifiez.',
             verifier(){return posee(S.app);},
-            methode:'Outil «&nbsp;Ohmmètre&nbsp;» (ou «&nbsp;Multimètre&nbsp;» sur Ω)&nbsp;: touchez la borne L, puis la borne N de X1. L’outil «&nbsp;Ohmmètre&nbsp;» lit au moment où l’on pose la seconde pointe&nbsp;: après un changement d’appareil, on les repose.'},
+            methode:'Outil «&nbsp;Ohmmètre&nbsp;»&nbsp;: touchez la borne L, puis la borne N de X1 (ou le multimètre sur Ω, ses pointes glissées sur L et N). L’outil «&nbsp;Ohmmètre&nbsp;» lit au moment où l’on pose la seconde pointe&nbsp;: après un changement d’appareil, on les repose.'},
           {type:'nombre',lib:'Pour '+S.nom+', l’ohmmètre lit&nbsp;:',unite:'Ω',attendu:S.R,tolerance:0.03,
-            methode:'La lecture est dans le panneau de droite, l’outil de mesure pris.'},
+            methode:'La lecture est sur le module de l’instrument (le panneau pour l’ohmmètre), et à côté des pointes sur la platine.'},
           {type:'nombre',lib:'Toujours hors tension, branchez la lampe sur X1 et reposez l’ohmmètre. Il lit&nbsp;:',unite:'Ω',attendu:RL,tolerance:0.03,
             methode:'Changez l’appareil dans le panneau de X1, puis reposez les deux pointes sur L et N.'},
           {type:'action',lib:'Rebranchez <b>'+S.nom+'</b>, mettez sous tension, et refermez la pince (A~) sur le conducteur de phase de X1.',aide:'Faites-le sur la platine, puis vérifiez.',
@@ -7338,7 +7550,7 @@ PARCOURS_CAB.push({id:'co3',code:'CAB-03',nom:'cab-resistance',titre:'Ce que dit
                 if(!q.every(id=>f.includes(id)))c.push('la pince n’entoure pas le conducteur de phase de X1');
                 if(f.some(id=>!q.includes(id)))c.push('la pince entoure un conducteur de trop : la phase seule');}
               return{corriger:c,reponse:'X1 : '+d.p.app+(sousTensionReseau()?', sous tension':', hors tension')+', pince sur '+f.length+' conducteur(s)'};},
-            methode:'Panneau de X1 : «&nbsp;Appareil branché&nbsp;». Puis «&nbsp;Mettre sous tension&nbsp;». Outil «&nbsp;Pince&nbsp;», calibre A~ : touchez le conducteur marron qui arrive à X1.'},
+            methode:'Panneau de X1 : «&nbsp;Appareil branché&nbsp;». Puis «&nbsp;Mettre sous tension&nbsp;». Module «&nbsp;Pince&nbsp;», calibre A~ : glissez la pince sur le conducteur marron qui arrive à X1.'},
           {type:'nombre',lib:'La pince lit&nbsp;:',unite:'A',attendu:S.I,tolerance:0.02,
             methode:'L’écran de la pince est dans le panneau, et à côté d’elle sur la platine.'}],
         bravo:'Deux résistances à froid, et un courant sous tension.'},
@@ -7665,9 +7877,9 @@ PARCOURS_CAB.push({id:'co6',code:'CAB-06',nom:'cab-heures-creuses',titre:'Heures
             methode:'Le bouton du haut met sous tension. Touchez le compteur : il passe d’un tarif à l’autre. Touchez le sélecteur de KM1 : A, 1, 0.'},
           S.mesure==='phase'
             ?{type:'nombre',lib:'Le chauffe-eau chauffe. La pince, sur <b>A~</b>, refermée sur la phase qui arrive à la borne L du chauffe-eau B1, lit&nbsp;:',unite:'A',attendu:S.I,tolerance:0.02,
-                methode:'Outil « Pince », calibre A~, puis touchez le conducteur qui arrive à L de B1 : un seul conducteur dans la pince.'}
+                methode:'Module « Pince », calibre A~, puis glissez la pince sur le conducteur qui arrive à L de B1 : un seul conducteur dans la pince.'}
             :{type:'nombre',lib:'Le chauffe-eau chauffe. La pince, sur <b>mA~</b>, refermée sur le conducteur qui arrive à la borne A1 de KM1 (la bobine), lit&nbsp;:',unite:'mA',attendu:S.I*1000,tolerance:0.03,
-                methode:'Outil « Pince », calibre mA~, puis touchez le conducteur qui arrive à A1 de KM1 : un seul conducteur dans la pince.'},
+                methode:'Module « Pince », calibre mA~, puis glissez la pince sur le conducteur qui arrive à A1 de KM1 : un seul conducteur dans la pince.'},
           {type:'nombre',lib:'Le chauffe-eau (2&nbsp;400&nbsp;W, soit 2,4&nbsp;kW) chauffe '+S.h+'&nbsp;h par nuit. L’énergie d’une nuit&nbsp;: puissance (kW) × durée (h).',unite:'kWh',attendu:E,tolerance:0.02,
             methode:'Énergie (kWh) = puissance (kW) × durée (h) : une seule multiplication.'},
           {type:'nombre',lib:'Chaque kWh pris la nuit coûte '+S.ecartTxt+'&nbsp;€ de moins qu’en option Base. L’économie d’une nuit&nbsp;: votre énergie d’une nuit × '+S.ecartTxt+'.',unite:'€',attendu:eco,tolerance:0.03,toleranceAbsolue:0.005,
@@ -7780,7 +7992,7 @@ PARCOURS_CAB.push({id:'co7',code:'CAB-07',nom:'cab-bobines',titre:'Quelle bobine
               return{corriger:c,reponse:lu(E.km)};},
             methode:'Le bouton du haut, puis touchez '+E.s+'. Le voyant de la bobine et le dessin sur le contacteur montrent ce qu’elle fait.'},
           {type:'nombre',lib:'Au multimètre (V~), entre A1 et A2 de '+E.km+', '+E.s+' fermé&nbsp;:',unite:'V',attendu:E.cmd,tolerance:0.02,
-            methode:'Outil « Multimètre », sur V~ : la pointe rouge sur A1, la noire sur A2. Ce que reçoit la bobine, c’est la tension de sa commande.'},
+            methode:'Module « Multimètre », sur V~ : glissez la pointe rouge sur A1, la noire sur A2. Ce que reçoit la bobine, c’est la tension de sa commande.'},
           {type:'action',lib:'Pour finir&nbsp;: '+O.km+' reçoit une bobine qui convient à sa commande ('+O.cmd+'&nbsp;V), '+O.s+' fermé, et il colle.',
             verifier(){const d=devNm(O.km);if(+d.p.bob===O.bob&&!d.s.hs&&!(sousTensionReseau()&&ferme(O.s)))return null;const c=[];
               if(d.s.hs)c.push('la bobine de '+O.km+' est grillée : « Remplacer le contacteur », dans son panneau');
@@ -7898,7 +8110,7 @@ PARCOURS_CAB.push({id:'co8',code:'CAB-08',nom:'cab-plaque-moteur',titre:'Lire la
               if(!u.every(id=>f.includes(id)))c.push('la pince n’entoure pas le conducteur qui arrive à U1');
               else if(f.some(id=>!u.includes(id)))c.push('la pince entoure un conducteur de trop');
               return{corriger:c,reponse:'pince sur '+(pm==='mA'?'mA~':pm==='A'?'A~':'arrêt')+', '+f.length+' conducteur(s)'};},
-            methode:'Outil « Pince » : calibre A~, puis touchez le conducteur marron qui arrive à U1, sur la plaque à bornes du moteur.'},
+            methode:'Module « Pince » : calibre A~, puis glissez la pince sur le conducteur marron qui arrive à U1, sur la plaque à bornes du moteur.'},
           {type:'nombre',lib:'En charge normale (100&nbsp;%), la pince lit&nbsp;:',unite:'A',attendu:S.I100,tolerance:0.03,
             methode:'L’écran de la pince est dans le panneau, et à côté d’elle sur la platine. Le moteur doit tourner.'},
           {type:'nombre',lib:'Panneau du moteur&nbsp;: «&nbsp;Charge&nbsp;» sur 130&nbsp;% ('+S.force+'). La pince lit&nbsp;:',unite:'A',attendu:S.I130,tolerance:0.03,
@@ -8129,7 +8341,7 @@ PARCOURS_CAB.push({id:'co10',code:'CAB-10',nom:'cab-depannage',titre:'Le carnet 
         bravo:'Il reste une hypothèse, et l’on sait comment la vérifier.'}),
       p1({competence:'REA',titre:'La mesure et la réparation',
         recit:'On consigne, on contrôle chaque navette d’un bout à l’autre, et l’on remplace celle qui est coupée.',
-        consigne:'Consignez : «&nbsp;Mettre hors tension&nbsp;», au-dessus de la platine. Outil « Ohmmètre », ou « Multimètre » sur Ω ou •))) : touchez une borne, puis l’autre. La gomme ôte un conducteur, l’outil « Conducteur » en tire un neuf.',
+        consigne:'Consignez : «&nbsp;Mettre hors tension&nbsp;», au-dessus de la platine. Outil « Ohmmètre » : touchez une borne, puis l’autre ; ou le module « Multimètre » sur Ω ou •))), ses pointes glissées sur les deux bornes. La gomme ôte un conducteur, l’outil « Conducteur » en tire un neuf.',
         questions:[
           {type:'action',lib:'Consignez, contrôlez les deux navettes, et laissez les pointes aux deux bouts de celle qui est coupée.',
             verifier(){if(!mesure)return null;const c=[],m=mesure,bouts=w=>[w.a,w.b].sort().join('|'),ici=[m.a,m.b].sort().join('|'),ns=nav();
@@ -8192,4 +8404,350 @@ if(PARC)lancerParcours();
 </script>
 
 <script>if (window.Sim && Sim.calculatrice) Sim.calculatrice();</script>
+<script>
+window.SIM_ADRESSE = "forneris.fr/labo-pc/html/cablage/cab-resistance.html";
+/* LE QR CODE DE LA PAGE — demandé le 14 décembre 2026 : « sur toutes les simulations, un QR code à la page
+   d'accueil, que je peux agrandir, qui donne l'accès direct à la page, pour que les élèves scannent via
+   tablette ». Le professeur projette l'accueil, clique sur le QR code, il prend tout l'écran ; les élèves
+   le scannent et arrivent sur la même page.
+
+   Une brique autonome, embarquée par tous les assembleurs de simulations (assembler-simulations.py, les
+   trois ateliers, diag.py du BTS MMCM) : elle porte sa feuille, ne charge rien et n'envoie rien.
+     - en-tête « header.tete » (simulations, parcours, entraînements, TD, pages d'accueil des collections) :
+       une vignette à droite du titre, masquée une fois le parcours commencé (body.pc-en-cours) ;
+     - barre « header.top .actions » des ateliers : un bouton « QR code ».
+
+   L'ADRESSE codée : servie depuis forneris.fr, celle de la page telle qu'elle a été ouverte (une copie
+   notée ouverte dans le coffre de l'évaluation donne donc l'adresse du coffre) ; ouverte ailleurs (une
+   clé, le disque, l'ENT), l'adresse publique que l'assembleur a écrite dans window.SIM_ADRESSE, sans
+   « https:// » (les assembleurs des ateliers refusent toute adresse écrite en entier dans la page) ;
+   sinon, rien. Dans un cadre (une simulation courte jouée dans une page de cours), rien non plus.
+
+   L'encodeur suit la norme ISO/IEC 18004 : mode octet, texte en UTF-8, correction M (15 %), version
+   la plus petite qui suffit, masque choisi par les quatre pénalités. Éprouvé module par module contre
+   segno (Python), versions 1 à 40 et les huit masques : outils/essai-qrcode.py. */
+(function () {
+  "use strict";
+
+  /* ── l'encodeur ──────────────────────────────────────────────────────────────────────────── */
+  // correction M : octets de correction par bloc, et nombre de blocs, version par version (indice 0 inutilisé)
+  var ECC = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22, 22, 24, 24, 28, 28, 26, 26, 26,
+    26, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28];
+  var BLOCS = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8, 9, 9, 10, 10, 11, 13, 14, 16,
+    17, 17, 18, 20, 21, 23, 25, 26, 28, 29, 31, 33, 35, 37, 38, 40, 43, 45, 47, 49];
+
+  function modulesUtiles(v) {          // modules libres pour les données et la correction
+    var r = (16 * v + 128) * v + 64;
+    if (v >= 2) {
+      var na = Math.floor(v / 7) + 2;
+      r -= (25 * na - 10) * na - 55;
+      if (v >= 7) r -= 36;
+    }
+    return r;
+  }
+  function octetsDonnees(v) { return Math.floor(modulesUtiles(v) / 8) - ECC[v] * BLOCS[v]; }
+
+  function alignements(v) {
+    if (v === 1) return [];
+    var n = Math.floor(v / 7) + 2;
+    var pas = v === 32 ? 26 : Math.ceil((v * 4 + 4) / (n * 2 - 2)) * 2;
+    var res = [6];
+    for (var p = v * 4 + 10; res.length < n; p -= pas) res.splice(1, 0, p);
+    return res;
+  }
+
+  function mulGF(x, y) {                // produit dans GF(256), polynôme 0x11D
+    var z = 0;
+    for (var i = 7; i >= 0; i--) {
+      z = (z << 1) ^ ((z >>> 7) * 0x11D);
+      z ^= ((y >>> i) & 1) * x;
+    }
+    return z;
+  }
+  function diviseurRS(degre) {
+    var res = [], i, j, racine = 1;
+    for (i = 0; i < degre - 1; i++) res.push(0);
+    res.push(1);
+    for (i = 0; i < degre; i++) {
+      for (j = 0; j < res.length; j++) {
+        res[j] = mulGF(res[j], racine);
+        if (j + 1 < res.length) res[j] ^= res[j + 1];
+      }
+      racine = mulGF(racine, 2);
+    }
+    return res;
+  }
+  function resteRS(donnees, div) {
+    var res = div.map(function () { return 0; });
+    donnees.forEach(function (b) {
+      var f = b ^ res.shift();
+      res.push(0);
+      div.forEach(function (c, i) { res[i] ^= mulGF(c, f); });
+    });
+    return res;
+  }
+
+  function utf8(texte) {
+    var s = unescape(encodeURIComponent(texte)), o = [];
+    for (var i = 0; i < s.length; i++) o.push(s.charCodeAt(i));
+    return o;
+  }
+
+  function bit(x, i) { return ((x >>> i) & 1) !== 0; }
+
+  /* La matrice du QR code : un tableau de lignes de booléens (vrai = module noir), sans marge.
+     version et masque ne servent qu'aux essais ; laissés vides, l'encodeur choisit. */
+  function matrice(texte, version, masque) {
+    var octets = utf8(texte), v;
+    for (v = version || 1; v <= 40; v++) {
+      var besoin = 4 + (v <= 9 ? 8 : 16) + 8 * octets.length;
+      if (besoin <= octetsDonnees(v) * 8) break;
+      if (version) throw new Error("texte trop long pour la version " + version);
+    }
+    if (v > 40) throw new Error("texte trop long pour un QR code");
+
+    // les bits : mode octet, longueur, données, fin, remplissage
+    var bits = [], capacite = octetsDonnees(v) * 8;
+    function ajouter(val, n) { for (var i = n - 1; i >= 0; i--) bits.push((val >>> i) & 1); }
+    ajouter(4, 4);
+    ajouter(octets.length, v <= 9 ? 8 : 16);
+    octets.forEach(function (b) { ajouter(b, 8); });
+    ajouter(0, Math.min(4, capacite - bits.length));
+    ajouter(0, (8 - bits.length % 8) % 8);
+    for (var p = 0xEC; bits.length < capacite; p ^= 0xEC ^ 0x11) ajouter(p, 8);
+    var donnees = [];
+    for (var i = 0; i < bits.length; i += 8) {
+      var o = 0;
+      for (var j = 0; j < 8; j++) o = (o << 1) | bits[i + j];
+      donnees.push(o);
+    }
+
+    // les blocs, leur correction, puis l'entrelacement
+    var nb = BLOCS[v], ecc = ECC[v], brut = Math.floor(modulesUtiles(v) / 8);
+    var courts = nb - brut % nb, lgCourt = Math.floor(brut / nb), div = diviseurRS(ecc), blocs = [], k = 0;
+    for (i = 0; i < nb; i++) {
+      var dat = donnees.slice(k, k + lgCourt - ecc + (i < courts ? 0 : 1));
+      k += dat.length;
+      var bl = dat.concat(resteRS(dat, div));
+      if (i < courts) bl.splice(lgCourt - ecc, 0, 0);
+      blocs.push(bl);
+    }
+    var mots = [];
+    for (i = 0; i < blocs[0].length; i++)
+      for (j = 0; j < blocs.length; j++)
+        if (i !== lgCourt - ecc || j >= courts) mots.push(blocs[j][i]);
+
+    // les motifs fixes
+    var n = v * 4 + 17, m = [], fixe = [], x, y, dx, dy;
+    for (y = 0; y < n; y++) { m.push([]); fixe.push([]); for (x = 0; x < n; x++) { m[y].push(false); fixe[y].push(false); } }
+    function poser(x, y, noir) { m[y][x] = noir; fixe[y][x] = true; }
+    for (i = 0; i < n; i++) { poser(6, i, i % 2 === 0); poser(i, 6, i % 2 === 0); }
+    [[3, 3], [n - 4, 3], [3, n - 4]].forEach(function (c) {
+      for (dy = -4; dy <= 4; dy++) for (dx = -4; dx <= 4; dx++) {
+        var d = Math.max(Math.abs(dx), Math.abs(dy)), xx = c[0] + dx, yy = c[1] + dy;
+        if (xx >= 0 && xx < n && yy >= 0 && yy < n) poser(xx, yy, d !== 2 && d !== 4);
+      }
+    });
+    var al = alignements(v), der = al.length - 1;
+    for (i = 0; i < al.length; i++) for (j = 0; j < al.length; j++) {
+      if ((i === 0 && j === 0) || (i === 0 && j === der) || (i === der && j === 0)) continue;
+      for (dy = -2; dy <= 2; dy++) for (dx = -2; dx <= 2; dx++)
+        poser(al[i] + dx, al[j] + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+    }
+    function format(msq) {              // correction M = 00, puis le masque ; BCH(15,5)
+      var d = msq, r = d;
+      for (var t = 0; t < 10; t++) r = (r << 1) ^ ((r >>> 9) * 0x537);
+      var b = ((d << 10) | r) ^ 0x5412;
+      for (t = 0; t <= 5; t++) poser(8, t, bit(b, t));
+      poser(8, 7, bit(b, 6)); poser(8, 8, bit(b, 7)); poser(7, 8, bit(b, 8));
+      for (t = 9; t < 15; t++) poser(14 - t, 8, bit(b, t));
+      for (t = 0; t < 8; t++) poser(n - 1 - t, 8, bit(b, t));
+      for (t = 8; t < 15; t++) poser(8, n - 15 + t, bit(b, t));
+      poser(8, n - 8, true);
+    }
+    format(0);                          // réserve les cases du format
+    if (v >= 7) {                       // BCH(18,6)
+      var r = v;
+      for (i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1F25);
+      var vb = (v << 12) | r;
+      for (i = 0; i < 18; i++) {
+        var a = n - 11 + i % 3, c = Math.floor(i / 3);
+        poser(a, c, bit(vb, i)); poser(c, a, bit(vb, i));
+      }
+    }
+
+    // les données, en zigzag de deux colonnes, de bas en haut puis de haut en bas
+    k = 0;
+    for (var droite = n - 1; droite >= 1; droite -= 2) {
+      if (droite === 6) droite = 5;
+      for (var vert = 0; vert < n; vert++) for (j = 0; j < 2; j++) {
+        x = droite - j;
+        y = ((droite + 1) & 2) === 0 ? n - 1 - vert : vert;
+        if (!fixe[y][x] && k < mots.length * 8) { m[y][x] = bit(mots[k >>> 3], 7 - (k & 7)); k++; }
+      }
+    }
+
+    var CONDITIONS = [
+      function (x, y) { return (x + y) % 2 === 0; },
+      function (x, y) { return y % 2 === 0; },
+      function (x, y) { return x % 3 === 0; },
+      function (x, y) { return (x + y) % 3 === 0; },
+      function (x, y) { return (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0; },
+      function (x, y) { return x * y % 2 + x * y % 3 === 0; },
+      function (x, y) { return (x * y % 2 + x * y % 3) % 2 === 0; },
+      function (x, y) { return ((x + y) % 2 + x * y % 3) % 2 === 0; }
+    ];
+    function masquer(msq) {
+      for (var y = 0; y < n; y++) for (var x = 0; x < n; x++)
+        if (!fixe[y][x] && CONDITIONS[msq](x, y)) m[y][x] = !m[y][x];
+    }
+    function penalite() {
+      var p = 0, x, y, i, lg, noirs = 0;
+      function ligne(get) {             // N1 (suites de 5 et plus) et N3 (1:1:3:1:1 bordé de 4 clairs)
+        for (var a = 0; a < n; a++) {
+          var s = [];
+          for (var b = 0; b < n; b++) s.push(get(a, b) ? 1 : 0);
+          for (b = 0; b < n; b = i) {
+            for (i = b; i < n && s[i] === s[b]; i++);
+            lg = i - b;
+            if (lg >= 5) p += 3 + lg - 5;
+          }
+          var t = "0000" + s.join("") + "0000";
+          for (b = 0; (b = t.indexOf("1011101", b)) >= 0; b++) {
+            if (t.substr(b - 4, 4) === "0000" || t.substr(b + 7, 4) === "0000") p += 40;
+          }
+        }
+      }
+      ligne(function (a, b) { return m[a][b]; });
+      ligne(function (a, b) { return m[b][a]; });
+      for (y = 0; y < n - 1; y++) for (x = 0; x < n - 1; x++) {         // N2 (carrés 2 × 2)
+        var c = m[y][x];
+        if (c === m[y][x + 1] && c === m[y + 1][x] && c === m[y + 1][x + 1]) p += 3;
+      }
+      for (y = 0; y < n; y++) for (x = 0; x < n; x++) if (m[y][x]) noirs++;   // N4 (part de noir)
+      p += Math.floor(Math.abs(noirs * 20 - n * n * 10) / (n * n)) * 10;
+      return p;
+    }
+    if (masque === undefined || masque === null) {
+      var meilleur = 0, min = Infinity;
+      for (i = 0; i < 8; i++) {
+        masquer(i); format(i);
+        var pe = penalite();
+        if (pe < min) { min = pe; meilleur = i; }
+        masquer(i);
+      }
+      masque = meilleur;
+    }
+    masquer(masque); format(masque);
+    return m;
+  }
+
+  function svg(m, marge) {              // un seul chemin, une ligne de modules noirs par rectangle
+    var n = m.length, t = n + 2 * marge, d = [];
+    for (var y = 0; y < n; y++) {
+      for (var x = 0; x < n;) {
+        if (!m[y][x]) { x++; continue; }
+        var x0 = x;
+        while (x < n && m[y][x]) x++;
+        d.push("M" + (x0 + marge) + " " + (y + marge) + "h" + (x - x0) + "v1h-" + (x - x0) + "z");
+      }
+    }
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + t + " " + t + '" shape-rendering="crispEdges"' +
+      ' aria-hidden="true" focusable="false"><rect width="' + t + '" height="' + t + '" fill="#fff"/>' +
+      '<path fill="#000" d="' + d.join("") + '"/></svg>';
+  }
+
+  window.SimQR = { matrice: matrice, svg: svg };
+  if (typeof document === "undefined") return;     // les essais tournent sous Node
+
+  /* ── la page ─────────────────────────────────────────────────────────────────────────────── */
+  var DEPART = window.location.href;               // avant tout changement d'ancre
+
+  function adresse() {
+    try { if (window.top !== window.self) return null; } catch (e) { return null; }
+    var l = window.location, h = l.hostname || "", web = /^https?:$/.test(l.protocol);
+    if (web && /(^|\.)forneris\.fr$|\.github\.io$/i.test(h)) return DEPART;
+    if (window.SIM_ADRESSE) return "https://" + window.SIM_ADRESSE;
+    if (web && h && !/^(localhost|127\.\d+\.\d+\.\d+|\[::1\])$|\.(localhost|test|local)$/i.test(h)) return DEPART;
+    return null;
+  }
+
+  var FEUILLE =
+    ".sim-qr{float:right;margin:2px 0 8px 16px;display:flex;flex-direction:column;align-items:center;gap:3px;" +
+    "padding:6px 6px 4px;background:#fff;color:#333;border:1px solid rgba(0,0,0,.2);border-radius:10px;cursor:zoom-in;font:inherit}" +
+    ".sim-qr svg{width:84px;height:84px;display:block}" +
+    ".sim-qr span{font-size:.72rem;font-weight:650;letter-spacing:.02em;line-height:1.1}" +
+    ".sim-qr:hover{border-color:rgba(0,0,0,.5)}" +
+    ".sim-qr:focus-visible,.sim-qr-fermer:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}" +
+    ".pc-en-cours .sim-qr{display:none}" +
+    "@media (max-width:560px){.sim-qr{margin-left:10px}.sim-qr svg{width:60px;height:60px}}" +
+    ".sim-qr-bouton svg{width:18px;height:18px}" +
+    ".sim-qr-voile{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483000;background:#fff;color:#111;" +
+    "display:flex;align-items:center;justify-content:center;padding:2vh 3vw;cursor:zoom-out;box-sizing:border-box}" +
+    ".sim-qr-voile[hidden]{display:none}" +
+    ".sim-qr-carte{display:flex;flex-direction:column;align-items:center;gap:1.4vh;max-width:100%;text-align:center}" +
+    ".sim-qr-titre{margin:0;font-size:clamp(1.05rem,3.4vh,2rem);font-weight:750;line-height:1.2;max-width:36ch}" +
+    ".sim-qr-carte svg{width:min(70vh,92vw);height:min(70vh,92vw);display:block}" +
+    ".sim-qr-adresse{margin:0;font-size:clamp(.85rem,2.4vh,1.35rem);color:#333;word-break:break-all;max-width:60ch}" +
+    ".sim-qr-fermer{font:inherit;font-size:1rem;padding:8px 22px;border-radius:8px;border:1px solid #888;background:#f2f2f2;color:#111;cursor:pointer}" +
+    "@media print{.sim-qr,.sim-qr-bouton,.sim-qr-voile{display:none!important}}";
+
+  var ICONE = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3z' +
+    'M6 6h1v1H6zM17 6h1v1h-1zM6 17h1v1H6zM14 14h3v3h-3zM18 18h3v3h-3zM18 14h3v2h-3zM14 18h2v3h-2z"/></svg>';
+
+  function sans(s) { return s.replace(/^https?:\/\//, "").replace(/\/index\.html$/, "/"); }
+
+  function poser() {
+    if (document.querySelector(".sim-qr, .sim-qr-bouton")) return;
+    var adr = adresse();
+    if (!adr) return;
+    var tete = document.querySelector("header.tete"), actions = document.querySelector("header.top .actions");
+    if (!tete && !actions) return;
+    var dessin;
+    try { dessin = svg(matrice(adr), 4); } catch (e) { return; }
+
+    var style = document.createElement("style");
+    style.textContent = FEUILLE;
+    document.head.appendChild(style);
+
+    var bouton = document.createElement("button");
+    bouton.type = "button";
+    bouton.title = "Agrandir le QR code de cette page, pour le projeter";
+    bouton.setAttribute("aria-label", "Agrandir le QR code de cette page");
+    if (tete) {
+      bouton.className = "sim-qr";
+      bouton.innerHTML = dessin + "<span>Agrandir</span>";
+      tete.insertBefore(bouton, tete.firstChild);
+    } else {
+      bouton.className = "btn sim-qr-bouton";
+      bouton.innerHTML = ICONE + "QR code";
+      actions.appendChild(bouton);
+    }
+
+    var h1 = document.querySelector("h1");
+    var voile = document.createElement("div");
+    voile.className = "sim-qr-voile";
+    voile.hidden = true;
+    voile.setAttribute("role", "dialog");
+    voile.setAttribute("aria-modal", "true");
+    voile.setAttribute("aria-label", "QR code de cette page");
+    voile.innerHTML = '<div class="sim-qr-carte"><p class="sim-qr-titre"></p>' + dessin +
+      '<p class="sim-qr-adresse"></p><button type="button" class="sim-qr-fermer">Fermer</button></div>';
+    voile.querySelector(".sim-qr-titre").textContent = (h1 ? h1.textContent.trim() + " · " : "") + "scannez pour ouvrir la page";
+    voile.querySelector(".sim-qr-adresse").textContent = sans(adr);
+    document.body.appendChild(voile);
+    var fermer = voile.querySelector(".sim-qr-fermer");
+
+    function ouvrir() { voile.hidden = false; fermer.focus(); }
+    function clore() { if (voile.hidden) return; voile.hidden = true; bouton.focus(); }
+    bouton.addEventListener("click", ouvrir);
+    voile.addEventListener("click", clore);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" || e.key === "Esc") clore(); });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", poser);
+  else poser();
+})();
+
+</script>
 </body></html>
